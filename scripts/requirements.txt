@@ -1,3 +1,3 @@
 requests>=2.31.0
 feedparser>=6.0.11
-beautifulsoup4>=4.12.3
+beautifulsoup4>=4.12.3npx astro build && npx wrangler deploy && git add . && git commit -m "feat: add 5-step plain-English flow modal" && git push
