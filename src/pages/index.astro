@@ -1,0 +1,284 @@
+---
+import eventsData from '../../data/events_archive.json';
+
+const events = Array.isArray(eventsData) ? eventsData : [];
+const districts = [
+  'Ariyalur', 'Chengalpattu', 'Chennai', 'Coimbatore', 'Cuddalore', 'Dharmapuri',
+  'Dindigul', 'Erode', 'Kallakurichi', 'Kanchipuram', 'Kanyakumari', 'Karur',
+  'Krishnagiri', 'Madurai', 'Mayiladuthurai', 'Nagapattinam', 'Namakkal', 'Nilgiris',
+  'Perambalur', 'Pudukkottai', 'Ramanathapuram', 'Ranipet', 'Salem', 'Sivaganga',
+  'Tenkasi', 'Thanjavur', 'Theni', 'Thoothukudi', 'Tiruchirappalli', 'Tirunelveli',
+  'Tirupathur', 'Tiruppur', 'Tiruvallur', 'Tiruvannamalai', 'Tiruvarur', 'Vellore',
+  'Viluppuram', 'Virudhunagar', 'Statewide', 'Online'
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TN MSME Events & Tenders Calendar — Porul.in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="container bar-inner">
+        <div class="brand">
+          Porul<span>.in</span> <small>TN MSME Radar</small>
+        </div>
+        <div class="sync-note">Auto-synced every 3 hrs · Source-linked</div>
+      </div>
+    </header>
+
+    <main class="container main-wrap">
+      <section class="hero">
+        <span class="eyebrow">All 38 Tamil Nadu Districts</span>
+        <h1 class="display">Upcoming MSME events, expos &amp; tenders.</h1>
+        <p class="lead">
+          Collected from official feeds and regional news, summarized into plain English, and archived with direct source links.
+        </p>
+      </section>
+
+      <section class="controls">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-cat="All">All</button>
+          <button class="tab" data-cat="Marketing">Marketing</button>
+          <button class="tab" data-cat="Investment">Investment</button>
+          <button class="tab" data-cat="Tenders">Tenders</button>
+          <button class="tab" data-cat="Startup">Startup</button>
+        </div>
+
+        <div class="filters">
+          <select id="district-filter" aria-label="Filter by Tamil Nadu district">
+            <option value="All">All 38 Districts</option>
+            {districts.map((d) => <option value={d}>{d}</option>)}
+          </select>
+
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search town or keyword (e.g. Hosur, Dharmapuri)..."
+          />
+
+          <select id="status-filter" aria-label="Filter by status">
+            <option value="upcoming">Upcoming Only</option>
+            <option value="archived">Archived (Past)</option>
+            <option value="all">All Saved</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="results-bar">
+        <span id="count-label">Showing {events.length} items</span>
+      </div>
+
+      <section class="cards-grid" id="cards-grid">
+        {events.map((item) => (
+          <article
+            class="event-card"
+            data-cat={item.category}
+            data-district={item.district}
+            data-status={item.status}
+            data-search={`${item.title} ${item.summary} ${item.district} ${item.locality} ${item.source_name}`.toLowerCase()}
+          >
+            <div class="card-head">
+              <span class="badge">{item.category}</span>
+              <span class="date-tag">{item.event_date}</span>
+            </div>
+
+            <h2 class="display card-title">{item.title}</h2>
+            <p class="card-summary">{item.summary}</p>
+
+            <div class="card-meta">
+              <span>📍 {item.locality ? `${item.locality}, ` : ''}{item.district}</span>
+              <span>• {item.entry_type}</span>
+            </div>
+
+            <div class="card-foot">
+              <a href={item.source_url} target="_blank" rel="noopener" class="source-link">
+                Source: {item.source_name} ↗
+              </a>
+              <button type="button" class="eager-btn" data-id={item.id}>
+                ▲ Interested (<span class="eager-count">0</span>)
+              </button>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <p id="empty-state" class="empty-state" hidden>
+        No matching events for this filter yet. Try switching to "All Saved" or "All 38 Districts".
+      </p>
+    </main>
+
+    <script is:inline>
+      // @ts-nocheck
+      (function () {
+        let activeCat = 'All';
+        const tabs = document.querySelectorAll('.tab');
+        const districtEl = document.getElementById('district-filter');
+        const statusEl = document.getElementById('status-filter');
+        const searchEl = document.getElementById('search-input');
+        const cards = Array.from(document.querySelectorAll('.event-card'));
+        const countLabel = document.getElementById('count-label');
+        const emptyState = document.getElementById('empty-state');
+
+        function applyFilters() {
+          const dist = districtEl.value;
+          const status = statusEl.value;
+          const q = searchEl.value.trim().toLowerCase();
+          let visible = 0;
+
+          cards.forEach((card) => {
+            const okCat = activeCat === 'All' || card.dataset.cat === activeCat;
+            const okDist = dist === 'All' || card.dataset.district === dist;
+            const okStatus = status === 'all' || card.dataset.status === status;
+            const okSearch = !q || card.dataset.search.includes(q);
+            const show = okCat && okDist && okStatus && okSearch;
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visible++;
+          });
+
+          countLabel.textContent = `Showing ${visible} item${visible === 1 ? '' : 's'}`;
+          emptyState.hidden = visible > 0;
+        }
+
+        tabs.forEach((t) => {
+          t.addEventListener('click', () => {
+            tabs.forEach((b) => b.classList.remove('active'));
+            t.classList.add('active');
+            activeCat = t.dataset.cat;
+            applyFilters();
+          });
+        });
+
+        districtEl.addEventListener('change', applyFilters);
+        statusEl.addEventListener('change', applyFilters);
+        searchEl.addEventListener('input', applyFilters);
+
+        // Local interest counter (ready for Cloudflare KV)
+        const savedVotes = JSON.parse(localStorage.getItem('porul-eager-votes') || '{}');
+        document.querySelectorAll('.eager-btn').forEach((btn) => {
+          const id = btn.dataset.id;
+          const span = btn.querySelector('.eager-count');
+          if (savedVotes[id]) {
+            span.textContent = String(savedVotes[id]);
+            btn.classList.add('voted');
+          }
+          btn.addEventListener('click', () => {
+            savedVotes[id] = savedVotes[id] ? 0 : 1;
+            span.textContent = String(savedVotes[id]);
+            btn.classList.toggle('voted', savedVotes[id] === 1);
+            localStorage.setItem('porul-eager-votes', JSON.stringify(savedVotes));
+          });
+        });
+
+        applyFilters();
+      })();
+    </script>
+
+    <style>
+      :root {
+        --bg: #eae6df;
+        --bg-alt: #e1dcd3;
+        --surface: #f5f2ec;
+        --text: #1f1b18;
+        --muted: #5c554e;
+        --border: rgba(31, 27, 24, 0.14);
+        --accent: #6b341e;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', sans-serif;
+        line-height: 1.55;
+      }
+      .container { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+      .display { font-family: 'Newsreader', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+      .top-bar { border-bottom: 1px solid var(--border); background: var(--surface); padding: 1rem 0; }
+      .bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+      .brand { font-weight: 600; font-size: 1.1rem; }
+      .brand span { color: var(--accent); }
+      .brand small { color: var(--muted); font-weight: 400; margin-left: 0.4rem; }
+      .sync-note { font-size: 0.8rem; color: var(--muted); }
+      .main-wrap { padding: 3rem 1.5rem 5rem; }
+      .hero { max-width: 720px; margin-bottom: 2.25rem; }
+      .eyebrow { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.5rem; }
+      h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.1; margin-bottom: 0.75rem; }
+      .lead { color: var(--muted); font-size: 1.02rem; }
+      .controls { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .tab {
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        border-radius: 4px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .filters { display: grid; grid-template-columns: 220px 1fr 180px; gap: 0.75rem; }
+      select, input {
+        padding: 0.65rem 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.9rem;
+      }
+      .results-bar { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+      .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+      .event-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: 4px;
+        padding: 1.4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .card-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; }
+      .badge { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+      .date-tag { color: var(--muted); font-weight: 500; }
+      .card-title { font-size: 1.35rem; line-height: 1.2; }
+      .card-summary { font-size: 0.92rem; color: var(--muted); }
+      .card-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+      .card-foot {
+        margin-top: auto;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .source-link { font-size: 0.84rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+      .eager-btn {
+        background: var(--bg-alt);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 0.35rem 0.7rem;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .eager-btn.voted { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .empty-state { padding: 2.5rem; text-align: center; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
+      @media (max-width: 760px) {
+        .filters, .cards-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </body>
+</html>
