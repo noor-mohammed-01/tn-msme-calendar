@@ -2,7 +2,7 @@ name: Sync TN MSME Events
 
 on:
   schedule:
-    - cron: "0 2,14 * * *"
+    - cron: "23 2,14 * * *"
   workflow_dispatch:
 
 permissions:
