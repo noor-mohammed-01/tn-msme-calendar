@@ -18,7 +18,7 @@ SEEN_FILE = os.path.join("data", "seen_urls.json")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GROQ_BASE = "https://api.groq.com/openai/v1"
 
-BATCH_SIZE = 7
+BATCH_SIZE = 5
 MAX_PER_FEED = 4
 MAX_NEW_PER_RUN = 56
 
@@ -192,7 +192,8 @@ def call_groq_batch(model: str, items: list[dict]) -> list[dict]:
             continue
         r.raise_for_status()
         content = r.json()["choices"][0]["message"]["content"]
-        return json.loads(content).get("events", [])
+        parsed = json.loads(content)
+        return parsed if isinstance(parsed, list) else parsed.get("events", [])
     return []
 
 
