@@ -98,22 +98,6 @@ const districts = [
       align-items: center;
       gap: 0.75rem;
     }
-    .cats { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .cat-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .cat-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
 
     .view-toggle { display: flex; gap: 0.4rem; }
     .view-btn {
@@ -129,10 +113,10 @@ const districts = [
 
     .filters {
       display: grid;
-      grid-template-columns: 1fr 2fr 1fr;
+      grid-template-columns: 1.2fr 1.2fr 2fr 1fr;
       gap: 0.65rem;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 820px) {
       .filters { grid-template-columns: 1fr; }
     }
     select, input {
@@ -199,18 +183,16 @@ const districts = [
     .cal-cell.selected { border: 2px solid var(--accent); background: var(--accent-soft); }
     .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
     .cal-day-num { font-size: 0.8rem; font-weight: 700; }
-    .cal-dots { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
-    .dot {
-      font-size: 0.68rem;
+    .cal-count {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: #fff;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
-    .dot-Marketing { background: var(--mkt); }
-    .dot-Investment { background: var(--inv); }
-    .dot-Startup { background: var(--stp); }
-    .dot-Tenders { background: var(--tnd); }
 
     .status-line {
       display: flex;
@@ -428,13 +410,7 @@ const districts = [
 
     <section class="controls">
       <div class="top-bar">
-        <div class="cats" id="cat-buttons">
-          <button class="cat-btn active" data-cat="All">All</button>
-          <button class="cat-btn" data-cat="Marketing">Marketing &amp; Expos</button>
-          <button class="cat-btn" data-cat="Investment">Investment</button>
-          <button class="cat-btn" data-cat="Startup">Startup</button>
-          <button class="cat-btn" data-cat="Tenders">Tenders</button>
-        </div>
+        <div style="font-size:0.88rem;font-weight:700;color:var(--muted);">Filter Events &amp; Tenders</div>
         <div class="view-toggle">
           <button class="view-btn active" id="btn-cal-view">Calendar + List</button>
           <button class="view-btn" id="btn-list-view">List Only</button>
@@ -442,6 +418,13 @@ const districts = [
       </div>
 
       <div class="filters">
+        <select id="category-filter">
+          <option value="All">All Categories</option>
+          <option value="Marketing">Marketing &amp; Expos</option>
+          <option value="Investment">Investment</option>
+          <option value="Startup">Startup</option>
+          <option value="Tenders">Tenders</option>
+        </select>
         <select id="district-filter">
           <option value="All">All 38 Districts</option>
           {districts.map(d => <option value={d}>{d}</option>)}
@@ -537,10 +520,14 @@ const districts = [
     let calDate = new Date();
     calDate.setDate(1);
 
-    document.querySelectorAll("#cat-buttons .cat-btn").forEach(btn => {
-      const cat = btn.getAttribute("data-cat");
-      const cnt = cat === "All" ? events.length : events.filter(e => e.category === cat).length;
-      btn.textContent = `${btn.textContent.replace(/\s*\(\d+\)$/, "")} (${cnt})`;
+    const catEl = document.getElementById("category-filter");
+    Array.from(catEl.options).forEach(opt => {
+      const cnt = opt.value === "All" ? events.length : events.filter(e => e.category === opt.value).length;
+      opt.textContent = `${opt.textContent} (${cnt})`;
+    });
+    catEl.addEventListener("change", () => {
+      activeCat = catEl.value;
+      render();
     });
 
     const gridEl = document.getElementById("events-grid");
@@ -603,16 +590,14 @@ const districts = [
         const dayEvents = byDate[iso] || [];
         const isSel = selectedDate === iso ? "selected" : "";
 
-        const counts = {};
-        dayEvents.forEach(e => counts[e.category] = (counts[e.category] || 0) + 1);
-        const dotsHtml = Object.entries(counts)
-          .map(([cat, cnt]) => `<span class="dot dot-${cat}">${cat[0]}:${cnt}</span>`)
-          .join("");
+        const countHtml = dayEvents.length
+          ? `<span class="cal-count">${dayEvents.length} ${dayEvents.length === 1 ? "event" : "events"}</span>`
+          : "";
 
         calGrid.innerHTML += `
           <div class="cal-cell ${isSel}" data-date="${iso}">
             <div class="cal-day-num">${day}</div>
-            <div class="cal-dots">${dotsHtml}</div>
+            <div>${countHtml}</div>
           </div>
         `;
       }
@@ -709,15 +694,6 @@ const districts = [
       renderCalendar();
       renderCards();
     }
-
-    document.querySelectorAll("#cat-buttons .cat-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#cat-buttons .cat-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.getAttribute("data-cat");
-        render();
-      });
-    });
 
     districtEl.addEventListener("change", render);
     searchEl.addEventListener("input", render);

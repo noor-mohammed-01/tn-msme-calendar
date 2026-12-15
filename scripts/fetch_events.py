@@ -51,7 +51,6 @@ DISTRICT_ALIASES = {
 
 INVALID_TOWNS = {"n/a", "na", "unknown", "various", "none", "null", "-", "tamil nadu", "all tn"}
 
-# Direct non-tender event, expo, startup & chamber sites (real future dates)
 DIRECT_EVENT_PAGES = [
     ("TradeFairDates Tamil Nadu", "https://www.tradefairdates.com/Fairs-Tamil-Nadu-R1143-T2-S0.html", "All TN", "Marketing"),
     ("Global Trade Fairs TN", "https://globaltradefairs.com/tradefairs/events_summit_search/india/tamil-nadu", "All TN", "Marketing"),
@@ -74,7 +73,6 @@ DIRECT_EVENT_PAGES = [
     ("StartupTN Events", "https://startuptn.in/", "All TN", "Startup"),
 ]
 
-# Balanced Reclaim TN Tenders API queries (limit=4 per district)
 RECLAIM_QUERIES = [
     ("All TN", ""),
     ("Dharmapuri", "Dharmapuri"),
