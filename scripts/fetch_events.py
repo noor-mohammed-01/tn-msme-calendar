@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import time
 import hashlib
@@ -15,6 +16,8 @@ TODAY = datetime.now(IST).strftime("%Y-%m-%d")
 
 DATA_FILE = os.path.join("data", "events_archive.json")
 SEEN_FILE = os.path.join("data", "seen_urls.json")
+
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GROQ_BASE = "https://api.groq.com/openai/v1"
 
@@ -57,23 +60,19 @@ DISTRICT_ALIASES = {
 
 INVALID_TOWNS = {"n/a", "na", "unknown", "various", "none", "null", "-", "tamil nadu", "all tn", "india"}
 
+# Verified working Tamil Nadu sources (blocked/CAPTCHA sites pruned)
 DIRECT_EVENT_PAGES = [
-    # --- Chambers, Govt, Startup & Incubators ---
+    # --- Chambers, Startups & Incubators ---
     ("CII Tamil Nadu Events", "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029", "All TN", "Investment"),
     ("CII Tamil Nadu Projects & Workshops", "https://www.cii.in/Projects.aspx?SectorID=&ty=N&gid=F&StateID=ST00000029&id=ST00000029", "All TN", "Startup"),
     ("Founders Wing Tamil Nadu", "https://www.founderswing.com/events/state/tamil-nadu", "All TN", "Startup"),
-    ("The Hindu Events", "https://thehinduevents.zohobackstage.in/", "Chennai", "Investment"),
     ("TechSnap Open Hackathons (TN)", "https://techsnap.in/hackathons/open-now", "All TN", "Startup"),
     ("Startup Grants India (StartupTN)", "https://www.startupgrantsindia.com/providers/startuptn", "All TN", "Startup"),
     ("NABARD MABIF Madurai", "https://www.mabif.com/events/", "Madurai", "Startup"),
     ("Knowafest TN Hackathons", "https://www.knowafest.com/", "All TN", "Startup"),
-    ("EDII-TN IEDP Events", "https://www.editn.in/IEDPmain.html", "All TN", "Startup"),
     ("MSME-DFO Training", "https://msmedi-chennai.gov.in/GARMS_Admin/TrainingProgramme.aspx", "All TN", "Startup"),
-    ("Startups Rising TN", "https://startupsrising.com/category/startup-events/", "All TN", "Startup"),
-    ("StartupTN Events", "https://startuptn.in/", "All TN", "Startup"),
 
-    # --- Trade Fairs, Expos, Handlooms & Retail Stalls (Metro + Tier-2/3) ---
-    ("Handloom Expos (Govt of India - TN)", "https://handlooms.nic.in/handloom_expos.php", "All TN", "Marketing"),
+    # --- Trade Fairs, Expos & B2B Shows (Metro + Tier-2/3) ---
     ("TradeIndia Chennai Tradeshows", "https://www.tradeindia.com/tradeshows/city/chennai/187278/", "Chennai", "Marketing"),
     ("TradeIndia Coimbatore Tradeshows", "https://www.tradeindia.com/tradeshows/city/coimbatore/228082/", "Coimbatore", "Marketing"),
     ("TradeIndia Hosur", "https://www.tradeindia.com/tradeshows/venue/hosur-exhibition-center/6976/", "Krishnagiri", "Marketing"),
@@ -84,19 +83,12 @@ DIRECT_EVENT_PAGES = [
     ("AllEvents Chennai Startup", "https://allevents.in/chennai/entrepreneurship", "Chennai", "Startup"),
     ("AllEvents Coimbatore Business", "https://allevents.in/coimbatore/business", "Coimbatore", "Marketing"),
     ("AllEvents Coimbatore Exhibitions", "https://allevents.in/coimbatore/exhibitions", "Coimbatore", "Marketing"),
-    ("BookMyStall Chennai", "https://www.bookmystall.in/stalls/chennai", "Chennai", "Marketing"),
-    ("10times Chennai", "https://10times.com/chennai-in/tradeshows", "Chennai", "Marketing"),
-    ("10times Tiruppur", "https://10times.com/tiruppur-in/tradeshows", "Tiruppur", "Marketing"),
-    ("10times Madurai", "https://10times.com/madurai-in/tradeshows", "Madurai", "Marketing"),
     ("MADITSSIA Madurai Events", "https://maditssia.com/events/", "Madurai", "Investment"),
     ("HOSTIA Hosur", "https://www.hostiahosur.com/", "Krishnagiri", "Marketing"),
     ("Franchise India Events (TN)", "https://www.franchiseindia.in/event.php", "All TN", "Marketing"),
     ("Exhibition Globe (TN)", "https://exhibitionglobe.com/", "All TN", "Marketing"),
-    ("TradeFairDates Tamil Nadu", "https://www.tradefairdates.com/Fairs-Tamil-Nadu-R1143-T2-S0.html", "All TN", "Marketing"),
     ("Global Trade Fairs TN", "https://globaltradefairs.com/tradefairs/events_summit_search/india/tamil-nadu", "All TN", "Marketing"),
-    ("CODISSIA Build Intec", "https://www.buildintec.codissia.com/", "Coimbatore", "Marketing"),
     ("CODISSIA Subcon", "https://www.subcon.codissia.com/", "Coimbatore", "Marketing"),
-    ("CODISSIA Agri Intex", "https://agriintex.codissia.com/", "Coimbatore", "Marketing"),
 
     # --- Tenders (Statewide, Rural, District & Exhibition/Stall Tenders) ---
     ("InfraLens TN Tenders", "https://tenders.infralens.in/tamil-nadu-tenders", "All TN", "Tenders"),
@@ -108,7 +100,6 @@ DIRECT_EVENT_PAGES = [
     ("TenderDetail Dharmapuri", "https://www.tenderdetail.com/State-tenders/tamil-nadu-tenders/dharmapuri-district-tenders", "Dharmapuri", "Tenders"),
     ("TenderKart Shops & Stalls TN", "https://tenderkart.in/tenders/shops-stalls/tamil-nadu/active", "All TN", "Tenders"),
     ("TamilNaduTenders Exhibition", "https://www.tamilnadutenders.in/quicksearch.aspx?st=qs&o=1&si=2&tt=&SerCat=4&SerText=Exhibition%2FEvent+Management&tenders=Exhibition%2FEvent+Management+tenders", "All TN", "Tenders"),
-    ("TendersOnTime Tamil Nadu", "https://www.tendersontime.com/india/tamil-nadu-tenders/", "All TN", "Tenders"),
     ("TendersPlus Tamil Nadu", "https://tendersplus.com/tamil-nadu", "All TN", "Tenders"),
     ("TamilNadu-Tenders.co.in", "https://www.tamilnadu-tenders.co.in/", "All TN", "Tenders"),
 ]
@@ -126,11 +117,18 @@ RECLAIM_QUERIES = [
     ("Tirunelveli", "Tirunelveli"),
 ]
 
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+}
+
+
 def gn_en(q: str) -> str:
     return f"https://news.google.com/rss/search?q={quote_plus(q)}&hl=en-IN&gl=IN&ceid=IN:en"
 
+
 def gn_ta(q: str) -> str:
     return f"https://news.google.com/rss/search?q={quote_plus(q)}&hl=ta&gl=IN&ceid=IN:ta"
+
 
 RSS_FEEDS = [
     ("EN - TN Expos & Trade Fairs",
@@ -138,7 +136,7 @@ RSS_FEEDS = [
     ("TA - TN Expos & Camps",
      gn_ta('(தமிழ்நாடு OR சென்னை OR கோவை OR மதுரை OR சேலம்) (தொழில் கண்காட்சி OR வர்த்தக கண்காட்சி OR முகாம்) when:30d')),
     ("EN - TN Investment & MSME",
-     gn_en('(Tamil Nadu OR SIPCOT OR TIDCO OR Guidance OR MSME) (summit OR "investor meet" OR conclave OR subsidy OR scheme) when:30d')),
+     gn_en('(Tamil Nadu OR SIPCOT OR TIDCO OR Guidance OR MSME) ("upcoming" OR "to host" OR summit OR "investor meet" OR subsidy OR scheme) when:30d')),
     ("TA - TN MSME & Industry",
      gn_ta('(தமிழ்நாடு OR சிறு தொழில் OR MSME OR சிப்காட்) (மாநாடு OR தொழில் முனைவோர் OR கடன் முகாம்) when:30d')),
     ("EN - StartupTN & Innovation",
@@ -156,10 +154,6 @@ RSS_FEEDS = [
     ("PIB Chennai",
      "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
 ]
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-}
 
 
 def format_inr(val) -> str:
@@ -203,11 +197,32 @@ def normalize_district(text: str, fallback: str = "All TN") -> str:
     return fallback
 
 
+def parse_json_events(raw_text: str) -> list[dict]:
+    if not raw_text:
+        return []
+    txt = raw_text.strip()
+    m = re.search(r"```(?:json)?\s*(.*?)```", txt, flags=re.S | re.I)
+    if m:
+        txt = m.group(1).strip()
+    try:
+        parsed = json.loads(txt)
+        return parsed if isinstance(parsed, list) else parsed.get("events", [])
+    except Exception:
+        m2 = re.search(r"(\{.*\}|\[.*\])", txt, flags=re.S)
+        if m2:
+            try:
+                parsed = json.loads(m2.group(1))
+                return parsed if isinstance(parsed, list) else parsed.get("events", [])
+            except Exception:
+                pass
+    return []
+
+
 def fetch_html(url: str) -> str:
     if not url or "news.google.com" in url or "linkedin.com" in url:
         return ""
     try:
-        r = requests.get(url, headers=HEADERS, timeout=12, allow_redirects=True)
+        r = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True)
         if r.status_code == 200 and "text/html" in r.headers.get("content-type", ""):
             return r.text
     except Exception:
@@ -221,13 +236,11 @@ def html_to_clean_text(html: str, max_chars: int = 9500) -> str:
     soup = BeautifulSoup(html, "html.parser")
     for tag in soup(["script", "style", "nav", "footer", "header", "aside", "noscript"]):
         tag.decompose()
-    text = " ".join(soup.get_text(" ", strip=True).split())
-    return text[:max_chars]
+    return " ".join(soup.get_text(" ", strip=True).split())[:max_chars]
 
 
 def fetch_page_text(url: str, fallback: str, max_chars: int = 600) -> str:
-    html = fetch_html(url)
-    text = html_to_clean_text(html, max_chars=max_chars)
+    text = html_to_clean_text(fetch_html(url), max_chars=max_chars)
     return text if len(text) > 100 else fallback[:max_chars]
 
 
@@ -236,8 +249,7 @@ def _walk_jsonld(obj, found: list):
         for item in obj:
             _walk_jsonld(item, found)
     elif isinstance(obj, dict):
-        t = str(obj.get("@type", "")).lower()
-        if "event" in t:
+        if "event" in str(obj.get("@type", "")).lower():
             found.append(obj)
         if "@graph" in obj:
             _walk_jsonld(obj["@graph"], found)
@@ -250,13 +262,11 @@ def extract_jsonld_events(html: str, page_url: str, source_name: str, default_di
     raw_items = []
     for script in soup.find_all("script", type="application/ld+json"):
         try:
-            data = json.loads(script.string or "{}")
-            _walk_jsonld(data, raw_items)
+            _walk_jsonld(json.loads(script.string or "{}"), raw_items)
         except Exception:
             continue
 
-    results = []
-    seen_local = set()
+    results, seen_local = [], set()
     for item in raw_items:
         title = clean_html(item.get("name") or "")[:85]
         start_raw = str(item.get("startDate") or "").strip()
@@ -320,18 +330,16 @@ def extract_jsonld_events(html: str, page_url: str, source_name: str, default_di
 
 
 def fetch_reclaim_tenders() -> list[dict]:
-    events = []
-    seen_ids = set()
+    events, seen_ids = [], set()
     for default_dist, q in RECLAIM_QUERIES:
         try:
             params = {"status": "live", "limit": 12}
             if q:
                 params["q"] = q
-            r = requests.get("https://api.reclaim.city/tenders/v1/tenders", params=params, headers=HEADERS, timeout=12)
+            r = requests.get("https://api.reclaim.city/tenders/v1/tenders", params=params, headers=HEADERS, timeout=15)
             if r.status_code != 200:
                 continue
-            rows = r.json().get("results") or []
-            for row in rows:
+            for row in (r.json().get("results") or []):
                 tid = str(row.get("tender_id") or "").strip()
                 title = (row.get("title") or row.get("short_name") or "").strip()
                 if not tid or not title or tid in seen_ids:
@@ -350,7 +358,6 @@ def fetch_reclaim_tenders() -> list[dict]:
 
                 val_str = format_inr(row.get("value_inr"))
                 corr = row.get("corrigendum_count") or 0
-
                 demand_parts = []
                 if val_str:
                     demand_parts.append(f"Tender Value: {val_str}")
@@ -392,39 +399,86 @@ def fetch_reclaim_tenders() -> list[dict]:
 
 def get_active_groq_models() -> list[str]:
     if not GROQ_API_KEY:
-        raise RuntimeError("GROQ_API_KEY is missing.")
-    r = requests.get(
-        f"{GROQ_BASE}/models",
-        headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
-        timeout=15,
-    )
-    r.raise_for_status()
-    available = {m["id"] for m in r.json().get("data", []) if m.get("active", True)}
-    preferred = [
-        "llama-3.3-70b-versatile",
-        "llama-3.1-8b-instant",
-        "meta-llama/llama-4-scout-17b-16e-instruct",
-        "qwen/qwen3-32b",
-        "qwen/qwen3.8-27b",
-        "openai/gpt-oss-20b",
-    ]
-    pool = [m for m in preferred if m in available]
-    for m in available:
-        low = m.lower()
-        if m not in pool and not any(x in low for x in ["whisper", "guard", "tts", "playai", "safeguard", "prompt", "orpheus"]):
-            pool.append(m)
-    if not pool:
-        raise RuntimeError(f"No usable text models found: {available}")
-    return pool
+        return []
+    try:
+        r = requests.get(f"{GROQ_BASE}/models", headers={"Authorization": f"Bearer {GROQ_API_KEY}"}, timeout=15)
+        r.raise_for_status()
+        available = {m["id"] for m in r.json().get("data", []) if m.get("active", True)}
+        preferred = [
+            "llama-3.3-70b-versatile",
+            "llama-3.1-8b-instant",
+            "meta-llama/llama-4-scout-17b-16e-instruct",
+            "qwen/qwen3-32b",
+            "qwen/qwen3.8-27b",
+            "openai/gpt-oss-120b",
+            "openai/gpt-oss-20b",
+        ]
+        pool = [m for m in preferred if m in available]
+        for m in available:
+            low = m.lower()
+            if m not in pool and not any(x in low for x in ["whisper", "guard", "tts", "playai", "safeguard", "prompt", "orpheus", "allam"]):
+                pool.append(m)
+        return pool
+    except Exception as e:
+        print(f"Groq model list warning: {e}")
+        return []
 
 
-def call_groq_chat(models_pool: list[str], start_idx: int, system_prompt: str, user_content: str) -> list[dict]:
-    for attempt in range(len(models_pool) + 2):
+def get_active_gemini_models() -> list[str]:
+    if not GEMINI_API_KEY:
+        return []
+    try:
+        r = requests.get(f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}", timeout=15)
+        r.raise_for_status()
+        models = []
+        for m in r.json().get("models", []):
+            methods = m.get("supportedGenerationMethods") or []
+            mid = (m.get("name") or "").replace("models/", "")
+            low = mid.lower()
+            if "generateContent" in methods and "flash" in low and not any(x in low for x in ["tts", "image", "audio", "robotics", "computer"]):
+                models.append(mid)
+        models.sort(key=lambda x: (0 if "2.5" in x else 1 if "2.0" in x else 2, len(x)))
+        return models[:4]
+    except Exception as e:
+        print(f"Gemini model list warning: {e}")
+        return []
+
+
+def call_gemini(gemini_models: list[str], system_prompt: str, user_content: str) -> list[dict] | None:
+    if not GEMINI_API_KEY or not gemini_models:
+        return None
+    for model in gemini_models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+        payload = {
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": user_content}]}],
+            "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
+        }
+        try:
+            r = requests.post(url, json=payload, timeout=60)
+            if r.status_code == 429:
+                print(f"  -> Gemini {model} 429, trying next/waiting...")
+                time.sleep(6)
+                continue
+            if r.status_code != 200:
+                print(f"  -> Gemini {model} HTTP {r.status_code}")
+                continue
+            data = r.json()
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            return parse_json_events(text)
+        except Exception as e:
+            print(f"  -> Gemini {model} error: {e}")
+    return None
+
+
+def call_groq(models_pool: list[str], start_idx: int, system_prompt: str, user_content: str) -> list[dict]:
+    if not models_pool:
+        return []
+    for attempt in range(len(models_pool) * 2):
         model = models_pool[(start_idx + attempt) % len(models_pool)]
         payload = {
             "model": model,
             "temperature": 0.1,
-            "response_format": {"type": "json_object"},
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_content},
@@ -433,38 +487,43 @@ def call_groq_chat(models_pool: list[str], start_idx: int, system_prompt: str, u
         try:
             r = requests.post(
                 f"{GROQ_BASE}/chat/completions",
-                headers={
-                    "Authorization": f"Bearer {GROQ_API_KEY}",
-                    "Content-Type": "application/json",
-                },
+                headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
                 json=payload,
                 timeout=60,
             )
             if r.status_code == 429:
-                wait_s = min(int(float(r.headers.get("retry-after", "12"))) + 2, 25)
-                print(f"429 on {model} — rotating/waiting {wait_s}s...")
-                time.sleep(wait_s)
+                if attempt >= len(models_pool):
+                    time.sleep(min(int(float(r.headers.get("retry-after", "10"))) + 2, 20))
+                else:
+                    time.sleep(0.5)
                 continue
             if r.status_code == 400:
-                print(f"400 on {model} — trying next model...")
                 continue
             r.raise_for_status()
-            content = r.json()["choices"][0]["message"]["content"]
-            parsed = json.loads(content)
-            return parsed if isinstance(parsed, list) else parsed.get("events", [])
+            return parse_json_events(r.json()["choices"][0]["message"]["content"])
         except Exception as e:
-            print(f"Model {model} error: {e}")
-            time.sleep(2)
+            print(f"  -> Groq {model} error: {e}")
+            time.sleep(1)
     return []
 
 
-def extract_direct_venue_events(models_pool: list[str]) -> list[dict]:
+def extract_with_llm(gemini_models: list[str], models_pool: list[str], idx: int, system_prompt: str, user_content: str) -> list[dict]:
+    res = call_gemini(gemini_models, system_prompt, user_content)
+    if res is not None:
+        time.sleep(4.2)  # Stay cleanly inside Gemini free 15 RPM without rushing
+        return res
+    res = call_groq(models_pool, idx, system_prompt, user_content[:6500])
+    time.sleep(1.5)
+    return res
+
+
+def extract_direct_venue_events(gemini_models: list[str], models_pool: list[str]) -> list[dict]:
     all_events = []
     for idx, (name, url, default_dist, default_cat) in enumerate(DIRECT_EVENT_PAGES):
         print(f"Scanning direct event site: {name}")
         html = fetch_html(url)
         if not html:
-            print(f"  -> Blocked or empty HTML (skipped)")
+            print("  -> Blocked or empty HTML (skipped)")
             continue
 
         jsonld_evs = extract_jsonld_events(html, url, name, default_dist, default_cat)
@@ -475,19 +534,21 @@ def extract_direct_venue_events(models_pool: list[str]) -> list[dict]:
 
         page_text = html_to_clean_text(html, max_chars=9500)
         if len(page_text) < 120:
+            print("  -> JS-rendered or minimal text (<120 chars, skipped)")
             continue
 
         system_prompt = (
             f"Today is {TODAY}. Extract ALL upcoming Tamil Nadu events, expos, conclaves, startup/hackathon meets, MSME training programmes, or tenders listed on this webpage ({name}, default district: {default_dist}). "
             "STRICTLY include ONLY events in Tamil Nadu (or statewide TN) — skip other states. Skip pay-to-publish academic paper conferences. "
             f"Include ONLY events whose end_date (or event_date) is >= {TODAY} (skip already-finished past events). "
-            "Return ONLY valid JSON: {\"events\": [...]}.\n"
+            'Return ONLY valid JSON: {"events": [...]}.\n'
             "Each item MUST have: title (max 85 chars), category (Marketing|Investment|Startup|Tenders), "
             f"district (38 TN districts or {default_dist}), town, event_date (YYYY-MM-DD), end_date (YYYY-MM-DD or same as event_date), date_label, summary (1-2 sentences), "
             "demand_signal (ONLY stated numbers like '2000+ exhibitors', 'Free entry', 'Rs 13.21 Cr'; else ''), "
             "flow ({what, when_where, who, cost_entry, next_step})."
         )
-        evs = call_groq_chat(models_pool, idx, system_prompt, page_text)
+        evs = extract_with_llm(gemini_models, models_pool, idx, system_prompt, page_text)
+        print(f"  -> LLM extracted {len(evs)} items")
         for ev in evs:
             if not isinstance(ev, dict):
                 continue
@@ -533,8 +594,6 @@ def extract_direct_venue_events(models_pool: list[str]) -> list[dict]:
                 "status": "upcoming",
                 "synced_at": TODAY,
             })
-        print(f"  -> Groq extracted {len(evs)} raw items")
-        time.sleep(3)
     return all_events
 
 
@@ -556,8 +615,7 @@ def save_json(path: str, data) -> None:
 
 
 def collect_rss_candidates(seen_urls: set[str]) -> tuple[list[dict], list[str]]:
-    candidates = []
-    newly_checked = []
+    candidates, newly_checked = [], []
     for source_name, url in RSS_FEEDS:
         if len(candidates) >= MAX_RSS_NEW_PER_RUN:
             break
@@ -588,6 +646,21 @@ def collect_rss_candidates(seen_urls: set[str]) -> tuple[list[dict], list[str]]:
         except Exception as e:
             print(f"Feed error ({source_name}): {e}")
     return candidates, newly_checked
+
+
+def clean_existing_archive(archive: list[dict]) -> list[dict]:
+    past_news_re = re.compile(r"\b(mous?\s+worth|secures\s+rs|pledged|breaks\s+ground|signed\s+mous?|held\s+yesterday|concluded)\b", re.I)
+    cleaned = []
+    for ev in archive:
+        if ev.get("date_type") == "undated" and past_news_re.search(f"{ev.get('title','')} {ev.get('summary','')}"):
+            continue
+        dist = normalize_district(f"{ev.get('district','')} {ev.get('town','')}", fallback=ev.get("district", "All TN"))
+        ev["district"] = dist
+        ev["town"] = clean_town(ev.get("town", ""), dist)
+        d = ev.get("end_date") or ev.get("event_date", TODAY)
+        ev["status"] = "archived" if (ev.get("date_type") == "dated" and d < TODAY) else "upcoming"
+        cleaned.append(ev)
+    return cleaned
 
 
 def merge_events(archive: list[dict], new_events: list[dict]) -> list[dict]:
@@ -624,10 +697,14 @@ def merge_events(archive: list[dict], new_events: list[dict]) -> list[dict]:
 
 
 def main():
-    models_pool = get_active_groq_models()
-    print(f"Active Groq models rotating: {models_pool}")
+    if not GEMINI_API_KEY and not GROQ_API_KEY:
+        raise RuntimeError("Set at least GEMINI_API_KEY or GROQ_API_KEY.")
 
-    archive = load_json(DATA_FILE, [])
+    gemini_models = get_active_gemini_models()
+    models_pool = get_active_groq_models()
+    print(f"LLM setup -> Gemini models: {gemini_models} | Groq fallback: {models_pool}")
+
+    archive = clean_existing_archive(load_json(DATA_FILE, []))
     seen_list = load_json(SEEN_FILE, [])
     seen_urls = set(seen_list)
     for ev in archive:
@@ -637,7 +714,7 @@ def main():
     reclaim_events = fetch_reclaim_tenders()
     print(f"Fetched {len(reclaim_events)} live dated tenders from Reclaim API.")
 
-    direct_events = extract_direct_venue_events(models_pool)
+    direct_events = extract_direct_venue_events(gemini_models, models_pool)
     print(f"Extracted {len(direct_events)} dated events from direct sites.")
 
     candidates, newly_checked = collect_rss_candidates(seen_urls)
@@ -645,14 +722,14 @@ def main():
 
     rss_events = []
     rss_system_prompt = (
-        f"You extract Tamil Nadu business, MSME, startup, investment, expo, camp, and tender events. Today is {TODAY}. "
+        f"You extract UPCOMING Tamil Nadu business, MSME, startup, investment, expo, camp, and tender events. Today is {TODAY}. "
         "Inputs may be in English OR Tamil — ALWAYS output all fields in clear, simple English. "
-        "Keep ALL Tamil Nadu expos, trade fairs, investment summits, startup/hackathon/incubator calls, MSME schemes/camps, and open tenders. "
-        "Only skip crime, weather, or pure politics. If an exact future date is stated, set has_exact_date=true and event_date=YYYY-MM-DD. "
-        f"If no exact day is stated, set has_exact_date=false, event_date={TODAY}, date_label='Open / Check Notice'.\n\n"
-        "Return ONLY valid JSON: {\"events\": [...]}.\n"
+        "STRICTLY SKIP post-event news reports, past summaries ('MoUs signed', 'pledged', 'secures investment', 'breaks ground', 'concluded'), crime, weather, and politics. "
+        "Keep ONLY genuine upcoming events, expos, calls, schemes, or tenders a user can still attend, register for, or bid on. "
+        f"If an exact future date is stated, set has_exact_date=true and event_date=YYYY-MM-DD. Else set has_exact_date=false, event_date={TODAY}, date_label='Open / Check Notice'.\n\n"
+        'Return ONLY valid JSON: {"events": [...]}.\n'
         "For EACH kept item: idx, title (max 85 chars), category (Marketing|Investment|Startup|Tenders), district (38 TN districts or All TN), "
-        "town, has_exact_date (boolean), event_date (YYYY-MM-DD), end_date (YYYY-MM-DD or same as event_date), date_label, summary (1-2 sentences), demand_signal (ONLY stated numbers/scale, else \"\"), "
+        "town, has_exact_date (boolean), event_date (YYYY-MM-DD), end_date (YYYY-MM-DD or same as event_date), date_label, summary (1-2 sentences), demand_signal (ONLY stated numbers/scale, else ''), "
         "flow ({what, when_where, who, cost_entry, next_step})."
     )
 
@@ -663,7 +740,7 @@ def main():
             for j, it in enumerate(batch)
         ]
         print(f"Processing RSS batch {b_idx + 1} ({len(batch)} items)...")
-        res = call_groq_chat(models_pool, b_idx, rss_system_prompt, json.dumps(compact, ensure_ascii=False))
+        res = extract_with_llm(gemini_models, models_pool, b_idx, rss_system_prompt, json.dumps(compact, ensure_ascii=False))
         for ev in res:
             if not isinstance(ev, dict):
                 continue
@@ -710,11 +787,6 @@ def main():
                 "status": "archived" if (has_date and end_date < TODAY) else "upcoming",
                 "synced_at": TODAY,
             })
-        time.sleep(3)
-
-    for old in archive:
-        d = old.get("end_date") or old.get("event_date", TODAY)
-        old["status"] = "archived" if (old.get("date_type") == "dated" and d < TODAY) else "upcoming"
 
     archive = merge_events(archive, reclaim_events + direct_events + rss_events)
     archive.sort(key=lambda x: (x.get("status") != "upcoming", x.get("date_type") != "dated", x.get("event_date", "9999-99-99")))
@@ -727,3 +799,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

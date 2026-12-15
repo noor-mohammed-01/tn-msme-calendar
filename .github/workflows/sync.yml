@@ -1,53 +1,29 @@
 name: Sync TN MSME Events
 
-
-
 on:
-
   schedule:
-
     - cron: '0 2,14 * * *'
-
   workflow_dispatch:
 
-
-
 permissions:
-
   contents: write
 
-
-
 jobs:
-
   fetch:
-
     runs-on: ubuntu-latest
-
     steps:
-
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
-
         with:
-
           python-version: '3.12'
-
       - run: pip install -r scripts/requirements.txt
-
       - env:
-
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-
         run: python scripts/fetch_events.py
-
       - run: |
-
           git config user.name "github-actions[bot]"
-
           git config user.email "github-actions[bot]@users.noreply.github.com"
-
           git add data/events_archive.json data/seen_urls.json
-
           git diff --staged --quiet || (git commit -m "chore: auto-sync TN events" && git pull --rebase -X ours origin main && git push)
+
