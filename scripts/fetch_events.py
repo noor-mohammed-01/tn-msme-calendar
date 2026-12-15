@@ -153,38 +153,37 @@ def fetch_reclaim_tenders() -> list[dict]:
             r = requests.get("https://api.reclaim.city/tenders/v1/tenders", params=params, headers=HEADERS, timeout=12)
             if r.status_code != 200:
                 continue
-            payload = r.json()
-            rows = payload if isinstance(payload, list) else (payload.get("tenders") or payload.get("items") or payload.get("data") or [])
+            rows = r.json().get("results") or []
             for row in rows:
-                tid = str(row.get("tender_id") or row.get("id") or "").strip()
-                title = (row.get("title") or row.get("work_description") or "").strip()
+                tid = str(row.get("tender_id") or "").strip()
+                title = (row.get("title") or row.get("short_name") or "").strip()
                 if not tid or not title or tid in seen_ids:
                     continue
                 seen_ids.add(tid)
 
-                raw_close = str(row.get("bid_submission_end_date") or row.get("closing_date") or row.get("close_date") or TODAY)
+                raw_close = str(row.get("closing_at") or TODAY)
                 ev_date = raw_close[:10] if len(raw_close) >= 10 and raw_close[4] == "-" else TODAY
                 if ev_date < TODAY:
                     continue
 
-                org = (row.get("organisation") or row.get("department") or "TN Govt Department").strip()
-                loc = (row.get("location") or row.get("district") or default_dist).strip()
+                org = (row.get("organisation") or "TN Govt Department").strip()
+                loc = (row.get("location") or default_dist).strip()
+                prod_cat = (row.get("product_category") or row.get("category") or "Works").strip()
                 dist = normalize_district(f"{loc} {title} {org}")
                 if dist == "All TN" and default_dist != "All TN":
                     dist = default_dist
 
-                val = row.get("tender_value") or row.get("value")
-                emd = row.get("emd_amount") or row.get("emd")
-                val_str = f"Rs {int(float(val)):,}" if val and str(val).replace(".", "", 1).isdigit() and float(val) > 0 else ""
-                emd_str = f"Rs {int(float(emd)):,}" if emd and str(emd).replace(".", "", 1).isdigit() and float(emd) > 0 else "Check notice"
+                val = row.get("value_inr")
+                val_str = f"Rs {int(float(val)):,}" if val and float(val) > 0 else ""
+                corr = row.get("corrigendum_count") or 0
 
                 demand_parts = []
                 if val_str:
                     demand_parts.append(f"Tender Value: {val_str}")
-                if emd_str != "Check notice":
-                    demand_parts.append(f"EMD: {emd_str}")
+                if corr:
+                    demand_parts.append(f"{corr} corrigendum" + ("s" if corr > 1 else ""))
 
-                url = f"https://tenders.reclaimchennai.city/tender/{tid}"
+                url = row.get("page_url") or f"https://tenders.reclaimchennai.city/tender/{tid}"
                 events.append({
                     "id": hashlib.md5(tid.encode()).hexdigest()[:12],
                     "title": title[:85],
@@ -193,14 +192,14 @@ def fetch_reclaim_tenders() -> list[dict]:
                     "town": loc if loc.lower() != dist.lower() else "",
                     "event_date": ev_date,
                     "date_label": f"Closes {ev_date}",
-                    "summary": f"{org} has invited bids for this tender in {loc or dist}.",
+                    "summary": f"{org} ({prod_cat}) — bids close {ev_date} in {loc or dist}.",
                     "demand_signal": " · ".join(demand_parts),
                     "flow": {
-                        "what": f"{title} (Tender ID: {tid}) issued by {org}.",
-                        "when_where": f"Closes on {ev_date} · Location: {loc or dist}.",
-                        "who": "Eligible registered contractors, suppliers, and MSMEs matching tender class.",
-                        "cost_entry": f"Tender Value: {val_str or 'As per BOQ'} · EMD: {emd_str}.",
-                        "next_step": "Open the indexed notice below to download BOQ/NIT PDFs and verify on tntenders.gov.in.",
+                        "what": f"{title} (ID: {tid}) issued by {org} under {prod_cat}.",
+                        "when_where": f"Closes {raw_close.replace('T', ' ')[:16]} · Location: {loc or dist}" + (f" (Pin {row.get('pincode')})" if row.get("pincode") else ""),
+                        "who": f"Registered contractors & suppliers in {prod_cat} matching tender eligibility.",
+                        "cost_entry": f"Tender Value: {val_str or 'As per BOQ'}. Check indexed PDFs for EMD & fee.",
+                        "next_step": "Open the indexed notice below to view BOQ/NIT PDFs and verify on tntenders.gov.in.",
                     },
                     "source_url": url,
                     "source_name": "Reclaim TN Tenders API",
@@ -235,7 +234,7 @@ def get_active_groq_models() -> list[str]:
     pool = [m for m in preferred if m in available]
     for m in available:
         low = m.lower()
-        if m not in pool and not any(x in low for x in ["whisper", "guard", "tts", "playai", "safeguard", "prompt"]):
+        if m not in pool and not any(x in low for x in ["whisper", "guard", "tts", "playai", "safeguard", "prompt", "orpheus"]):
             pool.append(m)
     if not pool:
         raise RuntimeError(f"No usable text models found: {available}")
