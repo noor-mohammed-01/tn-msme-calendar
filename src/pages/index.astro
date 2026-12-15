@@ -21,7 +21,7 @@ const districts = [
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TN Events Radar — Tamil Nadu Business, Startup & MSME Calendar</title>
-  <style>
+  <style is:global>
     :root {
       --bg: #f6f3ee;
       --surface: #ffffff;
@@ -669,7 +669,7 @@ const districts = [
           </div>
           <div>
             <div class="card-meta" style="margin-bottom:0.5rem;">
-              <span>&#128205; ${ev.district}${ev.town ? ` (${ev.town})` : ""}</span>
+              <span>&#128205; ${ev.district}${ev.town && ev.town.toLowerCase() !== ev.district.toLowerCase() ? ` (${ev.town})` : ""}</span>
               ${demandParts.length ? `<span class="demand-pill">${demandParts.join(" · ")}</span>` : ""}
             </div>
             <div class="card-cta">Click for 5-step easy-read flow &rarr;</div>

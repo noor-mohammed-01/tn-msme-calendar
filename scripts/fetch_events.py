@@ -17,8 +17,8 @@ DATA_FILE = os.path.join("data", "events_archive.json")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GROQ_BASE = "https://api.groq.com/openai/v1"
 
-BATCH_SIZE = 8
-MAX_CANDIDATES = 48
+BATCH_SIZE = 7
+MAX_PER_FEED = 6
 
 TN_DISTRICTS = [
     "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore",
@@ -32,21 +32,18 @@ TN_DISTRICTS = [
 ]
 
 RSS_FEEDS = [
-    # Marketing / Expos / Trade Fairs
-    ("Google News - TN Expos & Trade Fairs",
-     f"https://news.google.com/rss/search?q={quote_plus('Tamil Nadu trade fair OR expo OR MSME exhibition 2026')}&hl=en-IN&gl=IN&ceid=IN:en"),
-    ("Google News - Chennai & Coimbatore Expos",
-     f"https://news.google.com/rss/search?q={quote_plus('(Chennai OR Coimbatore OR Madurai OR Salem) industrial expo OR business summit 2026')}&hl=en-IN&gl=IN&ceid=IN:en"),
-    # Investment / Industrial Summits
-    ("Google News - TN Investment & SIPCOT",
-     f"https://news.google.com/rss/search?q={quote_plus('Tamil Nadu investment summit OR TIDCO OR Guidance Tamil Nadu OR SIPCOT 2026')}&hl=en-IN&gl=IN&ceid=IN:en"),
-    # Startup / Innovation / MSME Workshops
-    ("Google News - StartupTN & TN Startups",
-     f"https://news.google.com/rss/search?q={quote_plus('StartupTN OR Tamil Nadu startup event OR MSME conclave OR hackathon 2026')}&hl=en-IN&gl=IN&ceid=IN:en"),
-    # Tenders / Procurement
+    ("Google News - TN Upcoming Expos & Trade Fairs",
+     f"https://news.google.com/rss/search?q={quote_plus('(Tamil Nadu OR Chennai OR Coimbatore) (expo OR "trade fair" OR exhibition OR conclave) (upcoming OR 2027 OR December) when:21d')}&hl=en-IN&gl=IN&ceid=IN:en"),
+    ("Google News - TN Investment & Industrial Summits",
+     f"https://news.google.com/rss/search?q={quote_plus('(Tamil Nadu OR Guidance TN OR SIPCOT OR TIDCO) (investment summit OR investor meet OR industrial park) when:21d')}&hl=en-IN&gl=IN&ceid=IN:en"),
+    ("Google News - StartupTN & MSME Workshops",
+     f"https://news.google.com/rss/search?q={quote_plus('(StartupTN OR Tamil Nadu MSME) (hackathon OR summit OR accelerator OR registration OR pitch) when:21d')}&hl=en-IN&gl=IN&ceid=IN:en"),
     ("Google News - TN Tenders & Procurement",
-     f"https://news.google.com/rss/search?q={quote_plus('Tamil Nadu tender OR TNHB OR PWD OR SIPCOT tender 2026')}&hl=en-IN&gl=IN&ceid=IN:en"),
-    # Official PIB Press Releases (Chennai)
+     f"https://news.google.com/rss/search?q={quote_plus('(Tamil Nadu OR TNHB OR PWD OR SIPCOT OR CMRL) tender deadline OR bids invited when:14d')}&hl=en-IN&gl=IN&ceid=IN:en"),
+    ("Google News - West & North TN Districts",
+     f"https://news.google.com/rss/search?q={quote_plus('(Dharmapuri OR Krishnagiri OR Hosur OR Salem OR Erode OR Tiruppur OR Vellore) (expo OR MSME OR tender OR startup OR summit) when:30d')}&hl=en-IN&gl=IN&ceid=IN:en"),
+    ("Google News - South & Central TN Districts",
+     f"https://news.google.com/rss/search?q={quote_plus('(Madurai OR Tiruchirappalli OR Trichy OR Tirunelveli OR Thoothukudi OR Thanjavur) (expo OR MSME OR tender OR startup OR summit) when:30d')}&hl=en-IN&gl=IN&ceid=IN:en"),
     ("PIB Chennai",
      "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
 ]
@@ -64,24 +61,22 @@ def clean_html(raw: str) -> str:
 
 
 def fetch_page_text(url: str, fallback: str) -> str:
-    """Try to read actual article paragraphs; fall back cleanly to RSS snippet."""
     if not url or "news.google.com" in url:
-        return fallback[:550]
+        return fallback[:500]
     try:
         r = requests.get(url, headers=HEADERS, timeout=5, allow_redirects=True)
         if r.status_code != 200 or "text/html" not in r.headers.get("content-type", ""):
-            return fallback[:550]
+            return fallback[:500]
         soup = BeautifulSoup(r.text, "html.parser")
         for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
             tag.decompose()
         paras = [p.get_text(" ", strip=True) for p in soup.find_all("p")]
-        body = " ".join(p for p in paras if len(p) > 35)
-        body = " ".join(body.split())
+        body = " ".join(" ".join(p for p in paras if len(p) > 35).split())
         if len(body) > 120:
-            return body[:650]
+            return body[:600]
     except Exception:
         pass
-    return fallback[:550]
+    return fallback[:500]
 
 
 def pick_active_groq_model() -> str:
@@ -94,7 +89,6 @@ def pick_active_groq_model() -> str:
     )
     r.raise_for_status()
     models = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
-    # Prefer fast non-whisper/non-guard text models
     preferred = [
         "llama-3.3-70b-versatile",
         "llama-3.1-8b-instant",
@@ -127,17 +121,18 @@ def call_groq_batch(model: str, items: list[dict]) -> list[dict]:
 
     system_prompt = (
         f"You extract Tamil Nadu business, MSME, startup, investment, expo, and tender events. Today is {TODAY}. "
-        "Keep ONLY real, actionable events, expos, summits, workshops, grant/startup calls, or tenders in Tamil Nadu. "
-        "Skip generic political news, crime, weather, or unrelated national stories.\n\n"
+        "Keep ONLY actionable events, expos, summits, workshops, startup/grant calls, or open tenders in Tamil Nadu. "
+        "SKIP past post-event recaps (e.g. 'concluded', 'MoUs signed last month') unless they announce an upcoming date or open deadline. "
+        "SKIP generic politics, crime, or weather.\n\n"
         "Return ONLY valid JSON: {\"events\": [...]}.\n"
         "For EACH kept item, output:\n"
         "- idx (int matching input)\n"
         "- title (clear plain-English title, max 85 chars)\n"
         "- category (strictly one of: Marketing, Investment, Startup, Tenders)\n"
-        f"- district (one of the 38 Tamil Nadu districts like Chennai, Coimbatore, Madurai, Salem, etc., or \"All TN\" if statewide)\n"
-        "- town (specific venue/town if known, else \"\")\n"
-        "- event_date (YYYY-MM-DD of the event or deadline; if month/day only, infer nearest upcoming date from today; if no date at all, use published date)\n"
-        "- date_label (short human label, e.g. \"18 Dec 2026\" or \"Deadline: 22 Dec 2026\")\n"
+        "- district (one of the 38 Tamil Nadu districts, or \"All TN\" if statewide)\n"
+        "- town (specific town/venue if different from district, else \"\")\n"
+        f"- event_date (YYYY-MM-DD of the event or deadline; if upcoming month/day only, use nearest date >= {TODAY}; if no date stated, use {TODAY})\n"
+        "- date_label (short human label, e.g. \"18 Dec 2026\" or \"Deadline: 28 Dec 2026\")\n"
         "- summary (1-2 crisp, simple sentences for card preview)\n"
         "- demand_signal (ONLY facts explicitly stated in text like \"500+ exhibitors\", \"Rs 813 Cr project\", \"2,000+ attendees\"; else \"\")\n"
         "- flow (object with 5 ultra-clear, jargon-free strings for basic readers):\n"
@@ -175,8 +170,7 @@ def call_groq_batch(model: str, items: list[dict]) -> list[dict]:
             continue
         r.raise_for_status()
         content = r.json()["choices"][0]["message"]["content"]
-        parsed = json.loads(content)
-        return parsed.get("events", [])
+        return json.loads(content).get("events", [])
     return []
 
 
@@ -185,9 +179,12 @@ def collect_candidates() -> list[dict]:
     candidates = []
     for source_name, url in RSS_FEEDS:
         print(f"Fetching feed: {source_name}")
+        added = 0
         try:
             feed = feedparser.parse(url)
-            for entry in feed.entries[:12]:
+            for entry in feed.entries:
+                if added >= MAX_PER_FEED:
+                    break
                 link = (entry.get("link") or "").strip()
                 title = clean_html(entry.get("title", ""))
                 if not link or not title or link in seen_links:
@@ -203,8 +200,7 @@ def collect_candidates() -> list[dict]:
                     "published": pub,
                     "body_text": body_text,
                 })
-                if len(candidates) >= MAX_CANDIDATES:
-                    return candidates
+                added += 1
         except Exception as e:
             print(f"Feed error ({source_name}): {e}")
     return candidates
@@ -241,7 +237,7 @@ def main():
     print(f"Using Groq model: {model}")
 
     candidates = collect_candidates()
-    print(f"Collected {len(candidates)} raw candidates.")
+    print(f"Collected {len(candidates)} balanced candidates across all feeds.")
 
     extracted = []
     for i in range(0, len(candidates), BATCH_SIZE):
@@ -258,20 +254,24 @@ def main():
                 ev_date = (ev.get("event_date") or TODAY).strip()[:10]
                 if len(ev_date) != 10 or ev_date[4] != "-":
                     ev_date = TODAY
+                district = normalize_district(ev.get("district", "All TN"))
+                town = (ev.get("town") or "").strip()
+                if town.lower() == district.lower():
+                    town = ""
                 flow = ev.get("flow") or {}
                 item = {
                     "id": hashlib.md5(f"{title.lower()}|{ev_date}".encode()).hexdigest()[:12],
                     "title": title,
                     "category": ev.get("category") if ev.get("category") in {"Marketing", "Investment", "Startup", "Tenders"} else "Marketing",
-                    "district": normalize_district(ev.get("district", "All TN")),
-                    "town": (ev.get("town") or "").strip(),
+                    "district": district,
+                    "town": town,
                     "event_date": ev_date,
                     "date_label": (ev.get("date_label") or ev_date).strip(),
                     "summary": (ev.get("summary") or "").strip(),
                     "demand_signal": (ev.get("demand_signal") or "").strip(),
                     "flow": {
                         "what": (flow.get("what") or ev.get("summary") or "").strip(),
-                        "when_where": (flow.get("when_where") or f"{ev_date} · {ev.get('district', 'Tamil Nadu')}").strip(),
+                        "when_where": (flow.get("when_where") or f"{ev_date} · {district}").strip(),
                         "who": (flow.get("who") or "MSMEs, business owners, and relevant professionals.").strip(),
                         "cost_entry": (flow.get("cost_entry") or "Not stated in notice — check official link.").strip(),
                         "next_step": (flow.get("next_step") or "Open the original source link for full details and registration.").strip(),
@@ -286,16 +286,14 @@ def main():
                 extracted.append(item)
         except Exception as e:
             print(f"Batch error: {e}")
-        time.sleep(2)
+        time.sleep(8)
 
     archive = load_archive()
 
-    # Refresh archive statuses against TODAY
     for old in archive:
         d = old.get("event_date", TODAY)
         old["status"] = "archived" if d < TODAY else "upcoming"
 
-    # Deduplicate & merge
     for new_ev in extracted:
         matched = None
         for old in archive:
