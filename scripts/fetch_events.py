@@ -20,7 +20,7 @@ GROQ_BASE = "https://api.groq.com/openai/v1"
 
 BATCH_SIZE = 5
 MAX_PER_FEED = 4
-MAX_NEW_PER_RUN = 56
+MAX_RSS_NEW_PER_RUN = 35
 
 TN_DISTRICTS = [
     "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore",
@@ -31,6 +31,17 @@ TN_DISTRICTS = [
     "Thanjavur", "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli",
     "Tirupattur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur",
     "Vellore", "Viluppuram", "Virudhunagar"
+]
+
+# Direct official event / expo / startup pages (contain real multi-month future dates)
+DIRECT_EVENT_PAGES = [
+    ("CODISSIA Build Intec", "https://www.buildintec.codissia.com/", "Coimbatore", "Marketing"),
+    ("CODISSIA CSF", "https://www.csf.codissia.com/", "Coimbatore", "Marketing"),
+    ("CODISSIA Subcon", "https://www.subcon.codissia.com/", "Coimbatore", "Marketing"),
+    ("CODISSIA Agri Intex", "https://agriintex.codissia.com/", "Coimbatore", "Marketing"),
+    ("Chennai Trade Centre (TheExpoCo)", "https://theexpoco.com/venue/chennai-trade-centre", "Chennai", "Marketing"),
+    ("Chennai Trade Centre (Luminik)", "https://www.luminik.io/events/venues/chennai-trade-centre/", "Chennai", "Marketing"),
+    ("StartupTN Events", "https://startuptn.in/", "All TN", "Startup"),
 ]
 
 def gn_en(q: str) -> str:
@@ -45,7 +56,7 @@ RSS_FEEDS = [
     ("TA - TN Expos & Camps",
      gn_ta('(தமிழ்நாடு OR சென்னை OR கோவை OR மதுரை OR சேலம்) (தொழில் கண்காட்சி OR வர்த்தக கண்காட்சி OR முகாம்) when:30d')),
     ("EN - TN Investment & MSME",
-     gn_en('(Tamil Nadu OR SIPCOT OR TIDCO OR Guidance OR MSME) (summit OR "investor meet" OR conclave OR subsidy OR scheme OR registration) when:30d')),
+     gn_en('(Tamil Nadu OR SIPCOT OR TIDCO OR Guidance OR MSME) (summit OR "investor meet" OR conclave OR subsidy OR scheme) when:30d')),
     ("TA - TN MSME & Industry",
      gn_ta('(தமிழ்நாடு OR சிறு தொழில் OR MSME OR சிப்காட்) (மாநாடு OR தொழில் முனைவோர் OR கடன் முகாம்) when:30d')),
     ("EN - StartupTN & Innovation",
@@ -82,26 +93,25 @@ def clean_html(raw: str) -> str:
     return " ".join(soup.get_text(" ", strip=True).split())
 
 
-def fetch_page_text(url: str, fallback: str) -> str:
+def fetch_page_text(url: str, fallback: str, max_chars: int = 550) -> str:
     if not url or "news.google.com" in url:
-        return fallback[:450]
+        return fallback[:max_chars]
     try:
-        r = requests.get(url, headers=HEADERS, timeout=5, allow_redirects=True)
+        r = requests.get(url, headers=HEADERS, timeout=8, allow_redirects=True)
         if r.status_code != 200 or "text/html" not in r.headers.get("content-type", ""):
-            return fallback[:450]
+            return fallback[:max_chars]
         soup = BeautifulSoup(r.text, "html.parser")
         for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
             tag.decompose()
-        paras = [p.get_text(" ", strip=True) for p in soup.find_all("p")]
-        body = " ".join(" ".join(p for p in paras if len(p) > 35).split())
-        if len(body) > 120:
-            return body[:550]
+        text = " ".join(soup.get_text(" ", strip=True).split())
+        if len(text) > 100:
+            return text[:max_chars]
     except Exception:
         pass
-    return fallback[:450]
+    return fallback[:max_chars]
 
 
-def pick_active_groq_model() -> str:
+def get_active_groq_models() -> list[str]:
     if not GROQ_API_KEY:
         raise RuntimeError("GROQ_API_KEY is missing.")
     r = requests.get(
@@ -110,91 +120,128 @@ def pick_active_groq_model() -> str:
         timeout=15,
     )
     r.raise_for_status()
-    models = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
+    available = {m["id"] for m in r.json().get("data", []) if m.get("active", True)}
     preferred = [
         "llama-3.3-70b-versatile",
         "llama-3.1-8b-instant",
+        "meta-llama/llama-4-scout-17b-16e-instruct",
         "qwen/qwen3-32b",
         "qwen/qwen3.8-27b",
-        "meta-llama/llama-4-scout-17b-16e-instruct",
         "openai/gpt-oss-20b",
     ]
-    for p in preferred:
-        if p in models:
-            return p
-    for m in models:
+    pool = [m for m in preferred if m in available]
+    for m in available:
         low = m.lower()
-        if not any(x in low for x in ["whisper", "guard", "tts", "playai", "safeguard"]):
-            return m
-    raise RuntimeError(f"No usable text model found in Groq account: {models}")
+        if m not in pool and not any(x in low for x in ["whisper", "guard", "tts", "playai", "safeguard", "prompt"]):
+            pool.append(m)
+    if not pool:
+        raise RuntimeError(f"No usable text models found: {available}")
+    return pool
 
 
-def call_groq_batch(model: str, items: list[dict]) -> list[dict]:
-    compact_items = [
-        {
-            "idx": i,
-            "source": it["source_name"],
-            "published": it["published"],
-            "title": it["raw_title"],
-            "details": it["body_text"],
+def call_groq_chat(models_pool: list[str], start_idx: int, system_prompt: str, user_content: str) -> list[dict]:
+    for attempt in range(len(models_pool) + 2):
+        model = models_pool[(start_idx + attempt) % len(models_pool)]
+        payload = {
+            "model": model,
+            "temperature": 0.1,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
         }
-        for i, it in enumerate(items)
-    ]
-
-    system_prompt = (
-        f"You extract Tamil Nadu business, MSME, startup, investment, expo, camp, and tender events. Today is {TODAY}. "
-        "Inputs may be in English OR Tamil — ALWAYS output all fields in clear, simple English. "
-        "Keep ALL Tamil Nadu expos, trade fairs, investment summits, startup/hackathon/incubator calls, MSME schemes/camps, and open tenders. "
-        f"Only skip crime, weather, or pure politics. If an active expo/summit/startup announcement has no exact day in the headline, keep it with event_date = {TODAY} and date_label = 'Check Notice / Upcoming'.\n\n"
-        "Return ONLY valid JSON: {\"events\": [...]}.\n"
-        "For EACH kept item, output:\n"
-        "- idx (int matching input)\n"
-        "- title (clear plain-English title, max 85 chars)\n"
-        "- category (strictly one of: Marketing, Investment, Startup, Tenders)\n"
-        "- district (one of the 38 Tamil Nadu districts, or \"All TN\" if statewide)\n"
-        "- town (specific taluk, town, or venue if different from district, else \"\")\n"
-        f"- event_date (YYYY-MM-DD of the event or deadline; if upcoming/open and no exact day is stated, use {TODAY} or nearest upcoming date >= {TODAY})\n"
-        "- date_label (short human label, e.g. \"18 Dec 2026\" or \"Open / Check Notice\")\n"
-        "- summary (1-2 crisp, simple sentences for card preview)\n"
-        "- demand_signal (ONLY facts explicitly stated in text like \"500+ exhibitors\", \"Rs 813 Cr project\", \"2,000+ attendees\"; else \"\")\n"
-        "- flow (object with 5 ultra-clear, jargon-free strings for basic readers):\n"
-        "  - what: 1-2 simple sentences explaining what this event/tender/camp is.\n"
-        "  - when_where: Date, timing if mentioned, taluk/town/venue and district.\n"
-        "  - who: Who should attend, exhibit, or apply (in plain words).\n"
-        "  - cost_entry: Ticket/registration fee, EMD, or project value if stated; else \"Not stated in notice — check official link\".\n"
-        "  - next_step: Simple 1-sentence action on what the reader should do next."
-    )
-
-    payload = {
-        "model": model,
-        "temperature": 0.1,
-        "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": json.dumps(compact_items, ensure_ascii=False)},
-        ],
-    }
-
-    for attempt in range(4):
-        r = requests.post(
-            f"{GROQ_BASE}/chat/completions",
-            headers={
-                "Authorization": f"Bearer {GROQ_API_KEY}",
-                "Content-Type": "application/json",
-            },
-            json=payload,
-            timeout=60,
-        )
-        if r.status_code == 429:
-            wait_s = int(float(r.headers.get("retry-after", "18"))) + 2
-            print(f"Rate limited (429). Waiting {wait_s}s...")
-            time.sleep(wait_s)
-            continue
-        r.raise_for_status()
-        content = r.json()["choices"][0]["message"]["content"]
-        parsed = json.loads(content)
-        return parsed if isinstance(parsed, list) else parsed.get("events", [])
+        try:
+            r = requests.post(
+                f"{GROQ_BASE}/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {GROQ_API_KEY}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=60,
+            )
+            if r.status_code == 429:
+                wait_s = min(int(float(r.headers.get("retry-after", "12"))) + 2, 25)
+                print(f"429 on {model} — rotating/waiting {wait_s}s...")
+                time.sleep(wait_s)
+                continue
+            if r.status_code == 400:
+                print(f"400 on {model} — trying next model...")
+                continue
+            r.raise_for_status()
+            content = r.json()["choices"][0]["message"]["content"]
+            parsed = json.loads(content)
+            return parsed if isinstance(parsed, list) else parsed.get("events", [])
+        except Exception as e:
+            print(f"Model {model} error: {e}")
+            time.sleep(2)
     return []
+
+
+def extract_direct_venue_events(models_pool: list[str]) -> list[dict]:
+    """Scrape official expo/venue pages that list multiple upcoming dated events."""
+    all_events = []
+    for idx, (name, url, default_dist, default_cat) in enumerate(DIRECT_EVENT_PAGES):
+        print(f"Scanning direct event site: {name}")
+        page_text = fetch_page_text(url, "", max_chars=4500)
+        if len(page_text) < 120:
+            continue
+
+        system_prompt = (
+            f"Today is {TODAY}. Extract ALL upcoming events, expos, conferences, or startup programs listed on this webpage ({name}, default district: {default_dist}). "
+            "Include ONLY events whose start/end date is >= " + TODAY + " (skip already-held past events). "
+            "Return ONLY valid JSON: {\"events\": [...]}.\n"
+            "Each item MUST have:\n"
+            "- title (event name, max 85 chars)\n"
+            f"- category (one of: Marketing, Investment, Startup, Tenders — default {default_cat})\n"
+            f"- district (Tamil Nadu district, default {default_dist})\n"
+            "- town (venue/city if known, else \"\")\n"
+            "- event_date (exact start date in YYYY-MM-DD, e.g. 2027-02-19)\n"
+            "- date_label (human date range, e.g. \"19–22 Feb 2027\")\n"
+            "- summary (1-2 crisp sentences)\n"
+            "- demand_signal (ONLY stated numbers like \"2000+ exhibitors\", \"Free entry\", \"15,000+ visitors\", \"Rs 1000M+ trade value\"; else \"\")\n"
+            "- flow (object: what, when_where, who, cost_entry, next_step — 5 simple plain-English strings)"
+        )
+        evs = call_groq_chat(models_pool, idx, system_prompt, page_text)
+        for ev in evs:
+            ev_date = (ev.get("event_date") or "").strip()[:10]
+            if len(ev_date) != 10 or ev_date < TODAY:
+                continue
+            title = (ev.get("title") or "").strip()
+            if not title:
+                continue
+            dist = normalize_district(ev.get("district") or default_dist)
+            town = (ev.get("town") or "").strip()
+            if town.lower() == dist.lower():
+                town = ""
+            flow = ev.get("flow") or {}
+            all_events.append({
+                "id": hashlib.md5(f"{title.lower()}|{ev_date}".encode()).hexdigest()[:12],
+                "title": title,
+                "category": ev.get("category") if ev.get("category") in {"Marketing", "Investment", "Startup", "Tenders"} else default_cat,
+                "district": dist,
+                "town": town,
+                "event_date": ev_date,
+                "date_label": (ev.get("date_label") or ev_date).strip(),
+                "summary": (ev.get("summary") or "").strip(),
+                "demand_signal": (ev.get("demand_signal") or "").strip(),
+                "flow": {
+                    "what": (flow.get("what") or ev.get("summary") or "").strip(),
+                    "when_where": (flow.get("when_where") or f"{ev.get('date_label', ev_date)} · {dist}").strip(),
+                    "who": (flow.get("who") or "MSMEs, manufacturers, buyers, and business owners.").strip(),
+                    "cost_entry": (flow.get("cost_entry") or "Check official event website.").strip(),
+                    "next_step": (flow.get("next_step") or "Open the official website below to register or book a stall.").strip(),
+                },
+                "source_url": url,
+                "source_name": name,
+                "source_count": 1,
+                "sources": [{"name": name, "url": url}],
+                "status": "upcoming",
+                "synced_at": TODAY,
+            })
+        time.sleep(3)
+    return all_events
 
 
 def load_json(path: str, default):
@@ -214,18 +261,18 @@ def save_json(path: str, data) -> None:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 
-def collect_candidates(seen_urls: set[str]) -> tuple[list[dict], list[str]]:
+def collect_rss_candidates(seen_urls: set[str]) -> tuple[list[dict], list[str]]:
     candidates = []
     newly_checked = []
     for source_name, url in RSS_FEEDS:
-        if len(candidates) >= MAX_NEW_PER_RUN:
+        if len(candidates) >= MAX_RSS_NEW_PER_RUN:
             break
         print(f"Fetching feed: {source_name}")
         added = 0
         try:
             feed = feedparser.parse(url)
             for entry in feed.entries:
-                if added >= MAX_PER_FEED or len(candidates) >= MAX_NEW_PER_RUN:
+                if added >= MAX_PER_FEED or len(candidates) >= MAX_RSS_NEW_PER_RUN:
                     break
                 link = (entry.get("link") or "").strip()
                 title = clean_html(entry.get("title", ""))
@@ -235,7 +282,7 @@ def collect_candidates(seen_urls: set[str]) -> tuple[list[dict], list[str]]:
                 newly_checked.append(link)
                 snippet = clean_html(entry.get("summary", "") or entry.get("description", ""))
                 pub = (entry.get("published", "") or TODAY)[:16]
-                body_text = fetch_page_text(link, snippet)
+                body_text = fetch_page_text(link, snippet, max_chars=450)
                 candidates.append({
                     "source_name": source_name,
                     "source_url": link,
@@ -258,77 +305,8 @@ def normalize_district(d: str) -> str:
     return d.strip()
 
 
-def main():
-    model = pick_active_groq_model()
-    print(f"Using Groq model: {model}")
-
-    archive = load_json(DATA_FILE, [])
-    seen_list = load_json(SEEN_FILE, [])
-    seen_urls = set(seen_list)
-    for ev in archive:
-        if ev.get("source_url"):
-            seen_urls.add(ev["source_url"])
-        for s in ev.get("sources", []):
-            if isinstance(s, dict) and s.get("url"):
-                seen_urls.add(s["url"])
-
-    candidates, newly_checked = collect_candidates(seen_urls)
-    print(f"Collected {len(candidates)} NEW unseen candidates across all 14 feeds.")
-
-    extracted = []
-    for i in range(0, len(candidates), BATCH_SIZE):
-        batch = candidates[i:i + BATCH_SIZE]
-        print(f"Processing batch {i // BATCH_SIZE + 1} ({len(batch)} items)...")
-        try:
-            res = call_groq_batch(model, batch)
-            for ev in res:
-                idx = ev.get("idx")
-                if idx is None or not (0 <= idx < len(batch)):
-                    continue
-                src = batch[idx]
-                title = (ev.get("title") or src["raw_title"]).strip()
-                ev_date = (ev.get("event_date") or TODAY).strip()[:10]
-                if len(ev_date) != 10 or ev_date[4] != "-":
-                    ev_date = TODAY
-                district = normalize_district(ev.get("district", "All TN"))
-                town = (ev.get("town") or "").strip()
-                if town.lower() == district.lower():
-                    town = ""
-                flow = ev.get("flow") or {}
-                item = {
-                    "id": hashlib.md5(f"{title.lower()}|{ev_date}".encode()).hexdigest()[:12],
-                    "title": title,
-                    "category": ev.get("category") if ev.get("category") in {"Marketing", "Investment", "Startup", "Tenders"} else "Marketing",
-                    "district": district,
-                    "town": town,
-                    "event_date": ev_date,
-                    "date_label": (ev.get("date_label") or ev_date).strip(),
-                    "summary": (ev.get("summary") or "").strip(),
-                    "demand_signal": (ev.get("demand_signal") or "").strip(),
-                    "flow": {
-                        "what": (flow.get("what") or ev.get("summary") or "").strip(),
-                        "when_where": (flow.get("when_where") or f"{ev_date} · {district}").strip(),
-                        "who": (flow.get("who") or "MSMEs, business owners, and relevant professionals.").strip(),
-                        "cost_entry": (flow.get("cost_entry") or "Not stated in notice — check official link.").strip(),
-                        "next_step": (flow.get("next_step") or "Open the original source link for full details and registration.").strip(),
-                    },
-                    "source_url": src["source_url"],
-                    "source_name": src["source_name"],
-                    "source_count": 1,
-                    "sources": [{"name": src["source_name"], "url": src["source_url"]}],
-                    "status": "archived" if ev_date < TODAY else "upcoming",
-                    "synced_at": TODAY,
-                }
-                extracted.append(item)
-        except Exception as e:
-            print(f"Batch error: {e}")
-        time.sleep(8)
-
-    for old in archive:
-        d = old.get("event_date", TODAY)
-        old["status"] = "archived" if d < TODAY else "upcoming"
-
-    for new_ev in extracted:
+def merge_events(archive: list[dict], new_events: list[dict]) -> list[dict]:
+    for new_ev in new_events:
         matched = None
         for old in archive:
             sim = difflib.SequenceMatcher(None, new_ev["title"].lower(), old["title"].lower()).ratio()
@@ -345,11 +323,100 @@ def main():
                 matched["source_count"] = len(matched["sources"])
             if not matched.get("demand_signal") and new_ev.get("demand_signal"):
                 matched["demand_signal"] = new_ev["demand_signal"]
+            if new_ev["event_date"] > TODAY and matched["event_date"] == TODAY:
+                matched["event_date"] = new_ev["event_date"]
+                matched["date_label"] = new_ev["date_label"]
             if len(new_ev["flow"]["what"]) > len(matched.get("flow", {}).get("what", "")):
                 matched["flow"] = new_ev["flow"]
         else:
             archive.append(new_ev)
+    return archive
 
+
+def main():
+    models_pool = get_active_groq_models()
+    print(f"Active Groq models rotating: {models_pool}")
+
+    archive = load_json(DATA_FILE, [])
+    seen_list = load_json(SEEN_FILE, [])
+    seen_urls = set(seen_list)
+    for ev in archive:
+        if ev.get("source_url"):
+            seen_urls.add(ev["source_url"])
+
+    # 1. Direct venue/expo sites (exact future dates across 2026-2027)
+    direct_events = extract_direct_venue_events(models_pool)
+    print(f"Extracted {len(direct_events)} dated events from direct venue sites.")
+
+    # 2. Regional EN + TA RSS feeds
+    candidates, newly_checked = collect_rss_candidates(seen_urls)
+    print(f"Collected {len(candidates)} NEW unseen RSS candidates.")
+
+    rss_events = []
+    rss_system_prompt = (
+        f"You extract Tamil Nadu business, MSME, startup, investment, expo, camp, and tender events. Today is {TODAY}. "
+        "Inputs may be in English OR Tamil — ALWAYS output all fields in clear, simple English. "
+        "Keep ALL Tamil Nadu expos, trade fairs, investment summits, startup/hackathon/incubator calls, MSME schemes/camps, and open tenders. "
+        f"Only skip crime, weather, or pure politics. If no exact future day is stated, use {TODAY} and date_label = 'Open / Check Notice'.\n\n"
+        "Return ONLY valid JSON: {\"events\": [...]}.\n"
+        "For EACH kept item: idx, title (max 85 chars), category (Marketing|Investment|Startup|Tenders), district (38 TN districts or All TN), "
+        "town, event_date (YYYY-MM-DD), date_label, summary (1-2 sentences), demand_signal (ONLY stated numbers/scale, else \"\"), "
+        "flow ({what, when_where, who, cost_entry, next_step})."
+    )
+
+    for b_idx, i in enumerate(range(0, len(candidates), BATCH_SIZE)):
+        batch = candidates[i:i + BATCH_SIZE]
+        compact = [
+            {"idx": j, "source": it["source_name"], "published": it["published"], "title": it["raw_title"], "details": it["body_text"]}
+            for j, it in enumerate(batch)
+        ]
+        print(f"Processing RSS batch {b_idx + 1} ({len(batch)} items)...")
+        res = call_groq_chat(models_pool, b_idx, rss_system_prompt, json.dumps(compact, ensure_ascii=False))
+        for ev in res:
+            idx = ev.get("idx")
+            if idx is None or not (0 <= idx < len(batch)):
+                continue
+            src = batch[idx]
+            title = (ev.get("title") or src["raw_title"]).strip()
+            ev_date = (ev.get("event_date") or TODAY).strip()[:10]
+            if len(ev_date) != 10 or ev_date[4] != "-":
+                ev_date = TODAY
+            dist = normalize_district(ev.get("district", "All TN"))
+            town = (ev.get("town") or "").strip()
+            if town.lower() == dist.lower():
+                town = ""
+            flow = ev.get("flow") or {}
+            rss_events.append({
+                "id": hashlib.md5(f"{title.lower()}|{ev_date}".encode()).hexdigest()[:12],
+                "title": title,
+                "category": ev.get("category") if ev.get("category") in {"Marketing", "Investment", "Startup", "Tenders"} else "Marketing",
+                "district": dist,
+                "town": town,
+                "event_date": ev_date,
+                "date_label": (ev.get("date_label") or ev_date).strip(),
+                "summary": (ev.get("summary") or "").strip(),
+                "demand_signal": (ev.get("demand_signal") or "").strip(),
+                "flow": {
+                    "what": (flow.get("what") or ev.get("summary") or "").strip(),
+                    "when_where": (flow.get("when_where") or f"{ev_date} · {dist}").strip(),
+                    "who": (flow.get("who") or "MSMEs, business owners, and relevant professionals.").strip(),
+                    "cost_entry": (flow.get("cost_entry") or "Not stated in notice — check official link.").strip(),
+                    "next_step": (flow.get("next_step") or "Open the original source link for full details.").strip(),
+                },
+                "source_url": src["source_url"],
+                "source_name": src["source_name"],
+                "source_count": 1,
+                "sources": [{"name": src["source_name"], "url": src["source_url"]}],
+                "status": "archived" if ev_date < TODAY else "upcoming",
+                "synced_at": TODAY,
+            })
+        time.sleep(3)
+
+    for old in archive:
+        d = old.get("event_date", TODAY)
+        old["status"] = "archived" if d < TODAY else "upcoming"
+
+    archive = merge_events(archive, direct_events + rss_events)
     archive.sort(key=lambda x: (x.get("status") != "upcoming", x.get("event_date", "9999-99-99")))
     save_json(DATA_FILE, archive)
 
