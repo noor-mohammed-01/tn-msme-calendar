@@ -271,14 +271,31 @@ const districts = [
       color: var(--muted);
       align-items: center;
     }
-    .demand-pill {
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 700;
-      font-size: 0.76rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
+.demand-pill {
+  background: #fef3c7;
+  border-left: 4px solid #d97706;
+  color: #78350f;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  display: block;
+  margin-top: 0.5rem;
+  letter-spacing: -0.01em;
+}
+.modal .demand-pill {
+  font-size: 1.08rem;
+  padding: 0.65rem 0.95rem;
+  margin-top: 0.65rem;
+  width: 100%;
+}
+mark.hi {
+  background: #fde68a;
+  color: #78350f;
+  font-weight: 800;
+  padding: 0 4px;
+  border-radius: 4px;
+}
     .card-cta {
       font-size: 0.85rem;
       font-weight: 700;
@@ -606,7 +623,7 @@ const districts = [
       });
     }
 
-    function openModal(ev) {
+function openModal(ev) {
       const flow = ev.flow || {};
       const badge = document.getElementById("m-badge");
       badge.textContent = ev.category;
@@ -618,18 +635,23 @@ const districts = [
       const demandParts = [];
       if (ev.source_count > 1) demandParts.push(`High Interest · ${ev.source_count} sources`);
       if (ev.demand_signal) demandParts.push(ev.demand_signal);
+
       if (demandParts.length) {
-        demandEl.textContent = demandParts.join(" · ");
-        demandEl.style.display = "inline-block";
+        demandEl.innerHTML = `&#9889; ${demandParts.join(" · ")}`;
+        demandEl.style.display = "block";
       } else {
         demandEl.style.display = "none";
       }
 
-      document.getElementById("m-what").textContent = flow.what || ev.summary;
-      document.getElementById("m-when-where").textContent = flow.when_where || `${ev.date_label || ev.event_date} · ${ev.district}`;
-      document.getElementById("m-who").textContent = flow.who || "MSMEs, startups, and business owners.";
-      document.getElementById("m-cost").textContent = flow.cost_entry || "Check official notice.";
-      document.getElementById("m-next").textContent = flow.next_step || "Open the original source link below.";
+      const hl = (txt) => String(txt || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/(Rs\.?\s*[\d,.]+\s*(?:Cr|Crore|Lakh|Million)?|₹\s*[\d,.]+\s*(?:Cr|Crore|Lakh)?|\d+[\d,.]*\+?\s*(?:Lakh|Crore|exhibitors|attendees|Acres?|Acre|startups|MSMEs))/gi, '<mark class="hi">$1</mark>');
+
+      document.getElementById("m-what").innerHTML = hl(flow.what || ev.summary);
+      document.getElementById("m-when-where").innerHTML = hl(flow.when_where || `${ev.date_label || ev.event_date} · ${ev.district}`);
+      document.getElementById("m-who").innerHTML = hl(flow.who || "MSMEs, startups, and business owners.");
+      document.getElementById("m-cost").innerHTML = hl(flow.cost_entry || "Check official notice.");
+      document.getElementById("m-next").innerHTML = hl(flow.next_step || "Open the original source link below.");
 
       document.getElementById("m-sources").textContent =
         `Source: ${ev.source_name}` + (ev.source_count > 1 ? ` (+${ev.source_count - 1} more)` : "");
@@ -658,23 +680,23 @@ const districts = [
         if (ev.source_count > 1) demandParts.push(`${ev.source_count} sources`);
         if (ev.demand_signal) demandParts.push(ev.demand_signal);
 
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <span class="badge badge-${ev.category}">${ev.category}</span>
-              <span>${ev.date_label || ev.event_date}</span>
-            </div>
-            <h2 style="margin-top:0.6rem;margin-bottom:0.45rem;">${ev.title}</h2>
-            <p>${ev.summary}</p>
-          </div>
-          <div>
-            <div class="card-meta" style="margin-bottom:0.5rem;">
-              <span>&#128205; ${ev.district}${ev.town && ev.town.toLowerCase() !== ev.district.toLowerCase() ? ` (${ev.town})` : ""}</span>
-              ${demandParts.length ? `<span class="demand-pill">${demandParts.join(" · ")}</span>` : ""}
-            </div>
-            <div class="card-cta">Click for 5-step easy-read flow &rarr;</div>
-          </div>
-        `;
+card.innerHTML = `
+  <div>
+    <div class="card-top">
+      <span class="badge badge-${ev.category}">${ev.category}</span>
+      <span>${ev.date_label || ev.event_date}</span>
+    </div>
+    <h2 style="margin-top:0.6rem;margin-bottom:0.4rem;">${ev.title}</h2>
+    ${demandParts.length ? `<div class="demand-pill">&#9889; ${demandParts.join(" · ")}</div>` : ""}
+    <p style="margin-top:0.5rem;">${ev.summary}</p>
+  </div>
+  <div>
+    <div class="card-meta" style="margin-bottom:0.5rem;">
+      <span>&#128205; ${ev.district}${ev.town && ev.town.toLowerCase() !== ev.district.toLowerCase() ? ` (${ev.town})` : ""}</span>
+    </div>
+    <div class="card-cta">Click for 5-step easy-read flow &rarr;</div>
+  </div>
+`;
         card.addEventListener("click", () => openModal(ev));
         gridEl.appendChild(card);
       });

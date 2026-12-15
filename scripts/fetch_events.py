@@ -20,7 +20,7 @@ GROQ_BASE = "https://api.groq.com/openai/v1"
 
 BATCH_SIZE = 7
 MAX_PER_FEED = 4
-MAX_NEW_PER_RUN = 42
+MAX_NEW_PER_RUN = 56
 
 TN_DISTRICTS = [
     "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore",
@@ -144,8 +144,8 @@ def call_groq_batch(model: str, items: list[dict]) -> list[dict]:
     system_prompt = (
         f"You extract Tamil Nadu business, MSME, startup, investment, expo, camp, and tender events. Today is {TODAY}. "
         "Inputs may be in English OR Tamil — ALWAYS output all fields in clear, simple English. "
-        "Keep actionable upcoming events, open tenders, MSME/loan/job camps, expos, summits, workshops, and open grant/startup calls in Tamil Nadu. "
-        "SKIP pure political speeches, crime, weather, or already-finished past recaps that have no upcoming date or open action.\n\n"
+        "Keep ALL Tamil Nadu expos, trade fairs, investment summits, startup/hackathon/incubator calls, MSME schemes/camps, and open tenders. "
+        f"Only skip crime, weather, or pure politics. If an active expo/summit/startup announcement has no exact day in the headline, keep it with event_date = {TODAY} and date_label = 'Check Notice / Upcoming'.\n\n"
         "Return ONLY valid JSON: {\"events\": [...]}.\n"
         "For EACH kept item, output:\n"
         "- idx (int matching input)\n"
