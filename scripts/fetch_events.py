@@ -49,6 +49,8 @@ DISTRICT_ALIASES = {
     "kancheepuram": "Kanchipuram",
 }
 
+INVALID_TOWNS = {"n/a", "na", "unknown", "various", "none", "null", "-", "tamil nadu", "all tn"}
+
 # Direct non-tender event, expo, startup & chamber sites (real future dates)
 DIRECT_EVENT_PAGES = [
     ("TradeFairDates Tamil Nadu", "https://www.tradefairdates.com/Fairs-Tamil-Nadu-R1143-T2-S0.html", "All TN", "Marketing"),
@@ -72,7 +74,7 @@ DIRECT_EVENT_PAGES = [
     ("StartupTN Events", "https://startuptn.in/", "All TN", "Startup"),
 ]
 
-# Balanced Reclaim TN Tenders API queries (limit=4 per district so tenders don't drown other categories)
+# Balanced Reclaim TN Tenders API queries (limit=4 per district)
 RECLAIM_QUERIES = [
     ("All TN", ""),
     ("Dharmapuri", "Dharmapuri"),
@@ -96,12 +98,10 @@ def bing_rss(q: str) -> str:
     return f"https://www.bing.com/search?q={quote_plus(q)}&format=rss"
 
 RSS_FEEDS = [
-    # LinkedIn official TN org posts via Bing Search RSS (catches social-first announcements!)
     ("LinkedIn (Bing) - StartupTN & Guidance TN",
      bing_rss('site:linkedin.com/posts ("StartupTN" OR "Guidance Tamil Nadu" OR "FaMeTN" OR "EDII-TN") (event OR summit OR expo OR workshop OR register) 2026 OR 2027')),
     ("LinkedIn (Bing) - TN Chambers & Expos",
      bing_rss('site:linkedin.com/posts ("CODISSIA" OR "CII Tamil Nadu" OR "MADITSSIA" OR "HOSTIA" OR "TIDCO" OR "SIPCOT") (expo OR summit OR conclave OR meet) 2026 OR 2027')),
-    # Regional Non-Tender & Event Feeds
     ("EN - TN Expos & Trade Fairs",
      gn_en('(Tamil Nadu OR Chennai OR Coimbatore OR Madurai OR Salem) (expo OR "trade fair" OR exhibition OR mela OR conclave) when:30d')),
     ("TA - TN Expos & Camps",
@@ -143,6 +143,13 @@ def format_inr(val) -> str:
         return f"₹{int(n):,}"
     except Exception:
         return ""
+
+
+def clean_town(town: str, dist: str) -> str:
+    t = (town or "").strip()
+    if not t or t.lower() in INVALID_TOWNS or t.lower() == dist.lower() or len(t) > 45:
+        return ""
+    return t
 
 
 def clean_html(raw: str) -> str:
@@ -222,7 +229,7 @@ def fetch_reclaim_tenders() -> list[dict]:
                     demand_parts.append(f"{corr} corrigendum" + ("s" if corr > 1 else ""))
 
                 url = row.get("page_url") or f"https://tenders.reclaimchennai.city/tender/{tid}"
-                town_clean = loc[:40] if loc and loc.lower() != dist.lower() and len(loc) <= 45 else ""
+                town_clean = clean_town(loc, dist)
                 events.append({
                     "id": hashlib.md5(tid.encode()).hexdigest()[:12],
                     "title": title[:85],
@@ -340,6 +347,8 @@ def extract_direct_venue_events(models_pool: list[str]) -> list[dict]:
         )
         evs = call_groq_chat(models_pool, idx, system_prompt, page_text)
         for ev in evs:
+            if not isinstance(ev, dict):
+                continue
             ev_date = (ev.get("event_date") or "").strip()[:10]
             if len(ev_date) != 10 or ev_date < TODAY:
                 continue
@@ -347,11 +356,7 @@ def extract_direct_venue_events(models_pool: list[str]) -> list[dict]:
             if not title:
                 continue
             dist = normalize_district(ev.get("district") or default_dist, fallback=default_dist)
-            town = (ev.get("town") or "").strip()
-            if town.lower() == dist.lower() or len(town) > 45:
-                town = ""
-            if not isinstance(ev, dict):
-                continue
+            town = clean_town(ev.get("town") or "", dist)
             flow = ev.get("flow") if isinstance(ev.get("flow"), dict) else {}
             all_events.append({
                 "id": hashlib.md5(f"{title.lower()}|{ev_date}".encode()).hexdigest()[:12],
@@ -508,6 +513,8 @@ def main():
             if not isinstance(ev, dict):
                 continue
             idx = ev.get("idx")
+            if idx is None or not (0 <= idx < len(batch)):
+                continue
             src = batch[idx]
             title = (ev.get("title") or src["raw_title"]).strip()
             has_date = bool(ev.get("has_exact_date"))
@@ -516,11 +523,7 @@ def main():
                 ev_date = TODAY
                 has_date = False
             dist = normalize_district(ev.get("district", "All TN"), fallback="All TN")
-            town = (ev.get("town") or "").strip()
-            if town.lower() == dist.lower() or len(town) > 45:
-                town = ""
-            if not isinstance(ev, dict):
-                continue
+            town = clean_town(ev.get("town") or "", dist)
             flow = ev.get("flow") if isinstance(ev.get("flow"), dict) else {}
             rss_events.append({
                 "id": hashlib.md5(f"{title.lower()}|{ev_date}".encode()).hexdigest()[:12],

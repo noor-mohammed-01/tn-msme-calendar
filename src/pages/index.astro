@@ -145,7 +145,6 @@ const districts = [
       color: var(--text);
     }
 
-    /* Calendar Grid */
     .cal-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -222,7 +221,6 @@ const districts = [
       color: var(--muted);
     }
 
-    /* Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -271,31 +269,31 @@ const districts = [
       color: var(--muted);
       align-items: center;
     }
-.demand-pill {
-  background: #fef3c7;
-  border-left: 4px solid #d97706;
-  color: #78350f;
-  font-weight: 800;
-  font-size: 0.95rem;
-  padding: 0.45rem 0.75rem;
-  border-radius: 6px;
-  display: block;
-  margin-top: 0.5rem;
-  letter-spacing: -0.01em;
-}
-.modal .demand-pill {
-  font-size: 1.08rem;
-  padding: 0.65rem 0.95rem;
-  margin-top: 0.65rem;
-  width: 100%;
-}
-mark.hi {
-  background: #fde68a;
-  color: #78350f;
-  font-weight: 800;
-  padding: 0 4px;
-  border-radius: 4px;
-}
+    .demand-pill {
+      background: #fef3c7;
+      border-left: 4px solid #d97706;
+      color: #78350f;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      display: block;
+      margin-top: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .modal .demand-pill {
+      font-size: 1.08rem;
+      padding: 0.65rem 0.95rem;
+      margin-top: 0.65rem;
+      width: 100%;
+    }
+    mark.hi {
+      background: #fde68a;
+      color: #78350f;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
     .card-cta {
       font-size: 0.85rem;
       font-weight: 700;
@@ -303,7 +301,6 @@ mark.hi {
       margin-top: 0.25rem;
     }
 
-    /* Easy-Read Flow Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -417,7 +414,7 @@ mark.hi {
 <body>
   <header>
     <div class="brand">TN <span>Events Radar</span></div>
-    <div class="meta-tag">Auto-synced every 3 hrs · Plain-English Briefings · Source-linked</div>
+    <div class="meta-tag">Auto-synced Morning &amp; Night · Plain-English Briefings · Source-linked</div>
   </header>
 
   <main class="container">
@@ -484,7 +481,7 @@ mark.hi {
         <div>
           <div id="m-badge" class="badge" style="display:inline-block;margin-bottom:0.5rem;">Category</div>
           <h2 id="m-title">Event Title</h2>
-          <div id="m-demand" class="demand-pill" style="display:none;margin-top:0.35rem;"></div>
+          <div id="m-demand" class="demand-pill" style="display:none;"></div>
         </div>
         <button class="close-btn" id="m-close">Close &times;</button>
       </div>
@@ -535,15 +532,16 @@ mark.hi {
   </div>
 
   <script define:vars={{ events }}>
+    let activeCat = "All";
+    let selectedDate = null;
+    let calDate = new Date();
+    calDate.setDate(1);
+
     document.querySelectorAll("#cat-buttons .cat-btn").forEach(btn => {
       const cat = btn.getAttribute("data-cat");
       const cnt = cat === "All" ? events.length : events.filter(e => e.category === cat).length;
       btn.textContent = `${btn.textContent.replace(/\s*\(\d+\)$/, "")} (${cnt})`;
     });
-    let activeCat = "All";
-    let selectedDate = null;
-    let calDate = new Date();
-    calDate.setDate(1);
 
     const gridEl = document.getElementById("events-grid");
     const countEl = document.getElementById("result-count");
@@ -555,7 +553,6 @@ mark.hi {
     const calLabel = document.getElementById("cal-month-label");
     const clearDateBtn = document.getElementById("cal-clear-date");
     const activeDatePill = document.getElementById("active-date-pill");
-
     const modal = document.getElementById("event-modal");
 
     function getFiltered(ignoreDate = false) {
@@ -567,7 +564,7 @@ mark.hi {
         if (activeCat !== "All" && ev.category !== activeCat) return false;
         if (st !== "all" && ev.status !== st) return false;
         if (dist !== "All" && ev.district !== dist && ev.district !== "All TN") return false;
-        if (!ignoreDate && selectedDate && ev.event_date !== selectedDate) return false;
+        if (!ignoreDate && selectedDate && (ev.date_type === "undated" || ev.event_date !== selectedDate)) return false;
         if (q) {
           const hay = `${ev.title} ${ev.summary} ${ev.district} ${ev.town} ${ev.category}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -629,7 +626,7 @@ mark.hi {
       });
     }
 
-function openModal(ev) {
+    function openModal(ev) {
       const flow = ev.flow || {};
       const badge = document.getElementById("m-badge");
       badge.textContent = ev.category;
@@ -649,9 +646,10 @@ function openModal(ev) {
         demandEl.style.display = "none";
       }
 
-const hl = (txt) => String(txt || "")
+      const hl = (txt) => String(txt || "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/\b(?:Rs\.?\s*\d[\d,.]*(?:\s*(?:Cr|Crore|Lakh|Lakhs|Million))?|₹\s*\d[\d,.]*(?:\s*(?:Cr|Crore|Lakh|Lakhs))?|\d[\d,.]*\+?\s*(?:Lakh|Lakhs|Crore|Cr|exhibitors|attendees|Acres?|Acre|startups|MSMEs))\b/gi, '<mark class="hi">$&</mark>');
+
       document.getElementById("m-what").innerHTML = hl(flow.what || ev.summary);
       document.getElementById("m-when-where").innerHTML = hl(flow.when_where || `${ev.date_label || ev.event_date} · ${ev.district}`);
       document.getElementById("m-who").innerHTML = hl(flow.who || "MSMEs, startups, and business owners.");
@@ -685,23 +683,23 @@ const hl = (txt) => String(txt || "")
         if (ev.source_count > 1) demandParts.push(`${ev.source_count} sources`);
         if (ev.demand_signal) demandParts.push(ev.demand_signal);
 
-card.innerHTML = `
-  <div>
-    <div class="card-top">
-      <span class="badge badge-${ev.category}">${ev.category}</span>
-      <span>${ev.date_label || ev.event_date}</span>
-    </div>
-    <h2 style="margin-top:0.6rem;margin-bottom:0.4rem;">${ev.title}</h2>
-    ${demandParts.length ? `<div class="demand-pill">&#9889; ${demandParts.join(" · ")}</div>` : ""}
-    <p style="margin-top:0.5rem;">${ev.summary}</p>
-  </div>
-  <div>
-    <div class="card-meta" style="margin-bottom:0.5rem;">
-      <span>&#128205; ${ev.district}${ev.town && ev.town.toLowerCase() !== ev.district.toLowerCase() ? ` (${ev.town})` : ""}</span>
-    </div>
-    <div class="card-cta">Click for 5-step easy-read flow &rarr;</div>
-  </div>
-`;
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="badge badge-${ev.category}">${ev.category}</span>
+              <span>${ev.date_label || ev.event_date}</span>
+            </div>
+            <h2 style="margin-top:0.6rem;margin-bottom:0.4rem;">${ev.title}</h2>
+            ${demandParts.length ? `<div class="demand-pill">&#9889; ${demandParts.join(" · ")}</div>` : ""}
+            <p style="margin-top:0.5rem;">${ev.summary}</p>
+          </div>
+          <div>
+            <div class="card-meta" style="margin-bottom:0.5rem;">
+              <span>&#128205; ${ev.district}${ev.town && ev.town.toLowerCase() !== ev.district.toLowerCase() ? ` (${ev.town})` : ""}</span>
+            </div>
+            <div class="card-cta">Click for 5-step easy-read flow &rarr;</div>
+          </div>
+        `;
         card.addEventListener("click", () => openModal(ev));
         gridEl.appendChild(card);
       });
