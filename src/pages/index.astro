@@ -1,733 +1,1519 @@
 ---
+
 import eventsData from '../../data/events_archive.json';
+
+
 
 const events = Array.isArray(eventsData) ? eventsData : [];
 
+
+
 const districts = [
+
   "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore",
+
   "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kanchipuram",
+
   "Kanniyakumari", "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai",
+
   "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai",
+
   "Ramanathapuram", "Ranipet", "Salem", "Sivaganga", "Tenkasi",
+
   "Thanjavur", "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli",
+
   "Tirupattur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur",
+
   "Vellore", "Viluppuram", "Virudhunagar"
+
 ];
+
 ---
 
+
+
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>TN Events Radar — Tamil Nadu Business, Startup & MSME Calendar</title>
+
   <style is:global>
+
     :root {
+
       --bg: #f6f3ee;
+
       --surface: #ffffff;
+
       --border: #e2dcd3;
+
       --text: #1c1917;
+
       --muted: #57534e;
+
       --accent: #6b341e;
+
       --accent-soft: #f5ebe6;
+
       --mkt: #0f766e;
+
       --inv: #1d4ed8;
+
       --stp: #7e22ce;
+
       --tnd: #b45309;
+
     }
+
+
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
+
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
       background: var(--bg);
+
       color: var(--text);
+
       line-height: 1.55;
+
       padding-bottom: 4rem;
+
     }
 
+
+
     header {
+
       background: var(--surface);
+
       border-bottom: 1px solid var(--border);
+
       padding: 1rem 1.5rem;
+
       display: flex;
+
       flex-wrap: wrap;
+
       justify-content: space-between;
+
       align-items: center;
+
       gap: 0.75rem;
+
       position: sticky;
+
       top: 0;
+
       z-index: 20;
+
     }
+
     .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+
     .brand span { color: var(--accent); }
+
     .meta-tag { font-size: 0.82rem; color: var(--muted); }
+
+
 
     .container { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem; }
 
+
+
     .hero { margin-bottom: 1.75rem; }
+
     .eyebrow {
+
       font-size: 0.75rem;
+
       font-weight: 700;
+
       letter-spacing: 0.08em;
+
       text-transform: uppercase;
+
       color: var(--accent);
+
       margin-bottom: 0.4rem;
+
     }
+
     h1 {
+
       font-family: Georgia, "Times New Roman", serif;
+
       font-size: clamp(1.85rem, 4vw, 2.75rem);
+
       line-height: 1.15;
+
       margin-bottom: 0.6rem;
+
     }
+
     .subtitle { color: var(--muted); max-width: 68ch; font-size: 0.98rem; }
 
+
+
     .controls {
+
       background: var(--surface);
+
       border: 1px solid var(--border);
+
       border-radius: 12px;
+
       padding: 1rem;
+
       margin-bottom: 1.5rem;
+
       display: flex;
+
       flex-direction: column;
+
       gap: 0.85rem;
+
     }
+
     .top-bar {
+
       display: flex;
+
       flex-wrap: wrap;
+
       justify-content: space-between;
+
       align-items: center;
+
       gap: 0.75rem;
+
     }
+
+
 
     .view-toggle { display: flex; gap: 0.4rem; }
+
     .view-btn {
+
       border: 1px solid var(--border);
+
       background: var(--surface);
+
       padding: 0.45rem 0.85rem;
+
       border-radius: 8px;
+
       font-size: 0.85rem;
+
       font-weight: 600;
+
       cursor: pointer;
+
     }
+
     .view-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
 
+
+
     .filters {
+
       display: grid;
+
       grid-template-columns: 1.2fr 1.2fr 2fr 1fr;
+
       gap: 0.65rem;
+
     }
+
     @media (max-width: 820px) {
+
       .filters { grid-template-columns: 1fr; }
+
     }
+
     select, input {
+
       width: 100%;
+
       padding: 0.55rem 0.75rem;
+
       border: 1px solid var(--border);
+
       border-radius: 8px;
+
       font-size: 0.9rem;
+
       background: #fff;
+
       color: var(--text);
+
     }
+
+
 
     .cal-box {
+
       background: var(--surface);
+
       border: 1px solid var(--border);
+
       border-radius: 12px;
+
       padding: 1rem;
+
       margin-bottom: 1.5rem;
+
     }
+
     .cal-head {
+
       display: flex;
+
       justify-content: space-between;
+
       align-items: center;
+
       margin-bottom: 0.85rem;
+
       flex-wrap: wrap;
+
       gap: 0.5rem;
+
     }
+
     .cal-title { font-weight: 700; font-size: 1.05rem; }
+
     .cal-nav { display: flex; gap: 0.4rem; align-items: center; }
+
     .cal-nav button {
+
       border: 1px solid var(--border);
+
       background: var(--bg);
+
       padding: 0.35rem 0.7rem;
+
       border-radius: 6px;
+
       cursor: pointer;
+
       font-size: 0.85rem;
+
       font-weight: 600;
+
     }
+
     .cal-grid {
+
       display: grid;
+
       grid-template-columns: repeat(7, 1fr);
+
       gap: 4px;
+
     }
+
     .cal-dow {
+
       text-align: center;
+
       font-size: 0.75rem;
+
       font-weight: 700;
+
       color: var(--muted);
+
       padding: 0.35rem 0;
+
     }
+
     .cal-cell {
+
       min-height: 70px;
+
       border: 1px solid var(--border);
+
       border-radius: 8px;
-      padding: 0.35rem;
+
+      padding: 0.4rem;
+
       background: #fff;
+
       cursor: pointer;
+
       display: flex;
+
       flex-direction: column;
+
       justify-content: space-between;
+
       transition: border-color 0.15s;
+
     }
+
     .cal-cell:hover { border-color: var(--accent); }
+
     .cal-cell.selected { border: 2px solid var(--accent); background: var(--accent-soft); }
+
     .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
-    .cal-day-num { font-size: 0.8rem; font-weight: 700; }
-    .cal-count {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--accent-soft);
-      color: var(--accent);
+
+    .cal-day-num { font-size: 0.82rem; font-weight: 700; }
+
+    .cal-badge {
+
+      align-self: flex-end;
+
+      min-width: 24px;
+
+      height: 24px;
+
+      padding: 0 6px;
+
+      border-radius: 999px;
+
+      background: #25d366;
+
+      color: #ffffff;
+
+      font-size: 0.78rem;
+
+      font-weight: 800;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      box-shadow: 0 2px 6px rgba(37, 211, 102, 0.35);
+
     }
+
+
 
     .status-line {
+
       display: flex;
+
       justify-content: space-between;
+
       align-items: center;
+
       margin-bottom: 1rem;
+
       font-size: 0.9rem;
+
       color: var(--muted);
+
     }
+
+
 
     .grid {
+
       display: grid;
+
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+
       gap: 1rem;
+
     }
+
     .card {
+
       background: var(--surface);
+
       border: 1px solid var(--border);
+
       border-radius: 12px;
+
       padding: 1.15rem;
+
       display: flex;
+
       flex-direction: column;
+
       justify-content: space-between;
+
       gap: 0.75rem;
+
       cursor: pointer;
+
       transition: transform 0.12s, border-color 0.12s;
+
     }
+
     .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+
     .card-top {
+
       display: flex;
+
       justify-content: space-between;
+
       align-items: center;
+
       gap: 0.5rem;
+
       font-size: 0.75rem;
+
       font-weight: 700;
+
       text-transform: uppercase;
+
       letter-spacing: 0.05em;
+
     }
+
     .badge { padding: 0.2rem 0.55rem; border-radius: 6px; color: #fff; }
+
     .badge-Marketing { background: var(--mkt); }
+
     .badge-Investment { background: var(--inv); }
+
     .badge-Startup { background: var(--stp); }
+
     .badge-Tenders { background: var(--tnd); }
 
+
+
     .card h2 {
+
       font-family: Georgia, "Times New Roman", serif;
+
       font-size: 1.18rem;
+
       line-height: 1.3;
+
     }
+
     .card p { font-size: 0.92rem; color: var(--muted); }
+
     .card-meta {
+
       display: flex;
+
       flex-wrap: wrap;
+
       gap: 0.5rem;
+
       font-size: 0.8rem;
+
       color: var(--muted);
+
       align-items: center;
+
     }
+
     .demand-pill {
+
       background: #fef3c7;
+
       border-left: 4px solid #d97706;
+
       color: #78350f;
+
       font-weight: 800;
+
       font-size: 0.95rem;
+
       padding: 0.45rem 0.75rem;
+
       border-radius: 6px;
+
       display: block;
+
       margin-top: 0.5rem;
+
       letter-spacing: -0.01em;
+
     }
+
     .modal .demand-pill {
+
       font-size: 1.08rem;
+
       padding: 0.65rem 0.95rem;
+
       margin-top: 0.65rem;
+
       width: 100%;
+
     }
+
     mark.hi {
+
       background: #fde68a;
+
       color: #78350f;
+
       font-weight: 800;
+
       padding: 0 4px;
+
       border-radius: 4px;
+
     }
+
     .card-cta {
+
       font-size: 0.85rem;
+
       font-weight: 700;
+
       color: var(--accent);
+
       margin-top: 0.25rem;
+
     }
+
+
 
     .modal-backdrop {
+
       position: fixed;
+
       inset: 0;
+
       background: rgba(20, 18, 16, 0.6);
+
       display: none;
+
       align-items: center;
+
       justify-content: center;
+
       padding: 1rem;
+
       z-index: 50;
+
     }
+
     .modal-backdrop.open { display: flex; }
+
     .modal {
+
       background: var(--surface);
+
       border-radius: 14px;
+
       max-width: 640px;
+
       width: 100%;
+
       max-height: 90vh;
+
       overflow-y: auto;
+
       padding: 1.5rem;
+
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+
     }
+
     .modal-head {
+
       display: flex;
+
       justify-content: space-between;
+
       align-items: flex-start;
+
       gap: 1rem;
+
       margin-bottom: 1rem;
+
     }
+
     .close-btn {
+
       border: 1px solid var(--border);
+
       background: var(--bg);
+
       border-radius: 8px;
+
       padding: 0.35rem 0.7rem;
+
       font-weight: 700;
+
       cursor: pointer;
+
     }
+
     .modal h2 {
+
       font-family: Georgia, "Times New Roman", serif;
+
       font-size: 1.45rem;
+
       line-height: 1.25;
+
       margin-bottom: 0.5rem;
+
     }
+
+
 
     .flow-list {
+
       display: flex;
+
       flex-direction: column;
+
       gap: 0.85rem;
+
       margin: 1.15rem 0;
+
     }
+
     .flow-step {
+
       display: grid;
+
       grid-template-columns: 28px 1fr;
+
       gap: 0.75rem;
+
       align-items: start;
+
       background: var(--bg);
+
       padding: 0.8rem 0.95rem;
+
       border-radius: 10px;
+
       border: 1px solid var(--border);
+
     }
+
     .step-num {
+
       width: 28px;
+
       height: 28px;
+
       border-radius: 50%;
+
       background: var(--accent);
+
       color: #fff;
+
       font-weight: 700;
+
       font-size: 0.82rem;
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
     }
+
     .step-label {
+
       font-size: 0.76rem;
+
       font-weight: 700;
+
       text-transform: uppercase;
+
       letter-spacing: 0.05em;
+
       color: var(--accent);
+
       margin-bottom: 0.15rem;
+
     }
+
     .step-text { font-size: 0.96rem; color: var(--text); }
 
+
+
     .modal-foot {
+
       display: flex;
+
       flex-wrap: wrap;
+
       justify-content: space-between;
+
       align-items: center;
+
       gap: 0.75rem;
+
       padding-top: 1rem;
+
       border-top: 1px solid var(--border);
+
     }
+
     .source-btn {
+
       display: inline-block;
+
       background: var(--accent);
+
       color: #fff;
+
       text-decoration: none;
+
       padding: 0.6rem 1.1rem;
+
       border-radius: 8px;
+
       font-weight: 700;
+
       font-size: 0.9rem;
+
     }
+
     .empty-state {
+
       background: var(--surface);
+
       border: 1px dashed var(--border);
+
       border-radius: 12px;
+
       padding: 2.5rem;
+
       text-align: center;
+
       color: var(--muted);
+
     }
+
   </style>
+
 </head>
+
 <body>
+
   <header>
+
     <div class="brand">TN <span>Events Radar</span></div>
+
     <div class="meta-tag">Auto-synced Morning &amp; Night · Plain-English Briefings · Source-linked</div>
+
   </header>
 
+
+
   <main class="container">
+
     <section class="hero">
+
       <div class="eyebrow">All 38 Tamil Nadu Districts</div>
+
       <h1>Upcoming business events, expos, summits &amp; tenders.</h1>
+
       <p class="subtitle">
+
         Click any event or date to read a simple 5-step breakdown — what it is, when &amp; where, who should go, cost, and what to do next.
+
       </p>
+
     </section>
+
+
 
     <section class="controls">
+
       <div class="top-bar">
+
         <div style="font-size:0.88rem;font-weight:700;color:var(--muted);">Filter Events &amp; Tenders</div>
+
         <div class="view-toggle">
+
           <button class="view-btn active" id="btn-cal-view">Calendar + List</button>
+
           <button class="view-btn" id="btn-list-view">List Only</button>
+
         </div>
+
       </div>
+
+
 
       <div class="filters">
+
         <select id="category-filter">
+
           <option value="All">All Categories</option>
+
           <option value="Marketing">Marketing &amp; Expos</option>
+
           <option value="Investment">Investment</option>
+
           <option value="Startup">Startup</option>
+
           <option value="Tenders">Tenders</option>
+
         </select>
+
         <select id="district-filter">
+
           <option value="All">All 38 Districts</option>
+
           {districts.map(d => <option value={d}>{d}</option>)}
+
         </select>
+
         <input id="search-input" type="text" placeholder="Search town, topic, or keyword (e.g. Hosur, textile, expo)..." />
+
         <select id="status-filter">
+
           <option value="upcoming">Upcoming Only</option>
+
           <option value="archived">Archived (Past)</option>
+
           <option value="all">All Dates</option>
+
         </select>
+
       </div>
+
     </section>
+
+
 
     <section class="cal-box" id="calendar-section">
+
       <div class="cal-head">
+
         <div class="cal-title" id="cal-month-label">Month</div>
+
         <div class="cal-nav">
+
           <button id="cal-prev">&larr; Prev</button>
+
           <button id="cal-clear-date" style="display:none;">Clear Date Filter</button>
+
           <button id="cal-next">Next &rarr;</button>
+
         </div>
+
       </div>
+
       <div class="cal-grid" id="cal-grid"></div>
+
     </section>
 
+
+
     <div class="status-line">
+
       <span id="result-count">Loading...</span>
+
       <span id="active-date-pill"></span>
+
     </div>
+
+
 
     <section class="grid" id="events-grid"></section>
+
   </main>
 
+
+
   <div class="modal-backdrop" id="event-modal">
+
     <div class="modal" role="dialog" aria-modal="true">
+
       <div class="modal-head">
+
         <div>
+
           <div id="m-badge" class="badge" style="display:inline-block;margin-bottom:0.5rem;">Category</div>
+
           <h2 id="m-title">Event Title</h2>
+
           <div id="m-demand" class="demand-pill" style="display:none;"></div>
+
         </div>
+
         <button class="close-btn" id="m-close">Close &times;</button>
+
       </div>
+
+
 
       <div class="flow-list">
+
         <div class="flow-step">
+
           <div class="step-num">1</div>
+
           <div>
+
             <div class="step-label">What's Happening</div>
+
             <div class="step-text" id="m-what"></div>
+
           </div>
+
         </div>
+
         <div class="flow-step">
+
           <div class="step-num">2</div>
+
           <div>
+
             <div class="step-label">When &amp; Where</div>
+
             <div class="step-text" id="m-when-where"></div>
+
           </div>
+
         </div>
+
         <div class="flow-step">
+
           <div class="step-num">3</div>
+
           <div>
+
             <div class="step-label">Who Should Go / Apply</div>
+
             <div class="step-text" id="m-who"></div>
+
           </div>
+
         </div>
+
         <div class="flow-step">
+
           <div class="step-num">4</div>
+
           <div>
+
             <div class="step-label">Entry / Cost / Value</div>
+
             <div class="step-text" id="m-cost"></div>
+
           </div>
+
         </div>
+
         <div class="flow-step">
+
           <div class="step-num">5</div>
+
           <div>
+
             <div class="step-label">What To Do Next</div>
+
             <div class="step-text" id="m-next"></div>
+
           </div>
+
         </div>
+
       </div>
+
+
 
       <div class="modal-foot">
+
         <div id="m-sources" style="font-size:0.82rem;color:var(--muted);"></div>
+
         <a id="m-link" class="source-btn" href="#" target="_blank" rel="noopener noreferrer">Open Original Source &#8599;</a>
+
       </div>
+
     </div>
+
   </div>
 
+
+
   <script define:vars={{ events }}>
+
     let activeCat = "All";
+
     let selectedDate = null;
+
     let calDate = new Date();
+
     calDate.setDate(1);
 
+
+
+    const catLabels = {
+
+      All: "All Categories",
+
+      Marketing: "Marketing & Expos",
+
+      Investment: "Investment",
+
+      Startup: "Startup",
+
+      Tenders: "Tenders",
+
+    };
+
+
+
     const catEl = document.getElementById("category-filter");
-    Array.from(catEl.options).forEach(opt => {
-      const cnt = opt.value === "All" ? events.length : events.filter(e => e.category === opt.value).length;
-      opt.textContent = `${opt.textContent} (${cnt})`;
-    });
-    catEl.addEventListener("change", () => {
-      activeCat = catEl.value;
-      render();
-    });
 
     const gridEl = document.getElementById("events-grid");
+
     const countEl = document.getElementById("result-count");
+
     const districtEl = document.getElementById("district-filter");
+
     const searchEl = document.getElementById("search-input");
+
     const statusEl = document.getElementById("status-filter");
+
     const calSec = document.getElementById("calendar-section");
+
     const calGrid = document.getElementById("cal-grid");
+
     const calLabel = document.getElementById("cal-month-label");
+
     const clearDateBtn = document.getElementById("cal-clear-date");
+
     const activeDatePill = document.getElementById("active-date-pill");
+
     const modal = document.getElementById("event-modal");
 
-    function getFiltered(ignoreDate = false) {
+
+
+    function getFiltered(ignoreDate = false, ignoreCat = false) {
+
       const dist = districtEl.value;
+
       const q = searchEl.value.trim().toLowerCase();
+
       const st = statusEl.value;
 
+
+
       return events.filter(ev => {
-        if (activeCat !== "All" && ev.category !== activeCat) return false;
+
+        if (!ignoreCat && activeCat !== "All" && ev.category !== activeCat) return false;
+
         if (st !== "all" && ev.status !== st) return false;
+
         if (dist !== "All" && ev.district !== dist && ev.district !== "All TN") return false;
+
         if (!ignoreDate && selectedDate && (ev.date_type === "undated" || ev.event_date !== selectedDate)) return false;
+
         if (q) {
+
           const hay = `${ev.title} ${ev.summary} ${ev.district} ${ev.town} ${ev.category}`.toLowerCase();
+
           if (!hay.includes(q)) return false;
+
         }
+
         return true;
+
       });
+
     }
+
+
+
+    function updateCategoryCounts() {
+
+      const year = calDate.getFullYear();
+
+      const month = String(calDate.getMonth() + 1).padStart(2, "0");
+
+      const monthPrefix = `${year}-${month}-`;
+
+
+
+      const base = getFiltered(true, true).filter(ev => {
+
+        if (ev.date_type === "undated") return false;
+
+        return selectedDate ? ev.event_date === selectedDate : ev.event_date.startsWith(monthPrefix);
+
+      });
+
+
+
+      Array.from(catEl.options).forEach(opt => {
+
+        const cnt = opt.value === "All" ? base.length : base.filter(e => e.category === opt.value).length;
+
+        opt.textContent = `${catLabels[opt.value] || opt.value} (${cnt})`;
+
+      });
+
+    }
+
+
 
     function renderCalendar() {
+
       const year = calDate.getFullYear();
+
       const month = calDate.getMonth();
+
       calLabel.textContent = calDate.toLocaleString("en-IN", { month: "long", year: "numeric" });
 
+
+
       const firstDow = new Date(year, month, 1).getDay();
+
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-      const filteredForCal = getFiltered(true);
+
+
+      const filteredForCal = getFiltered(true, false);
+
       const byDate = {};
+
       filteredForCal.forEach(ev => {
+
         if (ev.date_type === "undated") return;
+
         if (!byDate[ev.event_date]) byDate[ev.event_date] = [];
+
         byDate[ev.event_date].push(ev);
+
       });
+
+
 
       const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
       calGrid.innerHTML = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
 
+
+
       for (let i = 0; i < firstDow; i++) {
+
         calGrid.innerHTML += `<div class="cal-cell empty"></div>`;
+
       }
+
+
 
       for (let day = 1; day <= daysInMonth; day++) {
+
         const mm = String(month + 1).padStart(2, "0");
+
         const dd = String(day).padStart(2, "0");
+
         const iso = `${year}-${mm}-${dd}`;
+
         const dayEvents = byDate[iso] || [];
+
         const isSel = selectedDate === iso ? "selected" : "";
 
-        const countHtml = dayEvents.length
-          ? `<span class="cal-count">${dayEvents.length} ${dayEvents.length === 1 ? "event" : "events"}</span>`
+
+
+        const badgeHtml = dayEvents.length
+
+          ? `<span class="cal-badge">${dayEvents.length}</span>`
+
           : "";
 
+
+
         calGrid.innerHTML += `
+
           <div class="cal-cell ${isSel}" data-date="${iso}">
+
             <div class="cal-day-num">${day}</div>
-            <div>${countHtml}</div>
+
+            ${badgeHtml}
+
           </div>
+
         `;
+
       }
 
+
+
       calGrid.querySelectorAll(".cal-cell[data-date]").forEach(cell => {
+
         cell.addEventListener("click", () => {
+
           const d = cell.getAttribute("data-date");
+
           selectedDate = (selectedDate === d) ? null : d;
+
           render();
+
         });
+
       });
+
     }
 
+
+
     function openModal(ev) {
+
       const flow = ev.flow || {};
+
       const badge = document.getElementById("m-badge");
+
       badge.textContent = ev.category;
+
       badge.className = `badge badge-${ev.category}`;
+
+
 
       document.getElementById("m-title").textContent = ev.title;
 
+
+
       const demandEl = document.getElementById("m-demand");
+
       const demandParts = [];
+
       if (ev.source_count > 1) demandParts.push(`High Interest · ${ev.source_count} sources`);
+
       if (ev.demand_signal) demandParts.push(ev.demand_signal);
 
+
+
       if (demandParts.length) {
+
         demandEl.innerHTML = `&#9889; ${demandParts.join(" · ")}`;
+
         demandEl.style.display = "block";
+
       } else {
+
         demandEl.style.display = "none";
+
       }
+
+
 
       const hl = (txt) => String(txt || "")
+
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+
         .replace(/\b(?:Rs\.?\s*\d[\d,.]*(?:\s*(?:Cr|Crore|Lakh|Lakhs|Million))?|₹\s*\d[\d,.]*(?:\s*(?:Cr|Crore|Lakh|Lakhs))?|\d[\d,.]*\+?\s*(?:Lakh|Lakhs|Crore|Cr|exhibitors|attendees|Acres?|Acre|startups|MSMEs))\b/gi, '<mark class="hi">$&</mark>');
 
+
+
       document.getElementById("m-what").innerHTML = hl(flow.what || ev.summary);
+
       document.getElementById("m-when-where").innerHTML = hl(flow.when_where || `${ev.date_label || ev.event_date} · ${ev.district}`);
+
       document.getElementById("m-who").innerHTML = hl(flow.who || "MSMEs, startups, and business owners.");
+
       document.getElementById("m-cost").innerHTML = hl(flow.cost_entry || "Check official notice.");
+
       document.getElementById("m-next").innerHTML = hl(flow.next_step || "Open the original source link below.");
 
+
+
       document.getElementById("m-sources").textContent =
+
         `Source: ${ev.source_name}` + (ev.source_count > 1 ? ` (+${ev.source_count - 1} more)` : "");
+
       document.getElementById("m-link").href = ev.source_url;
 
+
+
       modal.classList.add("open");
+
     }
+
+
 
     function renderCards() {
-      const items = getFiltered(false);
+
+      const items = getFiltered(false, false);
+
       countEl.textContent = `Showing ${items.length} ${items.length === 1 ? "event" : "events"}`;
+
       clearDateBtn.style.display = selectedDate ? "inline-block" : "none";
+
       activeDatePill.textContent = selectedDate ? `Filtered to date: ${selectedDate}` : "";
 
+
+
       if (!items.length) {
+
         gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No matching events found. Try clearing the date or district filter.</div>`;
+
         return;
+
       }
 
+
+
       gridEl.innerHTML = "";
+
       items.forEach(ev => {
+
         const card = document.createElement("article");
+
         card.className = "card";
 
+
+
         const demandParts = [];
+
         if (ev.source_count > 1) demandParts.push(`${ev.source_count} sources`);
+
         if (ev.demand_signal) demandParts.push(ev.demand_signal);
 
+
+
         card.innerHTML = `
+
           <div>
+
             <div class="card-top">
+
               <span class="badge badge-${ev.category}">${ev.category}</span>
+
               <span>${ev.date_label || ev.event_date}</span>
+
             </div>
+
             <h2 style="margin-top:0.6rem;margin-bottom:0.4rem;">${ev.title}</h2>
+
             ${demandParts.length ? `<div class="demand-pill">&#9889; ${demandParts.join(" · ")}</div>` : ""}
+
             <p style="margin-top:0.5rem;">${ev.summary}</p>
+
           </div>
+
           <div>
+
             <div class="card-meta" style="margin-bottom:0.5rem;">
+
               <span>&#128205; ${ev.district}${ev.town && ev.town.toLowerCase() !== ev.district.toLowerCase() ? ` (${ev.town})` : ""}</span>
+
             </div>
+
             <div class="card-cta">Click for 5-step easy-read flow &rarr;</div>
+
           </div>
+
         `;
+
         card.addEventListener("click", () => openModal(ev));
+
         gridEl.appendChild(card);
+
       });
+
     }
+
+
 
     function render() {
+
+      updateCategoryCounts();
+
       renderCalendar();
+
       renderCards();
+
     }
 
+
+
+    catEl.addEventListener("change", () => {
+
+      activeCat = catEl.value;
+
+      render();
+
+    });
+
     districtEl.addEventListener("change", render);
+
     searchEl.addEventListener("input", render);
+
     statusEl.addEventListener("change", render);
 
+
+
     document.getElementById("cal-prev").addEventListener("click", () => {
+
       calDate.setMonth(calDate.getMonth() - 1);
-      renderCalendar();
-    });
-    document.getElementById("cal-next").addEventListener("click", () => {
-      calDate.setMonth(calDate.getMonth() + 1);
-      renderCalendar();
-    });
-    clearDateBtn.addEventListener("click", () => {
+
       selectedDate = null;
+
       render();
+
     });
+
+    document.getElementById("cal-next").addEventListener("click", () => {
+
+      calDate.setMonth(calDate.getMonth() + 1);
+
+      selectedDate = null;
+
+      render();
+
+    });
+
+    clearDateBtn.addEventListener("click", () => {
+
+      selectedDate = null;
+
+      render();
+
+    });
+
+
 
     document.getElementById("btn-cal-view").addEventListener("click", (e) => {
+
       calSec.style.display = "block";
+
       e.target.classList.add("active");
+
       document.getElementById("btn-list-view").classList.remove("active");
+
     });
+
     document.getElementById("btn-list-view").addEventListener("click", (e) => {
+
       calSec.style.display = "none";
+
       e.target.classList.add("active");
+
       document.getElementById("btn-cal-view").classList.remove("active");
+
     });
+
+
 
     document.getElementById("m-close").addEventListener("click", () => modal.classList.remove("open"));
+
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
 
+
+
     render();
+
   </script>
+
 </body>
+
 </html>
