@@ -437,7 +437,7 @@ def get_active_gemini_models() -> list[str]:
             low = mid.lower()
             if "generateContent" in methods and "flash" in low and not any(x in low for x in ["tts", "image", "audio", "robotics", "computer"]):
                 models.append(mid)
-        models.sort(key=lambda x: (0 if "2.5" in x else 1 if "2.0" in x else 2, len(x)))
+        models.sort(key=lambda x: (0 if "3." in x else 1 if "2.5" in x else 2, len(x)))
         return models[:4]
     except Exception as e:
         print(f"Gemini model list warning: {e}")
@@ -447,7 +447,7 @@ def get_active_gemini_models() -> list[str]:
 def call_gemini(gemini_models: list[str], system_prompt: str, user_content: str) -> list[dict] | None:
     if not GEMINI_API_KEY or not gemini_models:
         return None
-    for model in gemini_models:
+    for model in list(gemini_models):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
         payload = {
             "systemInstruction": {"parts": [{"text": system_prompt}]},
@@ -455,10 +455,15 @@ def call_gemini(gemini_models: list[str], system_prompt: str, user_content: str)
             "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
         }
         try:
-            r = requests.post(url, json=payload, timeout=60)
+            r = requests.post(url, json=payload, timeout=120)
             if r.status_code == 429:
                 print(f"  -> Gemini {model} 429, trying next/waiting...")
                 time.sleep(6)
+                continue
+            if r.status_code == 404:
+                print(f"  -> Gemini {model} HTTP 404 (removing from pool)")
+                if model in gemini_models:
+                    gemini_models.remove(model)
                 continue
             if r.status_code != 200:
                 print(f"  -> Gemini {model} HTTP {r.status_code}")
@@ -540,7 +545,7 @@ def extract_direct_venue_events(gemini_models: list[str], models_pool: list[str]
         system_prompt = (
             f"Today is {TODAY}. Extract ALL upcoming Tamil Nadu events, expos, conclaves, startup/hackathon meets, MSME training programmes, or tenders listed on this webpage ({name}, default district: {default_dist}). "
             "STRICTLY include ONLY events in Tamil Nadu (or statewide TN) — skip other states. Skip pay-to-publish academic paper conferences. "
-            f"Include ONLY events whose end_date (or event_date) is >= {TODAY} (skip already-finished past events). "
+            f"Include ONLY up to 15 soonest upcoming events whose end_date (or event_date) is >= {TODAY} (skip past events). Keep each flow field to 1 short, crisp sentence. "
             'Return ONLY valid JSON: {"events": [...]}.\n'
             "Each item MUST have: title (max 85 chars), category (Marketing|Investment|Startup|Tenders), "
             f"district (38 TN districts or {default_dist}), town, event_date (YYYY-MM-DD), end_date (YYYY-MM-DD or same as event_date), date_label, summary (1-2 sentences), "
@@ -799,4 +804,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
