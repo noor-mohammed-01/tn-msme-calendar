@@ -19,8 +19,8 @@ GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GROQ_BASE = "https://api.groq.com/openai/v1"
 
 BATCH_SIZE = 5
-MAX_PER_FEED = 4
-MAX_RSS_NEW_PER_RUN = 35
+MAX_PER_FEED = 3
+MAX_RSS_NEW_PER_RUN = 25
 
 TN_DISTRICTS = [
     "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore",
@@ -33,15 +33,37 @@ TN_DISTRICTS = [
     "Vellore", "Viluppuram", "Virudhunagar"
 ]
 
-# Direct official event / expo / startup pages (contain real multi-month future dates)
+# Non-Chennai + Statewide direct event/chamber/expo sites (real future dates)
 DIRECT_EVENT_PAGES = [
+    ("TradeFairDates Tamil Nadu", "https://www.tradefairdates.com/Fairs-Tamil-Nadu-R1143-T2-S0.html", "All TN", "Marketing"),
+    ("Global Trade Fairs TN", "https://globaltradefairs.com/tradefairs/events_summit_search/india/tamil-nadu", "All TN", "Marketing"),
+    ("Global Trade Fairs Madurai", "https://globaltradefairs.com/tradefairs/events/madurai", "Madurai", "Marketing"),
+    ("MADITSSIA Madurai", "https://maditssia.com/", "Madurai", "Marketing"),
+    ("TradeIndia Hosur", "https://www.tradeindia.com/tradeshows/venue/hosur-exhibition-center/6976/", "Krishnagiri", "Marketing"),
+    ("HOSTIA Hosur", "https://www.hostiahosur.com/", "Krishnagiri", "Marketing"),
+    ("TradeIndia Coimbatore", "https://www.tradeindia.com/tradeshows/city/coimbatore/228082/upcoming/", "Coimbatore", "Marketing"),
     ("CODISSIA Build Intec", "https://www.buildintec.codissia.com/", "Coimbatore", "Marketing"),
-    ("CODISSIA CSF", "https://www.csf.codissia.com/", "Coimbatore", "Marketing"),
     ("CODISSIA Subcon", "https://www.subcon.codissia.com/", "Coimbatore", "Marketing"),
     ("CODISSIA Agri Intex", "https://agriintex.codissia.com/", "Coimbatore", "Marketing"),
-    ("Chennai Trade Centre (TheExpoCo)", "https://theexpoco.com/venue/chennai-trade-centre", "Chennai", "Marketing"),
-    ("Chennai Trade Centre (Luminik)", "https://www.luminik.io/events/venues/chennai-trade-centre/", "Chennai", "Marketing"),
+    ("TradeIndia Chennai", "https://www.tradeindia.com/tradeshows/city/chennai/187278/upcoming/", "Chennai", "Marketing"),
+    ("EDII-TN IEDP Events", "https://www.editn.in/IEDPmain.html", "All TN", "Startup"),
+    ("MSME-DFO Training", "https://msmedi-chennai.gov.in/GARMS_Admin/TrainingProgramme.aspx", "All TN", "Startup"),
+    ("CII Tamil Nadu", "https://www.cii.in/States.aspx?StateID=ST00000029&gid=F", "All TN", "Investment"),
     ("StartupTN Events", "https://startuptn.in/", "All TN", "Startup"),
+]
+
+# Reclaim TN Tenders API district queries (Zero Groq tokens!)
+RECLAIM_QUERIES = [
+    ("All TN", ""),
+    ("Dharmapuri", "Dharmapuri"),
+    ("Salem", "Salem"),
+    ("Krishnagiri", "Hosur"),
+    ("Madurai", "Madurai"),
+    ("Coimbatore", "Coimbatore"),
+    ("Tiruchirappalli", "Tiruchirappalli"),
+    ("Vellore", "Vellore"),
+    ("Erode", "Erode"),
+    ("Tirunelveli", "Tirunelveli"),
 ]
 
 def gn_en(q: str) -> str:
@@ -51,20 +73,6 @@ def gn_ta(q: str) -> str:
     return f"https://news.google.com/rss/search?q={quote_plus(q)}&hl=ta&gl=IN&ceid=IN:ta"
 
 RSS_FEEDS = [
-    ("EN - TN Expos & Trade Fairs",
-     gn_en('(Tamil Nadu OR Chennai OR Coimbatore OR Madurai OR Salem) (expo OR "trade fair" OR exhibition OR mela OR conclave) when:30d')),
-    ("TA - TN Expos & Camps",
-     gn_ta('(தமிழ்நாடு OR சென்னை OR கோவை OR மதுரை OR சேலம்) (தொழில் கண்காட்சி OR வர்த்தக கண்காட்சி OR முகாம்) when:30d')),
-    ("EN - TN Investment & MSME",
-     gn_en('(Tamil Nadu OR SIPCOT OR TIDCO OR Guidance OR MSME) (summit OR "investor meet" OR conclave OR subsidy OR scheme) when:30d')),
-    ("TA - TN MSME & Industry",
-     gn_ta('(தமிழ்நாடு OR சிறு தொழில் OR MSME OR சிப்காட்) (மாநாடு OR தொழில் முனைவோர் OR கடன் முகாம்) when:30d')),
-    ("EN - StartupTN & Innovation",
-     gn_en('(StartupTN OR "Tamil Nadu startup" OR IIT Madras OR Anna University) (hackathon OR pitch OR "demo day" OR cohort OR summit) when:30d')),
-    ("EN - TN Tenders & Local Bodies",
-     gn_en('(Tamil Nadu OR TNHB OR PWD OR Municipality OR Corporation OR Panchayat) (tender OR e-tender OR "bids invited") when:21d')),
-    ("TA - TN Tenders & Local Bodies",
-     gn_ta('(தமிழ்நாடு OR நகராட்சி OR பேரூராட்சி OR ஊராட்சி OR பொதுப்பணித்துறை) டெண்டர் when:21d')),
     ("EN - West & North TN Districts",
      gn_en('(Dharmapuri OR Krishnagiri OR Hosur OR Salem OR Erode OR Tiruppur OR Namakkal OR Karur) (expo OR MSME OR tender OR startup OR summit OR camp) when:45d')),
     ("TA - West & North TN Districts",
@@ -77,6 +85,14 @@ RSS_FEEDS = [
      gn_ta('(மதுரை OR திருநெல்வேலி OR தூத்துக்குடி OR திண்டுக்கல் OR விருதுநகர் OR கன்னியாகுமரி) (முகாம் OR கண்காட்சி OR டெண்டர் OR தொழில்) when:45d')),
     ("EN - North-East TN Districts",
      gn_en('(Vellore OR Ranipet OR Tirupattur OR Tiruvannamalai OR Villupuram OR Kallakurichi OR Cuddalore OR Kanchipuram OR Chengalpattu OR Tiruvallur) (expo OR MSME OR tender OR startup OR camp) when:45d')),
+    ("EN - TN Expos & Trade Fairs",
+     gn_en('(Tamil Nadu OR Chennai OR Coimbatore OR Madurai OR Salem) (expo OR "trade fair" OR exhibition OR mela OR conclave) when:30d')),
+    ("TA - TN Expos & Camps",
+     gn_ta('(தமிழ்நாடு OR சென்னை OR கோவை OR மதுரை OR சேலம்) (தொழில் கண்காட்சி OR வர்த்தக கண்காட்சி OR முகாம்) when:30d')),
+    ("EN - TN Investment & MSME",
+     gn_en('(Tamil Nadu OR SIPCOT OR TIDCO OR Guidance OR MSME) (summit OR "investor meet" OR conclave OR subsidy OR scheme) when:30d')),
+    ("EN - StartupTN & Innovation",
+     gn_en('(StartupTN OR "Tamil Nadu startup" OR IIT Madras OR Anna University) (hackathon OR pitch OR "demo day" OR cohort OR summit) when:30d')),
     ("PIB Chennai",
      "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
 ]
@@ -97,7 +113,7 @@ def fetch_page_text(url: str, fallback: str, max_chars: int = 550) -> str:
     if not url or "news.google.com" in url:
         return fallback[:max_chars]
     try:
-        r = requests.get(url, headers=HEADERS, timeout=8, allow_redirects=True)
+        r = requests.get(url, headers=HEADERS, timeout=10, allow_redirects=True)
         if r.status_code != 200 or "text/html" not in r.headers.get("content-type", ""):
             return fallback[:max_chars]
         soup = BeautifulSoup(r.text, "html.parser")
@@ -109,6 +125,93 @@ def fetch_page_text(url: str, fallback: str, max_chars: int = 550) -> str:
     except Exception:
         pass
     return fallback[:max_chars]
+
+
+def normalize_district(d: str) -> str:
+    if not d:
+        return "All TN"
+    low = d.lower()
+    if "hosur" in low:
+        return "Krishnagiri"
+    if "trichy" in low:
+        return "Tiruchirappalli"
+    for valid in TN_DISTRICTS:
+        if valid.lower() in low:
+            return valid
+    return d.strip()
+
+
+def fetch_reclaim_tenders() -> list[dict]:
+    """Pull live dated TN tenders from Reclaim API across districts with 0 Groq tokens."""
+    events = []
+    seen_ids = set()
+    for default_dist, q in RECLAIM_QUERIES:
+        try:
+            params = {"status": "live", "limit": 8}
+            if q:
+                params["q"] = q
+            r = requests.get("https://api.reclaim.city/tenders/v1/tenders", params=params, headers=HEADERS, timeout=12)
+            if r.status_code != 200:
+                continue
+            payload = r.json()
+            rows = payload if isinstance(payload, list) else (payload.get("tenders") or payload.get("items") or payload.get("data") or [])
+            for row in rows:
+                tid = str(row.get("tender_id") or row.get("id") or "").strip()
+                title = (row.get("title") or row.get("work_description") or "").strip()
+                if not tid or not title or tid in seen_ids:
+                    continue
+                seen_ids.add(tid)
+
+                raw_close = str(row.get("bid_submission_end_date") or row.get("closing_date") or row.get("close_date") or TODAY)
+                ev_date = raw_close[:10] if len(raw_close) >= 10 and raw_close[4] == "-" else TODAY
+                if ev_date < TODAY:
+                    continue
+
+                org = (row.get("organisation") or row.get("department") or "TN Govt Department").strip()
+                loc = (row.get("location") or row.get("district") or default_dist).strip()
+                dist = normalize_district(f"{loc} {title} {org}")
+                if dist == "All TN" and default_dist != "All TN":
+                    dist = default_dist
+
+                val = row.get("tender_value") or row.get("value")
+                emd = row.get("emd_amount") or row.get("emd")
+                val_str = f"Rs {int(float(val)):,}" if val and str(val).replace(".", "", 1).isdigit() and float(val) > 0 else ""
+                emd_str = f"Rs {int(float(emd)):,}" if emd and str(emd).replace(".", "", 1).isdigit() and float(emd) > 0 else "Check notice"
+
+                demand_parts = []
+                if val_str:
+                    demand_parts.append(f"Tender Value: {val_str}")
+                if emd_str != "Check notice":
+                    demand_parts.append(f"EMD: {emd_str}")
+
+                url = f"https://tenders.reclaimchennai.city/tender/{tid}"
+                events.append({
+                    "id": hashlib.md5(tid.encode()).hexdigest()[:12],
+                    "title": title[:85],
+                    "category": "Tenders",
+                    "district": dist,
+                    "town": loc if loc.lower() != dist.lower() else "",
+                    "event_date": ev_date,
+                    "date_label": f"Closes {ev_date}",
+                    "summary": f"{org} has invited bids for this tender in {loc or dist}.",
+                    "demand_signal": " · ".join(demand_parts),
+                    "flow": {
+                        "what": f"{title} (Tender ID: {tid}) issued by {org}.",
+                        "when_where": f"Closes on {ev_date} · Location: {loc or dist}.",
+                        "who": "Eligible registered contractors, suppliers, and MSMEs matching tender class.",
+                        "cost_entry": f"Tender Value: {val_str or 'As per BOQ'} · EMD: {emd_str}.",
+                        "next_step": "Open the indexed notice below to download BOQ/NIT PDFs and verify on tntenders.gov.in.",
+                    },
+                    "source_url": url,
+                    "source_name": "Reclaim TN Tenders API",
+                    "source_count": 1,
+                    "sources": [{"name": "Reclaim TN Tenders API", "url": url}],
+                    "status": "upcoming",
+                    "synced_at": TODAY,
+                })
+        except Exception as e:
+            print(f"Reclaim API error ({q or 'all'}): {e}")
+    return events
 
 
 def get_active_groq_models() -> list[str]:
@@ -180,28 +283,21 @@ def call_groq_chat(models_pool: list[str], start_idx: int, system_prompt: str, u
 
 
 def extract_direct_venue_events(models_pool: list[str]) -> list[dict]:
-    """Scrape official expo/venue pages that list multiple upcoming dated events."""
     all_events = []
     for idx, (name, url, default_dist, default_cat) in enumerate(DIRECT_EVENT_PAGES):
         print(f"Scanning direct event site: {name}")
-        page_text = fetch_page_text(url, "", max_chars=4500)
+        page_text = fetch_page_text(url, "", max_chars=4200)
         if len(page_text) < 120:
             continue
 
         system_prompt = (
-            f"Today is {TODAY}. Extract ALL upcoming events, expos, conferences, or startup programs listed on this webpage ({name}, default district: {default_dist}). "
-            "Include ONLY events whose start/end date is >= " + TODAY + " (skip already-held past events). "
+            f"Today is {TODAY}. Extract ALL upcoming events, expos, training programmes, or conferences listed on this webpage ({name}, default district: {default_dist}). "
+            f"Include ONLY events whose date is >= {TODAY} (skip already-held past events). "
             "Return ONLY valid JSON: {\"events\": [...]}.\n"
-            "Each item MUST have:\n"
-            "- title (event name, max 85 chars)\n"
-            f"- category (one of: Marketing, Investment, Startup, Tenders — default {default_cat})\n"
-            f"- district (Tamil Nadu district, default {default_dist})\n"
-            "- town (venue/city if known, else \"\")\n"
-            "- event_date (exact start date in YYYY-MM-DD, e.g. 2027-02-19)\n"
-            "- date_label (human date range, e.g. \"19–22 Feb 2027\")\n"
-            "- summary (1-2 crisp sentences)\n"
-            "- demand_signal (ONLY stated numbers like \"2000+ exhibitors\", \"Free entry\", \"15,000+ visitors\", \"Rs 1000M+ trade value\"; else \"\")\n"
-            "- flow (object: what, when_where, who, cost_entry, next_step — 5 simple plain-English strings)"
+            "Each item MUST have: title (max 85 chars), category (Marketing|Investment|Startup|Tenders), "
+            f"district (38 TN districts or {default_dist}), town, event_date (YYYY-MM-DD), date_label, summary (1-2 sentences), "
+            "demand_signal (ONLY stated numbers like '2000+ exhibitors', 'Free entry', 'Rs 1000M+ trade value'; else ''), "
+            "flow ({what, when_where, who, cost_entry, next_step})."
         )
         evs = call_groq_chat(models_pool, idx, system_prompt, page_text)
         for ev in evs:
@@ -229,9 +325,9 @@ def extract_direct_venue_events(models_pool: list[str]) -> list[dict]:
                 "flow": {
                     "what": (flow.get("what") or ev.get("summary") or "").strip(),
                     "when_where": (flow.get("when_where") or f"{ev.get('date_label', ev_date)} · {dist}").strip(),
-                    "who": (flow.get("who") or "MSMEs, manufacturers, buyers, and business owners.").strip(),
+                    "who": (flow.get("who") or "MSMEs, manufacturers, startups, and business owners.").strip(),
                     "cost_entry": (flow.get("cost_entry") or "Check official event website.").strip(),
-                    "next_step": (flow.get("next_step") or "Open the official website below to register or book a stall.").strip(),
+                    "next_step": (flow.get("next_step") or "Open the official website below to register.").strip(),
                 },
                 "source_url": url,
                 "source_name": name,
@@ -296,15 +392,6 @@ def collect_rss_candidates(seen_urls: set[str]) -> tuple[list[dict], list[str]]:
     return candidates, newly_checked
 
 
-def normalize_district(d: str) -> str:
-    if not d:
-        return "All TN"
-    for valid in TN_DISTRICTS:
-        if valid.lower() in d.lower():
-            return valid
-    return d.strip()
-
-
 def merge_events(archive: list[dict], new_events: list[dict]) -> list[dict]:
     for new_ev in new_events:
         matched = None
@@ -344,11 +431,15 @@ def main():
         if ev.get("source_url"):
             seen_urls.add(ev["source_url"])
 
-    # 1. Direct venue/expo sites (exact future dates across 2026-2027)
-    direct_events = extract_direct_venue_events(models_pool)
-    print(f"Extracted {len(direct_events)} dated events from direct venue sites.")
+    # 1. Zero-Groq Live District Tenders (Reclaim API)
+    reclaim_events = fetch_reclaim_tenders()
+    print(f"Fetched {len(reclaim_events)} live dated tenders from Reclaim API.")
 
-    # 2. Regional EN + TA RSS feeds
+    # 2. Direct statewide & Tier-2/3 expo/chamber/training pages
+    direct_events = extract_direct_venue_events(models_pool)
+    print(f"Extracted {len(direct_events)} dated events from direct sites.")
+
+    # 3. Regional EN + TA RSS feeds
     candidates, newly_checked = collect_rss_candidates(seen_urls)
     print(f"Collected {len(candidates)} NEW unseen RSS candidates.")
 
@@ -416,7 +507,7 @@ def main():
         d = old.get("event_date", TODAY)
         old["status"] = "archived" if d < TODAY else "upcoming"
 
-    archive = merge_events(archive, direct_events + rss_events)
+    archive = merge_events(archive, reclaim_events + direct_events + rss_events)
     archive.sort(key=lambda x: (x.get("status") != "upcoming", x.get("event_date", "9999-99-99")))
     save_json(DATA_FILE, archive)
 
