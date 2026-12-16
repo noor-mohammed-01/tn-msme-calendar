@@ -251,6 +251,14 @@ const eventsJson = JSON.stringify(eventsData);
       color: var(--text);
     }
 
+    .cal-month-count {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
     .cal-nav {
       display: flex;
       gap: 6px;
@@ -308,13 +316,14 @@ const eventsJson = JSON.stringify(eventsData);
 
     .cal-cell.today {
       border: 2px solid var(--porul);
-      background: var(--porul-soft);
+      background: #fdf7f3;
     }
 
     .cal-cell.selected {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
+      background: var(--porul-soft);
+      border: 2px solid var(--porul);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(124, 53, 24, 0.15);
     }
 
     .cal-cell-top {
@@ -351,15 +360,6 @@ const eventsJson = JSON.stringify(eventsData);
       flex-shrink: 0;
     }
 
-    .cal-cell.selected .today-pill {
-      background: #fff;
-      color: var(--text);
-    }
-
-    .cal-cell.selected .today-dot {
-      background: #fff;
-    }
-
     .cal-count {
       align-self: flex-end;
       font-size: 0.72rem;
@@ -378,11 +378,6 @@ const eventsJson = JSON.stringify(eventsData);
     .cal-cell.past .cal-count {
       background: #8c8478;
       color: #fff;
-    }
-
-    .cal-cell.selected .cal-count {
-      background: #fff;
-      color: var(--text);
     }
 
     /* Results Bar */
@@ -423,7 +418,7 @@ const eventsJson = JSON.stringify(eventsData);
       padding: 7px 11px;
     }
 
-    /* Rich Informative Cards */
+    /* Clean Cards */
     .events-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -438,7 +433,7 @@ const eventsJson = JSON.stringify(eventsData);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
@@ -502,45 +497,12 @@ const eventsJson = JSON.stringify(eventsData);
     }
 
     .card-desc {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       line-height: 1.48;
       color: var(--text-muted);
       margin-top: 7px;
       display: -webkit-box;
       -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-info-box {
-      margin-top: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.78rem;
-      color: var(--text);
-    }
-
-    .card-info-row {
-      display: flex;
-      gap: 6px;
-      line-height: 1.38;
-    }
-
-    .card-info-label {
-      font-weight: 700;
-      color: var(--porul);
-      flex-shrink: 0;
-    }
-
-    .card-info-val {
-      color: var(--text-muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -809,11 +771,11 @@ const eventsJson = JSON.stringify(eventsData);
 
       <div class="controls-grid">
         <select id="district-select" aria-label="District Filter">
-          <option value="ALL">All 38 Districts + Statewide</option>
-          <option value="Statewide (All TN)">Statewide (All TN)</option>
+          <option value="ALL">All Tamil Nadu (All Districts)</option>
           {TN_DISTRICTS.map(d => (
             <option value={d}>{d}</option>
           ))}
+          <option value="Statewide (All TN)">Statewide Schemes &amp; Events Only</option>
         </select>
 
         <input
@@ -1026,10 +988,7 @@ const eventsJson = JSON.stringify(eventsData);
       if (selectedDate) {
         calClearEl.disabled = false;
         calClearEl.classList.add('active');
-        const [y, m, d] = selectedDate.split('-').map(Number);
-        const dt = new Date(Date.UTC(y, m - 1, d));
-        const label = dt.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-        calClearEl.textContent = `Clear Date (${label}) ×`;
+        calClearEl.textContent = 'Clear Date';
       } else {
         calClearEl.disabled = true;
         calClearEl.classList.remove('active');
@@ -1040,15 +999,19 @@ const eventsJson = JSON.stringify(eventsData);
     function renderCalendar(baseEvents) {
       const monthNames = ["January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"];
-      calMonthEl.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+      const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
 
       const countsByDate = {};
+      let monthTotal = 0;
       const cat = categoryEl.value;
       baseEvents.forEach(ev => {
         if (cat !== 'ALL' && ev.category !== cat) return;
         if (!ev._date) return;
         countsByDate[ev._date] = (countsByDate[ev._date] || 0) + 1;
+        if (ev._date.startsWith(monthPrefix)) monthTotal++;
       });
+
+      calMonthEl.innerHTML = `${monthNames[viewMonth]} ${viewYear} <span class="cal-month-count">(${monthTotal} in month)</span>`;
 
       const firstDay = new Date(viewYear, viewMonth, 1).getDay();
       const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -1131,8 +1094,6 @@ const eventsJson = JSON.stringify(eventsData);
           ? `${ev.district} · ${ev.town}`
           : (ev.district || 'Statewide (All TN)');
         const desc = ev.summary || flow.what || '';
-        const valueInfo = flow.cost_entry || ev.demand_signal || 'Check official notice';
-        const whoInfo = flow.who || 'Tamil Nadu MSMEs & Entrepreneurs';
         const dateCls = ev._date === todayIso ? 'card-date is-today' : 'card-date';
         const cardCls = ev._status === 'archived' ? 'event-card archived-card' : 'event-card';
 
@@ -1145,16 +1106,6 @@ const eventsJson = JSON.stringify(eventsData);
               </div>
               <h3 class="card-title">${escapeHtml(ev._displayTitle)}</h3>
               <p class="card-desc">${escapeHtml(desc)}</p>
-              <div class="card-info-box">
-                <div class="card-info-row">
-                  <span class="card-info-label">Value:</span>
-                  <span class="card-info-val">${escapeHtml(valueInfo)}</span>
-                </div>
-                <div class="card-info-row">
-                  <span class="card-info-label">For:</span>
-                  <span class="card-info-val">${escapeHtml(whoInfo)}</span>
-                </div>
-              </div>
             </div>
             <div class="card-bottom">
               <div class="card-location">
