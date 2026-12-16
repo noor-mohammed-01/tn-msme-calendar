@@ -319,6 +319,10 @@ const eventsJson = JSON.stringify(eventsData);
       background: #fdf7f3;
     }
 
+    .cal-cell.today.dimmed-today {
+      border: 1px solid #d4b8a8;
+    }
+
     .cal-cell.selected {
       background: var(--porul-soft);
       border: 2px solid var(--porul);
@@ -418,23 +422,35 @@ const eventsJson = JSON.stringify(eventsData);
       padding: 7px 11px;
     }
 
-    /* Clean Cards */
+    /* Linear Bottom-to-Up Staggered Fade-In Cards */
+    @keyframes cardFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .events-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
+      align-items: start;
     }
 
     .event-card {
       background: var(--surface-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 17px 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       cursor: pointer;
+      animation: cardFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) backwards;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
@@ -445,7 +461,6 @@ const eventsJson = JSON.stringify(eventsData);
     }
 
     .event-card.archived-card {
-      opacity: 0.88;
       background: #f9f6f0;
     }
 
@@ -457,11 +472,11 @@ const eventsJson = JSON.stringify(eventsData);
     }
 
     .cat-pill {
-      font-size: 0.67rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 3px 9px;
+      letter-spacing: 0.05em;
+      padding: 4px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -473,7 +488,7 @@ const eventsJson = JSON.stringify(eventsData);
     .cat-investment { background: var(--purple-soft); color: var(--purple); }
 
     .card-date {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
       white-space: nowrap;
@@ -489,7 +504,7 @@ const eventsJson = JSON.stringify(eventsData);
       font-weight: 700;
       line-height: 1.35;
       color: var(--text);
-      margin-top: 10px;
+      margin-top: 2px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -497,12 +512,25 @@ const eventsJson = JSON.stringify(eventsData);
     }
 
     .card-desc {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       line-height: 1.48;
       color: var(--text-muted);
-      margin-top: 7px;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-highlight {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--porul);
+      background: var(--porul-soft);
+      border-radius: 6px;
+      padding: 5px 9px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -513,6 +541,7 @@ const eventsJson = JSON.stringify(eventsData);
       align-items: center;
       gap: 8px;
       padding-top: 10px;
+      margin-top: 2px;
       border-top: 1px solid #f0ebe1;
     }
 
@@ -540,7 +569,7 @@ const eventsJson = JSON.stringify(eventsData);
     }
 
     .details-link {
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--porul);
       white-space: nowrap;
@@ -580,10 +609,17 @@ const eventsJson = JSON.stringify(eventsData);
       color: var(--text-muted);
     }
 
+    /* Niche Editorial Brief Modal */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(28, 25, 21, 0.58);
+      background: rgba(28, 25, 21, 0.62);
+      backdrop-filter: blur(2px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -596,30 +632,43 @@ const eventsJson = JSON.stringify(eventsData);
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      max-width: 640px;
+      border-radius: 16px;
+      max-width: 650px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+      padding: 24px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.24);
+      animation: modalIn 0.22s ease-out;
     }
 
     .modal-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-badges-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-badges-row .cat-pill {
+      font-size: 0.8rem;
+      padding: 5px 12px;
     }
 
     .modal-close {
       border: 1px solid var(--border);
       background: var(--surface-card);
       border-radius: 8px;
-      width: 32px;
-      height: 32px;
-      font-size: 1.1rem;
+      width: 34px;
+      height: 34px;
+      font-size: 1.15rem;
       cursor: pointer;
       flex-shrink: 0;
       color: var(--text);
@@ -627,31 +676,68 @@ const eventsJson = JSON.stringify(eventsData);
 
     .modal-title {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.45rem;
+      font-size: 1.6rem;
       font-weight: 400;
-      line-height: 1.25;
+      line-height: 1.2;
       margin-bottom: 8px;
       color: var(--text);
     }
 
     .modal-summary {
-      font-size: 0.9rem;
+      font-size: 0.91rem;
       color: var(--text-muted);
       margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .modal-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-kpi {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .modal-kpi.highlight {
+      background: var(--porul-soft);
+      border-color: #dec2b3;
+    }
+
+    .modal-kpi-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--porul);
+      margin-bottom: 3px;
+    }
+
+    .modal-kpi-val {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.38;
     }
 
     .flow-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       margin-bottom: 18px;
     }
 
     .flow-step {
       background: var(--surface-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-left: 3px solid var(--porul);
+      border-radius: 8px;
+      padding: 10px 13px;
     }
 
     .flow-step-label {
@@ -666,6 +752,7 @@ const eventsJson = JSON.stringify(eventsData);
     .flow-step-val {
       font-size: 0.87rem;
       color: var(--text);
+      line-height: 1.45;
     }
 
     .modal-actions {
@@ -674,7 +761,7 @@ const eventsJson = JSON.stringify(eventsData);
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
@@ -685,9 +772,9 @@ const eventsJson = JSON.stringify(eventsData);
       background: var(--porul);
       color: #fff;
       text-decoration: none;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
     }
 
@@ -710,6 +797,8 @@ const eventsJson = JSON.stringify(eventsData);
       .panel { padding: 13px 12px; margin-bottom: 14px; }
       .events-grid { grid-template-columns: 1fr; gap: 14px; }
       .event-card { padding: 15px; }
+      .modal { padding: 18px; }
+      .modal-kpi-grid { grid-template-columns: 1fr; }
 
       .cal-header { gap: 8px; }
       .cal-nav .btn { padding: 6px 10px; font-size: 0.74rem; }
@@ -755,7 +844,7 @@ const eventsJson = JSON.stringify(eventsData);
 
   <main class="container">
     <section class="hero">
-      <div class="hero-eyebrow">Tamil Nadu · All 38 Districts &amp; Statewide</div>
+      <div class="hero-eyebrow">Tamil Nadu · All 38 Districts</div>
       <h1>Tamil Nadu MSME Events, <em>Schemes</em> &amp; Tenders.</h1>
       <p>Select any event or date for eligibility, schedule, funding or tender value, and official registration links.</p>
     </section>
@@ -775,7 +864,6 @@ const eventsJson = JSON.stringify(eventsData);
           {TN_DISTRICTS.map(d => (
             <option value={d}>{d}</option>
           ))}
-          <option value="Statewide (All TN)">Statewide Schemes &amp; Events Only</option>
         </select>
 
         <input
@@ -830,15 +918,16 @@ const eventsJson = JSON.stringify(eventsData);
   <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-top">
-        <div id="modal-badges"></div>
+        <div id="modal-badges" class="modal-badges-row"></div>
         <button id="modal-close" class="modal-close" type="button" aria-label="Close">×</button>
       </div>
       <h2 id="modal-title" class="modal-title"></h2>
       <p id="modal-summary" class="modal-summary"></p>
+      <div id="modal-kpis" class="modal-kpi-grid"></div>
       <div id="modal-flow" class="flow-list"></div>
       <div class="modal-actions">
         <span id="modal-source-label" class="topbar-meta"></span>
-        <a id="modal-link" class="primary-cta" href="#" target="_blank" rel="noopener noreferrer">Open Official Source →</a>
+        <a id="modal-link" class="primary-cta" href="#" target="_blank" rel="noopener noreferrer">Open Official Source ◈</a>
       </div>
     </div>
   </div>
@@ -870,6 +959,16 @@ const eventsJson = JSON.stringify(eventsData);
       return t;
     }
 
+    function getRealHighlight(ev) {
+      const flow = ev.flow || {};
+      const cost = (flow.cost_entry || '').trim();
+      const isGeneric = /check official|refer to official|see tender|check registration|not specified|n\/a|tba/i.test(cost);
+      if (cost && !isGeneric && cost.length > 4) {
+        return cost;
+      }
+      return '';
+    }
+
     const ALL_EVENTS = RAW_EVENTS.map((ev, idx) => {
       const flow = ev.flow || {};
       const dateStr = (ev.event_date || '').slice(0, 10);
@@ -897,6 +996,7 @@ const eventsJson = JSON.stringify(eventsData);
         _date: dateStr,
         _status: effectiveStatus,
         _displayTitle: displayTitle,
+        _highlight: getRealHighlight(ev),
         _searchText: searchBlob
       };
     });
@@ -988,11 +1088,9 @@ const eventsJson = JSON.stringify(eventsData);
       if (selectedDate) {
         calClearEl.disabled = false;
         calClearEl.classList.add('active');
-        calClearEl.textContent = 'Clear Date';
       } else {
         calClearEl.disabled = true;
         calClearEl.classList.remove('active');
-        calClearEl.textContent = 'Clear Date';
       }
     }
 
@@ -1029,10 +1127,12 @@ const eventsJson = JSON.stringify(eventsData);
         const isToday = iso === todayIso;
         const isPast = iso < todayIso;
         const isSelected = selectedDate === iso;
+        const dimmedToday = isToday && selectedDate && !isSelected;
 
         const cls = [
           'cal-cell',
           isToday ? 'today' : '',
+          dimmedToday ? 'dimmed-today' : '',
           isPast ? 'past' : '',
           isSelected ? 'selected' : ''
         ].filter(Boolean).join(' ');
@@ -1088,31 +1188,33 @@ const eventsJson = JSON.stringify(eventsData);
       const pinSvg = `<svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
 
       const slice = filtered.slice(0, visibleLimit);
-      eventsGridEl.innerHTML = slice.map(ev => {
+      eventsGridEl.innerHTML = slice.map((ev, i) => {
         const flow = ev.flow || {};
         const loc = ev.town && ev.town !== ev.district
           ? `${ev.district} · ${ev.town}`
-          : (ev.district || 'Statewide (All TN)');
-        const desc = ev.summary || flow.what || '';
+          : (ev.district || 'Tamil Nadu');
+        const rawSummary = (ev.summary || '').trim();
+        const rawWhat = (flow.what || '').trim();
+        const desc = (rawWhat.length > rawSummary.length + 12) ? rawWhat : (rawSummary || rawWhat);
         const dateCls = ev._date === todayIso ? 'card-date is-today' : 'card-date';
         const cardCls = ev._status === 'archived' ? 'event-card archived-card' : 'event-card';
+        const delayMs = Math.min(i, 24) * 45;
 
         return `
-          <article class="${cardCls}" data-idx="${ev._idx}">
-            <div>
-              <div class="card-top">
-                <span class="cat-pill ${catClass(ev.category)}">${escapeHtml(catShortLabel(ev.category))}</span>
-                <span class="${dateCls}">${escapeHtml(formatDisplayDate(ev._date))}</span>
-              </div>
-              <h3 class="card-title">${escapeHtml(ev._displayTitle)}</h3>
-              <p class="card-desc">${escapeHtml(desc)}</p>
+          <article class="${cardCls}" data-idx="${ev._idx}" style="animation-delay:${delayMs}ms;">
+            <div class="card-top">
+              <span class="cat-pill ${catClass(ev.category)}">${escapeHtml(catShortLabel(ev.category))}</span>
+              <span class="${dateCls}">${escapeHtml(formatDisplayDate(ev._date))}</span>
             </div>
+            <h3 class="card-title">${escapeHtml(ev._displayTitle)}</h3>
+            <p class="card-desc">${escapeHtml(desc)}</p>
+            ${ev._highlight ? `<div class="card-highlight">${escapeHtml(ev._highlight)}</div>` : ''}
             <div class="card-bottom">
               <div class="card-location">
                 ${pinSvg}
                 <span>${escapeHtml(loc)}</span>
               </div>
-              <span class="details-link">View Brief →</span>
+              <span class="details-link">View Brief ◈</span>
             </div>
           </article>
         `;
@@ -1137,19 +1239,33 @@ const eventsJson = JSON.stringify(eventsData);
     function openModal(ev) {
       if (!ev) return;
       const flow = ev.flow || {};
+      const signalBadge = ev.demand_signal ? `<span class="version-badge">${escapeHtml(ev.demand_signal)}</span>` : '';
+
       document.getElementById('modal-badges').innerHTML = `
         <span class="cat-pill ${catClass(ev.category)}">${escapeHtml(ev.category)}</span>
-        <span class="version-badge" style="margin-left:6px;">${escapeHtml(formatDisplayDate(ev._date))}</span>
+        <span class="version-badge">${escapeHtml(formatDisplayDate(ev._date))}</span>
+        ${signalBadge}
       `;
       document.getElementById('modal-title').textContent = ev._displayTitle || '';
       document.getElementById('modal-summary').textContent = ev.summary || '';
 
+      const kpiCost = flow.cost_entry || 'Refer to official notice';
+      const kpiLoc = flow.when_where || `${ev._date} · ${ev.district}`;
+      document.getElementById('modal-kpis').innerHTML = `
+        <div class="modal-kpi highlight">
+          <div class="modal-kpi-label">Funding / Entry / Value</div>
+          <div class="modal-kpi-val">${escapeHtml(kpiCost)}</div>
+        </div>
+        <div class="modal-kpi">
+          <div class="modal-kpi-label">Schedule &amp; Venue</div>
+          <div class="modal-kpi-val">${escapeHtml(kpiLoc)}</div>
+        </div>
+      `;
+
       const steps = [
-        ['1. Overview', flow.what || ev.summary || 'MSME opportunity'],
-        ['2. Schedule & Venue', flow.when_where || `${ev._date} · ${ev.district}`],
-        ['3. Eligibility', flow.who || 'Tamil Nadu MSMEs & Entrepreneurs'],
-        ['4. Funding / Fee', flow.cost_entry || 'Refer to official notice'],
-        ['5. How to Apply', flow.how_to_apply || 'Visit official source link below']
+        ['01 · Overview', flow.what || ev.summary || 'MSME opportunity'],
+        ['02 · Eligibility', flow.who || 'Tamil Nadu MSMEs & Entrepreneurs'],
+        ['03 · How to Apply', flow.how_to_apply || 'Visit official source link below']
       ];
 
       document.getElementById('modal-flow').innerHTML = steps.map(([lbl, val]) => `
