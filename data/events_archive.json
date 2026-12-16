@@ -1988,11 +1988,15 @@
     },
     "source_url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029",
     "source_name": "CII Tamil Nadu Events",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "CII Tamil Nadu Events",
         "url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029"
+      },
+      {
+        "name": "CII Tamil Nadu Events",
+        "url": "https://cam.mycii.in/OR/EventDetailOR.html?id=E000076985"
       }
     ],
     "status": "upcoming",
@@ -2019,11 +2023,15 @@
     },
     "source_url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029",
     "source_name": "CII Tamil Nadu Events",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "CII Tamil Nadu Events",
         "url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029"
+      },
+      {
+        "name": "CII Tamil Nadu Events",
+        "url": "https://cam.mycii.in/OR/EventDetailOR.html?id=E000077337"
       }
     ],
     "status": "upcoming",
@@ -2064,8 +2072,8 @@
     "id": "0f828c1acdde",
     "title": "GI Startup Innovation Challenge 2026",
     "category": "Startup",
-    "district": "All TN",
-    "town": "Chennai",
+    "district": "Chennai",
+    "town": "",
     "event_date": "2026-12-16",
     "end_date": "2026-12-20",
     "date_type": "dated",
@@ -2095,8 +2103,8 @@
     "id": "e325fec58bbf",
     "title": "TN Space Tech Fund by StartupTN",
     "category": "Investment",
-    "district": "All TN",
-    "town": "Chennai",
+    "district": "Chennai",
+    "town": "",
     "event_date": "2026-12-16",
     "end_date": "2027-12-31",
     "date_type": "dated",
@@ -2126,8 +2134,8 @@
     "id": "1785e1521843",
     "title": "Tamil Nadu SC/ST Startup Fund (Equity Fund)",
     "category": "Investment",
-    "district": "All TN",
-    "town": "Chennai",
+    "district": "Chennai",
+    "town": "",
     "event_date": "2026-12-16",
     "end_date": "2027-12-31",
     "date_type": "dated",
@@ -2157,8 +2165,8 @@
     "id": "1f532e49384b",
     "title": "Annal Ambedkar Business Champions Scheme",
     "category": "Investment",
-    "district": "All TN",
-    "town": "Chennai",
+    "district": "Chennai",
+    "town": "",
     "event_date": "2026-12-16",
     "end_date": "2027-12-31",
     "date_type": "dated",
@@ -2452,8 +2460,8 @@
     "id": "4d742ed7ca4b",
     "title": "Deep Ocean Simulator 900 bar (DOS 900) Supply",
     "category": "Tenders",
-    "district": "Kanchipuram",
-    "town": "Chennai",
+    "district": "Chennai",
+    "town": "",
     "event_date": "2026-12-16",
     "end_date": "2027-01-04",
     "date_type": "dated",
@@ -2624,7 +2632,7 @@
     },
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573229/d0cfc34555549c0e7368106b6f815ddd",
     "source_name": "TenderDetail TN Hub",
-    "source_count": 2,
+    "source_count": 4,
     "sources": [
       {
         "name": "TenderDetail TN Hub",
@@ -2633,6 +2641,14 @@
       {
         "name": "TenderDetail TN Hub",
         "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573462/cc56dc49232e28e89a3d2dcdbf977bea"
+      },
+      {
+        "name": "TenderDetail TN Hub",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573259/d0cfc34555549c0e7368106b6f815ddd"
+      },
+      {
+        "name": "TenderDetail TN Hub",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573248/d0cfc34555549c0e7368106b6f815ddd"
       }
     ],
     "status": "upcoming",
@@ -2682,11 +2698,11 @@
     "summary": "Civil tender inviting bids for special repairs to furniture arrangements in the Video Conference Hall at the Salem Collectorate. Suitable for local carpentry and repair MSMEs.",
     "demand_signal": "₹ 2.93 Lakh",
     "flow": {
-      "what": "Furniture repair tender for Video Conference Hall.",
-      "when_where": "Closing Dec 24, 2026 in Salem district.",
-      "who": "Furniture and carpentry MSMEs.",
-      "cost_entry": "Check tender notice for document and EMD fee.",
-      "next_step": "Access bidding documents online and submit proposal."
+      "what": "Special repairs to video conference hall furniture.",
+      "when_where": "Closes on Dec 24, 2026 at Salem Collectorate.",
+      "who": "Government Departments Tamil Nadu.",
+      "cost_entry": "Check tender document for details.",
+      "next_step": "Submit bid online through e-Procurement website."
     },
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58892680/1395064fa860d8f1cbdf285867d0c083",
     "source_name": "TenderDetail Salem",
@@ -2810,11 +2826,11 @@
     "summary": "Maintenance tender covering annual water supply arrangements at the Salem Collectorate building. Ideal for plumbing and sanitation maintenance firms.",
     "demand_signal": "₹ 1.96 Lakh",
     "flow": {
-      "what": "Annual water supply maintenance tender.",
-      "when_where": "Bids close Jan 04, 2027 in Salem.",
-      "who": "Plumbing and utility maintenance contractors.",
-      "cost_entry": "Check online notice for fee requirements.",
-      "next_step": "Review notice terms and upload technical bids."
+      "what": "Annual maintenance for water supply arrangements.",
+      "when_where": "Closes on Jan 04, 2027 at Salem Collectorate.",
+      "who": "Government Departments Tamil Nadu.",
+      "cost_entry": "Check tender document for details.",
+      "next_step": "Submit bids via the e-Procurement portal."
     },
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59012575/bc483b5b32665295682954f6853c89d8",
     "source_name": "TenderDetail Salem",
@@ -2841,11 +2857,11 @@
     "summary": "Small value tender for RO water system repairs in Record Room and A-Section at the Salem Collectorate.",
     "demand_signal": "₹ 59,000",
     "flow": {
-      "what": "RO system maintenance and repair tender.",
-      "when_where": "Closes Jan 04, 2027 in Salem.",
-      "who": "Water treatment and RO service MSMEs.",
-      "cost_entry": "See notice for registration and bid fee.",
-      "next_step": "Submit bid online via TenderDetail portal."
+      "what": "Special repairs to record room and A-section.",
+      "when_where": "Closes on Jan 04, 2027 at Salem Collectorate.",
+      "who": "Government Departments Tamil Nadu.",
+      "cost_entry": "Check tender document for details.",
+      "next_step": "Submit bid online via e-Procurement."
     },
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59012498/4b950234aafb6ccb90ae17ebded9ea2b",
     "source_name": "TenderDetail Salem",
@@ -2934,11 +2950,11 @@
     "summary": "Renovation tender for executing flooring and painting repairs in the VIP Lounge of the Salem Collectorate.",
     "demand_signal": "₹ 1.96 Lakh",
     "flow": {
-      "what": "Repair and painting works for school infrastructure.",
-      "when_where": "Kandhagoundanoor, Dharmapuri district, closing on Dec 31, 2026.",
-      "who": "Housing Urban and Rural Development, Government Departments.",
-      "cost_entry": "Check tender documentation.",
-      "next_step": "Submit bids through the e-procurement platform."
+      "what": "Special repairs to flooring and painting in VIP lounge.",
+      "when_where": "Closes on Jan 04, 2027 at Salem Collectorate.",
+      "who": "Government Departments Tamil Nadu.",
+      "cost_entry": "Check tender document for details.",
+      "next_step": "Participate online using the e-Procurement system."
     },
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59012574/f441e82fa6b32a987fe1ba524e9ad4ce",
     "source_name": "TenderDetail Salem",
@@ -4043,6 +4059,716 @@
     "synced_at": "2026-12-16"
   },
   {
+    "id": "3d39c23a735d",
+    "title": "CII Tamil Nadu Annual Partnership 2026-27",
+    "category": "Investment",
+    "district": "Chennai",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-31",
+    "date_type": "dated",
+    "date_label": "Jan 01, 2026 To Dec 31, 2026",
+    "summary": "CII Tamil Nadu annual partnership program facilitating industrial growth, networking, and business opportunities across the state.",
+    "demand_signal": "",
+    "flow": {
+      "what": "An annual partnership program for corporate and MSME engagement.",
+      "when_where": "January 1, 2026, to December 31, 2026, across Chennai.",
+      "who": "Open to business owners, industry leaders, and MSMEs.",
+      "cost_entry": "Paid partnership; check CII portal for registration details.",
+      "next_step": "Visit the official CII link to register for the partnership program."
+    },
+    "source_url": "https://www.cii.in/ProjectDetails.aspx?id=E000072981&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029",
+    "source_name": "CII Tamil Nadu Projects & Workshops",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "CII Tamil Nadu Projects & Workshops",
+        "url": "https://www.cii.in/ProjectDetails.aspx?id=E000072981&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "27bce4a1b51c",
+    "title": "CII ESG & Climate Action Forum Southern Region",
+    "category": "Startup",
+    "district": "Chennai",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-31",
+    "date_type": "dated",
+    "date_label": "Aug 04, 2026 To Dec 31, 2026",
+    "summary": "Southern region forum focusing on Environmental, Social, and Governance (ESG) standards and climate action strategies for industries.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Forum sessions and workshops on ESG compliance and sustainable manufacturing.",
+      "when_where": "August 4, 2026, to December 31, 2026, in Chennai.",
+      "who": "Targeted at manufacturing units, MSMEs, and sustainability officers.",
+      "cost_entry": "Registration required through CII.",
+      "next_step": "Access the CII project link for event schedules and participation."
+    },
+    "source_url": "https://www.cii.in/ProjectDetails.aspx?id=E000076119&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029",
+    "source_name": "CII Tamil Nadu Projects & Workshops",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "CII Tamil Nadu Projects & Workshops",
+        "url": "https://www.cii.in/ProjectDetails.aspx?id=E000076119&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "3976880e2039",
+    "title": "CII Southern Region Virtual Workshop Series on GST for MSMEs",
+    "category": "Startup",
+    "district": "Chennai",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2027-02-28",
+    "date_type": "dated",
+    "date_label": "Nov 03, 2026 To Feb 28, 2027",
+    "summary": "A comprehensive virtual workshop series designed to help MSMEs navigate GST compliance, filing updates, and tax regulations.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Virtual training sessions on Goods and Services Tax compliance for MSMEs.",
+      "when_where": "November 3, 2026, to February 28, 2027, online via CII.",
+      "who": "MSME owners, finance heads, and tax professionals.",
+      "cost_entry": "Nominal workshop fee applies.",
+      "next_step": "Register online using the provided CII link."
+    },
+    "source_url": "https://www.cii.in/ProjectDetails.aspx?id=E000077142&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029",
+    "source_name": "CII Tamil Nadu Projects & Workshops",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "CII Tamil Nadu Projects & Workshops",
+        "url": "https://www.cii.in/ProjectDetails.aspx?id=E000077142&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "93ff0f7d2e55",
+    "title": "Virtual Workshop on AI Driven Quality Improvement through Kaizen",
+    "category": "Startup",
+    "district": "Madurai",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-22",
+    "date_type": "dated",
+    "date_label": "Dec 10, 2026 To Dec 22, 2026",
+    "summary": "Virtual training focusing on integrating artificial intelligence with Kaizen methodologies for defect prevention and quality control.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Workshop on AI tools for manufacturing quality improvement.",
+      "when_where": "December 10 to December 22, 2026, focused on Madurai region.",
+      "who": "Factory managers, quality engineers, and MSME manufacturing units.",
+      "cost_entry": "Paid virtual event; check CII website.",
+      "next_step": "Sign up through the CII project link."
+    },
+    "source_url": "https://www.cii.in/ProjectDetails.aspx?id=E000077602&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029",
+    "source_name": "CII Tamil Nadu Projects & Workshops",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "CII Tamil Nadu Projects & Workshops",
+        "url": "https://www.cii.in/ProjectDetails.aspx?id=E000077602&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "c014ea402f3a",
+    "title": "MSME DFO Skill and Entrepreneurship Training Programmes",
+    "category": "Startup",
+    "district": "All TN",
+    "town": "Chennai",
+    "event_date": "2026-12-16",
+    "end_date": "2027-03-31",
+    "date_type": "dated",
+    "date_label": "Ongoing Programs 2026-2027",
+    "summary": "Regular skill development and entrepreneurship training initiatives hosted by MSME Development & Facilitation Office, Chennai for aspiring and existing MSME founders.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Skill and entrepreneurship training programs for micro and small enterprises.",
+      "when_where": "Conducted periodically across Tamil Nadu by MSME DFO Chennai.",
+      "who": "Prospective entrepreneurs, existing MSME owners, and small business workers.",
+      "cost_entry": "Nominal or scheme-based registration as per DFO guidelines.",
+      "next_step": "Visit the official MSME DFO training portal to view schedules and apply."
+    },
+    "source_url": "https://msmedi-chennai.gov.in/GARMS_Admin/TrainingProgramme.aspx",
+    "source_name": "MSME-DFO Training",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "MSME-DFO Training",
+        "url": "https://msmedi-chennai.gov.in/GARMS_Admin/TrainingProgramme.aspx"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "8d0e4758d4f0",
+    "title": "TPJ Division-Elimination of Defective lay-outs Electrical Works",
+    "category": "Tenders",
+    "district": "Tiruvarur",
+    "town": "Thiruvarur",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-16",
+    "date_type": "dated",
+    "date_label": "Closes Dec 16, 2026",
+    "summary": "Railway tender for the elimination of defective layouts and electrical traction arrangements in Thiruvarur Jn. and Mayiladuthurai Jn.",
+    "demand_signal": "₹ 50.17 Lakh",
+    "flow": {
+      "what": "Electrical traction and layout rectification work.",
+      "when_where": "Thiruvarur and Mayiladuthurai junctions, closing Dec 16, 2026.",
+      "who": "Railways TPJ Division for electrical contractors.",
+      "cost_entry": "₹ 50.17 Lakh estimated value.",
+      "next_step": "Check tender documents on the portal before the deadline."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58589923/23e09b17a46af90bc50a1f4fa649ef4e",
+    "source_name": "TenderDetail TN Hub",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail TN Hub",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58589923/23e09b17a46af90bc50a1f4fa649ef4e"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "1c9f1590a2c0",
+    "title": "Auction Sale of Bus Stand Shop No.57 (Alt Lot 2)",
+    "category": "Tenders",
+    "district": "All TN",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-30",
+    "date_type": "dated",
+    "date_label": "Closes Dec 30, 2026",
+    "summary": "Live auction sale notice for commercial bus stand shop immovable property units.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Immovable property commercial lease/sale auction.",
+      "when_where": "Tamil Nadu, closing Dec 30, 2026.",
+      "who": "Public enterprises and business bidders.",
+      "cost_entry": "Refer to tender documents.",
+      "next_step": "Inspect listing details via the provided link."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573226/d0cfc34555549c0e7368106b6f815ddd",
+    "source_name": "TenderDetail TN Hub",
+    "source_count": 4,
+    "sources": [
+      {
+        "name": "TenderDetail TN Hub",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573226/d0cfc34555549c0e7368106b6f815ddd"
+      },
+      {
+        "name": "TenderDetail TN Hub",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573234/d0cfc34555549c0e7368106b6f815ddd"
+      },
+      {
+        "name": "TenderDetail TN Hub",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573245/d0cfc34555549c0e7368106b6f815ddd"
+      },
+      {
+        "name": "TenderDetail TN Hub",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573251/d0cfc34555549c0e7368106b6f815ddd"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "0c8ccadc8350",
+    "title": "Plot For Sale In SALEM",
+    "category": "Tenders",
+    "district": "Salem",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-16",
+    "date_type": "dated",
+    "date_label": "Closes Dec 16, 2026",
+    "summary": "Government departments have published a short-dated tender notice for a plot for sale in Salem.",
+    "demand_signal": "₹10.95 Lakh",
+    "flow": {
+      "what": "Plot for sale tender notice.",
+      "when_where": "Closes on Dec 16, 2026 at Salem.",
+      "who": "Government Departments Tamil Nadu.",
+      "cost_entry": "Check tender document for details.",
+      "next_step": "Participate online through the e-Procurement website."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59013352/1bfa0fdef8f5f23e60018a746dafe1a4",
+    "source_name": "TenderDetail Salem",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Salem",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59013352/1bfa0fdef8f5f23e60018a746dafe1a4"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "8b99b122449c",
+    "title": "Individual House For Sale In SALEM",
+    "category": "Tenders",
+    "district": "Salem",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-16",
+    "date_type": "dated",
+    "date_label": "Closes Dec 16, 2026",
+    "summary": "A short-dated government tender notice has been issued for an individual house for sale in Salem.",
+    "demand_signal": "₹39.43 Lakh",
+    "flow": {
+      "what": "Individual house for sale tender.",
+      "when_where": "Closes on Dec 16, 2026 at Salem.",
+      "who": "Government Departments Tamil Nadu.",
+      "cost_entry": "Check tender document for details.",
+      "next_step": "Download tender documents and submit bids online."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59011924/1fefbabcfdbd1b0e9b1967f3fc93113d",
+    "source_name": "TenderDetail Salem",
+    "source_count": 3,
+    "sources": [
+      {
+        "name": "TenderDetail Salem",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59011924/1fefbabcfdbd1b0e9b1967f3fc93113d"
+      },
+      {
+        "name": "TenderDetail Salem",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59011925/12de0a1b308e0339055ee5b08eb22b9d"
+      },
+      {
+        "name": "TenderDetail Salem",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59011922/73a469d2732af51755605d2fcff7edbf"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "d728cee818e6",
+    "title": "Special Repairs To Drainage Cover Slab Salem Collectorate",
+    "category": "Tenders",
+    "district": "Salem",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2027-01-04",
+    "date_type": "dated",
+    "date_label": "Closes Jan 04, 2027",
+    "summary": "Tender published for special repairs to drainage cover slab in the Collectorate campus at Salem.",
+    "demand_signal": "₹1.96 Lakh",
+    "flow": {
+      "what": "Special repairs to drainage cover slab.",
+      "when_where": "Closes on Jan 04, 2027 at Salem Collectorate Campus.",
+      "who": "Government Departments Tamil Nadu.",
+      "cost_entry": "Check tender document for details.",
+      "next_step": "Participate online through e-Procurement."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59012515/511e302f97f0941e97183d8ee376d698",
+    "source_name": "TenderDetail Salem",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Salem",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59012515/511e302f97f0941e97183d8ee376d698"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "bcd7e779d627",
+    "title": "Operation And Maintenance Of 3 Nos Of CWSS In Salem",
+    "category": "Tenders",
+    "district": "Salem",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-21",
+    "date_type": "dated",
+    "date_label": "Closes Dec 21, 2026",
+    "summary": "Tender for operation and maintenance of 3 CWSS in Salem districts including rectification and chemical supply for 27 months.",
+    "demand_signal": "₹18.20 Crore",
+    "flow": {
+      "what": "Operation and maintenance of CWSS schemes.",
+      "when_where": "Closes on Dec 21, 2026 at Salem.",
+      "who": "Government Departments Tamil Nadu.",
+      "cost_entry": "Check tender document for details.",
+      "next_step": "Download tender document, BOQ, and corrigendum to bid online."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58444206/247d2d2d99b387e8a71c118fab27e84a",
+    "source_name": "TenderDetail Salem",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Salem",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58444206/247d2d2d99b387e8a71c118fab27e84a"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "dc0e7a98488d",
+    "title": "Provision For Intercom Arrangements For Integrated Commercial Tax Office",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-23",
+    "date_type": "dated",
+    "date_label": "Closes Dec 23, 2026",
+    "summary": "Live tender invited for providing intercom arrangements at the Integrated Commercial Tax Office Building in Tiruppur.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Intercom arrangement installation tender.",
+      "when_where": "Closes on 2026-12-23 at Tiruppur.",
+      "who": "Housing Urban and Rural Development Department.",
+      "cost_entry": "Check tender document for fees.",
+      "next_step": "Download BOQ and submit bid online via e-Procurement portal."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58880042/c6272d097627a37a4f451d2bc2fc3f6e",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 3,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58880042/c6272d097627a37a4f451d2bc2fc3f6e"
+      },
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58685630/829df431a318d2e3a2cf4a337115e6c1"
+      },
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58685597/644a6402e5341a5b93a599a667824537"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "6d31c7d1ac58",
+    "title": "Improvements To AC Arrangements To Server Room At Combined Court Building",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-22",
+    "date_type": "dated",
+    "date_label": "Closes Dec 22, 2026",
+    "summary": "Tender for making improvements to air conditioning arrangements in the server room at the Combined Court Building in Tiruppur.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Server room AC improvement works.",
+      "when_where": "Closes on 2026-12-22 at Tiruppur.",
+      "who": "Housing Urban and Rural Development Department.",
+      "cost_entry": "Refer to tender document.",
+      "next_step": "Access e-Procurement to review and submit technical bids."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58874094/ed120cca608494370ebb972c9adb15ae",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58874094/ed120cca608494370ebb972c9adb15ae"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "2eb7bd2f89a0",
+    "title": "Special Repairs To Sanitary Arrangements In Toilet For KSC Gov Hr Sec",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-23",
+    "date_type": "dated",
+    "date_label": "Closes Dec 23, 2026",
+    "summary": "Tender floated for executing special repairs to sanitary arrangements and toilets at KSC Government Higher Secondary School.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Sanitary repair works contract.",
+      "when_where": "Closes on 2026-12-23 at Tiruppur.",
+      "who": "Housing Urban and Rural Development Department.",
+      "cost_entry": "Refer to tender document.",
+      "next_step": "Download tender files and apply via online portal."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58914755/5c0f3573cc6fb0195c43d6682ed546c1",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58914755/5c0f3573cc6fb0195c43d6682ed546c1"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "a0047d638968",
+    "title": "Renewal Of Electrical Installation And Power Mains at Nanjappa Municipal School",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-21",
+    "date_type": "dated",
+    "date_label": "Closes Dec 21, 2026",
+    "summary": "Tender for the renewal of electrical installations and power mains arrangements at Nanjappa Municipal Higher Secondary School.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Electrical installation renewal work.",
+      "when_where": "Closes on 2026-12-21 at Tiruppur.",
+      "who": "Housing Urban and Rural Development Department.",
+      "cost_entry": "Refer to tender document.",
+      "next_step": "Download BOQ and apply through the e-procurement portal."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58744533/75015c36585edd45bd36de344071fd86",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58744533/75015c36585edd45bd36de344071fd86"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "338cac8387d1",
+    "title": "Electrical Works And Repairs In Chikkanna Government Arts College",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-31",
+    "date_type": "dated",
+    "date_label": "Closes Dec 31, 2026",
+    "summary": "Tender invited for annual maintenance, special repairs, and electrical works at Chikkanna Government Arts College.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Annual maintenance and electrical repair works.",
+      "when_where": "Closes on 2026-12-31 at Tiruppur.",
+      "who": "Local Bodies / Educational Institutions.",
+      "cost_entry": "Refer to tender document.",
+      "next_step": "Review bid documents and submit online before deadline."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59057631/13f6089231c6b53dd65a800004eba3e2",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59057631/13f6089231c6b53dd65a800004eba3e2"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "824d8d6a5827",
+    "title": "Renewal Electrical Arrangements At Chinnasamy Ammal Municipal School",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-21",
+    "date_type": "dated",
+    "date_label": "Closes Dec 21, 2026",
+    "summary": "Tender for renewal of electrical and power mains arrangements at Chinnasamy Ammal Municipal Higher Secondary School.",
+    "demand_signal": "",
+    "flow": {
+      "what": "School electrical renovation tender.",
+      "when_where": "Closes on 2026-12-21 at Tiruppur.",
+      "who": "Housing Urban and Rural Development Department.",
+      "cost_entry": "Refer to tender document.",
+      "next_step": "Submit bids online through the procurement portal."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58744532/7d5571a07e51e927fdec9a93808fde95",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58744532/7d5571a07e51e927fdec9a93808fde95"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "f906fc88e906",
+    "title": "Special Repairs To Flooring, Walls And Sanitary Work In MCH Building",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-28",
+    "date_type": "dated",
+    "date_label": "Closes Dec 28, 2026",
+    "summary": "Tender for civil and sanitary repair works in MCH buildings at the Government Medical College Hospital, Tiruppur.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Hospital building repair and renovation.",
+      "when_where": "Closes on 2026-12-28 at Tiruppur.",
+      "who": "Government Departments.",
+      "cost_entry": "Refer to tender document.",
+      "next_step": "Download BOQ and apply online."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58946625/89226b7bd1e00bb8c4e9698d539573ac",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58946625/89226b7bd1e00bb8c4e9698d539573ac"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "287e2fd7c824",
+    "title": "Monopoly Tender For Tiruppur Exhibition 2026",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-18",
+    "date_type": "dated",
+    "date_label": "Closes Dec 18, 2026",
+    "summary": "Monopoly tender notice issued for the organization and execution of the Tiruppur Exhibition 2026.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Exhibition organizing monopoly tender.",
+      "when_where": "Closes on 2026-12-18 at Tiruppur.",
+      "who": "Information and Broadcasting / Government Departments.",
+      "cost_entry": "Refer to tender document.",
+      "next_step": "Submit bids via the designated government e-procurement channel."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58914086/463020a4974df0e0f0d47b9f501fd22d",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58914086/463020a4974df0e0f0d47b9f501fd22d"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "344a57b627a8",
+    "title": "Modernization Of Command Area Development In Palladam Canal Cluster",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "Palladam",
+    "event_date": "2026-12-16",
+    "end_date": "2027-01-06",
+    "date_type": "dated",
+    "date_label": "Closes Jan 06, 2027",
+    "summary": "Large-scale modernization tender for command area development and water management in Palladam and Tiruppur South blocks.",
+    "demand_signal": "₹109.74 Crore",
+    "flow": {
+      "what": "Canal modernization and water management project.",
+      "when_where": "Closes on 2027-01-06 at Palladam and Tiruppur.",
+      "who": "Drinking Water Supply and Sanitation Department.",
+      "cost_entry": "₹109.74 Crore project value.",
+      "next_step": "Download tender document and submit comprehensive technical/financial bid."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58878919/c45b1ead5508b039e0f167757b689b88",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58878919/c45b1ead5508b039e0f167757b689b88"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "d6e0fb8a85cb",
+    "title": "Renewal Of Electrical Installation And UPS Arrangements At Combined Court",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-22",
+    "date_type": "dated",
+    "date_label": "Closes Dec 22, 2026",
+    "summary": "Tender for electrical installations, fittings, and UPS arrangements for JM1 Court and POCSO Court at the Combined Court Building.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Courtroom electrical and UPS installation.",
+      "when_where": "Closes on 2026-12-22 at Tiruppur.",
+      "who": "Housing Urban and Rural Development Department.",
+      "cost_entry": "Refer to tender document.",
+      "next_step": "Review BOQ and submit online bid."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58874063/6b744fbc2d05e8781fb380bcc9090ce3",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58874063/6b744fbc2d05e8781fb380bcc9090ce3"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "f5376bcf6768",
+    "title": "Reconstruction Of Anganwadi Building At Tiruppur Salai In Dharapuram",
+    "category": "Tenders",
+    "district": "Tiruppur",
+    "town": "Dharapuram",
+    "event_date": "2026-12-16",
+    "end_date": "2026-12-23",
+    "date_type": "dated",
+    "date_label": "Closes Dec 23, 2026",
+    "summary": "Tender for the reconstruction of an Anganwadi building located at Tiruppur Salai within Dharapuram Municipality.",
+    "demand_signal": "₹22.00 Lakh",
+    "flow": {
+      "what": "Anganwadi building reconstruction contract.",
+      "when_where": "Closes on 2026-12-23 at Dharapuram, Tiruppur.",
+      "who": "Local Bodies / Municipality.",
+      "cost_entry": "₹22.00 Lakh estimated value.",
+      "next_step": "Download tender documents and apply online via e-procurement."
+    },
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58876570/7f12e94057a40d54b2e6236ffab31811",
+    "source_name": "TenderDetail Tiruppur",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TenderDetail Tiruppur",
+        "url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58876570/7f12e94057a40d54b2e6236ffab31811"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
     "id": "dd4b503eeaf7",
     "title": "december 2026",
     "category": "Tenders",
@@ -4207,11 +4933,15 @@
     },
     "source_url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029",
     "source_name": "CII Tamil Nadu Events",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "CII Tamil Nadu Events",
         "url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029"
+      },
+      {
+        "name": "CII Tamil Nadu Events",
+        "url": "https://cam.mycii.in/OR/EventDetailOR.html?id=E000077400"
       }
     ],
     "status": "upcoming",
@@ -4724,13 +5454,17 @@
       "cost_entry": "Free visitor registration available.",
       "next_step": "Register to visit via TradeIndia."
     },
-    "source_url": "https://www.tradeindia.com/tradeshows/city/chennai/187278/",
+    "source_url": "https://www.tradeindia.com/tradeshows/141166/property-festival-expo.html",
     "source_name": "TradeIndia Chennai Tradeshows",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "TradeIndia Chennai Tradeshows",
         "url": "https://www.tradeindia.com/tradeshows/city/chennai/187278/"
+      },
+      {
+        "name": "TradeIndia Chennai Tradeshows",
+        "url": "https://www.tradeindia.com/tradeshows/141166/property-festival-expo.html"
       }
     ],
     "status": "upcoming",
@@ -4757,7 +5491,7 @@
     },
     "source_url": "https://globaltradefairs.com/tradefairs/events_summit_search/india/tamil-nadu",
     "source_name": "TradeIndia Chennai Tradeshows",
-    "source_count": 5,
+    "source_count": 6,
     "sources": [
       {
         "name": "TradeIndia Chennai Tradeshows",
@@ -4778,6 +5512,10 @@
       {
         "name": "Global Trade Fairs TN",
         "url": "https://globaltradefairs.com/tradefairs/event-details/chennaiwood"
+      },
+      {
+        "name": "Chennai Trade Centre (TheExpoCo)",
+        "url": "https://theexpoco.com/chennai/chennaiwood-2026"
       }
     ],
     "status": "upcoming",
@@ -4858,11 +5596,11 @@
     "summary": "Premier platform for mining and construction professionals to explore cutting‑edge technologies and forge industry partnerships.",
     "demand_signal": "2000+ exhibitors",
     "flow": {
-      "what": "An international exhibition for mining, M-sand, and construction machinery.",
-      "when_where": "Dec 18-20, 2026 in Coimbatore.",
-      "who": "Construction companies, equipment manufacturers, and mine operators.",
-      "cost_entry": "Contact organizer for registration details.",
-      "next_step": "Visit the official show page to download the exhibitor list or register."
+      "what": "Trade expo for mining machinery, quarry operations, and M-sand plant vendors.",
+      "when_where": "Starts Dec 18, 2026 at Chennai Trade Centre, Nandambakkam, Chennai.",
+      "who": "Quarry owners, MSME equipment suppliers, civil engineering contractors, and plant operators.",
+      "cost_entry": "Check website for trade entry passes.",
+      "next_step": "Visit the portal to obtain visitor passes."
     },
     "source_url": "https://www.tradeindia.com/tradeshows/150705/international-mining-m-sand-construction-equipment-expo.html",
     "source_name": "TradeIndia Coimbatore Tradeshows",
@@ -5316,6 +6054,37 @@
     ],
     "status": "upcoming",
     "synced_at": "2026-12-15"
+  },
+  {
+    "id": "dabf60eadf0f",
+    "title": "Private Sector Job Fair in Erode",
+    "category": "Startup",
+    "district": "Erode",
+    "town": "",
+    "event_date": "2026-12-19",
+    "end_date": "2026-12-19",
+    "date_type": "dated",
+    "date_label": "19 Dec 2026",
+    "summary": "A private sector employment camp is scheduled to be held in Erode district to connect job seekers with employers.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Private sector job fair",
+      "when_where": "19 Dec 2026 in Erode",
+      "who": "Job seekers and local employers",
+      "cost_entry": "Free",
+      "next_step": "Attend the venue on the scheduled date with necessary resumes."
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZEVaR2dlZEpNSndocGxtaVo1bUNMQ09ySE1iMjluYlRHTHUwRF9qS1VNckI2RjFFdjIzUThnd3lwUzdjcWJhcmdsUEVsMGdMdU94UGVRVGctdEFHdHdUblJvdzByU0FZU29hYV9oYTA4SFNFaWR3c05CWHQ1YXlaVVAwVWw5R2JheUZ4eW5uZVVPQVlJeTBJS0Y3b09FcGtBTU96NW9oejhnU0s1bXZQbmhOOGdhZE5LTUV0MG9iZ9IBzAFBVV95cUxPZ3BJVkdEOTlzS0ducEhmR0otOENzOFZFMDFsaC1ucVVINkJmaGM4dE9VM19wWDVsdXlvX0U1cGhXd29PSEF6SVdxS0hnVnZiN05XR1d5bGtGLS1zQnAtUWVMRjYtbmZTcThCR1dfeFd6ZjhMTFlydDVxM3ZJQnU4LTVVTkw2YzRfcnQtd1BGZ2NMNDNqeE5oVFRBTnRuRHpRamJxZDNBanR3Mnp2X1JxV1gxNnVkUExnRXZvcmhublk1aE5BRk44QzYyeVI?oc=5",
+    "source_name": "TA - TN MSME & Industry",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "TA - TN MSME & Industry",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZEVaR2dlZEpNSndocGxtaVo1bUNMQ09ySE1iMjluYlRHTHUwRF9qS1VNckI2RjFFdjIzUThnd3lwUzdjcWJhcmdsUEVsMGdMdU94UGVRVGctdEFHdHdUblJvdzByU0FZU29hYV9oYTA4SFNFaWR3c05CWHQ1YXlaVVAwVWw5R2JheUZ4eW5uZVVPQVlJeTBJS0Y3b09FcGtBTU96NW9oejhnU0s1bXZQbmhOOGdhZE5LTUV0MG9iZ9IBzAFBVV95cUxPZ3BJVkdEOTlzS0ducEhmR0otOENzOFZFMDFsaC1ucVVINkJmaGM4dE9VM19wWDVsdXlvX0U1cGhXd29PSEF6SVdxS0hnVnZiN05XR1d5bGtGLS1zQnAtUWVMRjYtbmZTcThCR1dfeFd6ZjhMTFlydDVxM3ZJQnU4LTVVTkw2YzRfcnQtd1BGZ2NMNDNqeE5oVFRBTnRuRHpRamJxZDNBanR3Mnp2X1JxV1gxNnVkUExnRXZvcmhublk1aE5BRk44QzYyeVI?oc=5"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
   },
   {
     "id": "1675477b93b2",
@@ -6336,6 +7105,37 @@
     "synced_at": "2026-12-16"
   },
   {
+    "id": "1d8843bdb17f",
+    "title": "Veterinary Hospital Building at Vellakinar in Coimbatore",
+    "category": "Tenders",
+    "district": "Coimbatore",
+    "town": "VELLAKINAR",
+    "event_date": "2026-12-23",
+    "end_date": "2026-12-23",
+    "date_type": "dated",
+    "date_label": "Closes 2026-12-23",
+    "summary": "PWD (Civil Works - Buildings) — bids close 2026-12-23 in VELLAKINAR.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Veterinary Hospital Building at Vellakinar in Coimbatore (ID: 2026_PWD_734020_1) issued by PWD under Civil Works - Buildings.",
+      "when_where": "Closes 2026-12-23 15:00 · Location: VELLAKINAR (Pin 641029)",
+      "who": "MSME suppliers & registered contractors in Civil Works - Buildings.",
+      "cost_entry": "Tender Value: As per BOQ. Check notice for MSME EMD exemption.",
+      "next_step": "Open the direct tender page below to download BOQ/NIT PDFs."
+    },
+    "source_url": "https://tenders.reclaimchennai.city/tender/2026_PWD_734020_1",
+    "source_name": "Reclaim TN Tenders API",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_PWD_734020_1"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
     "id": "b88d7dc78d1c",
     "title": "Providing Furniture, Netlon, Aluminium Partition, Cupboard, R.O arrangements for Erod",
     "category": "Tenders",
@@ -6709,6 +7509,41 @@
     ],
     "status": "upcoming",
     "synced_at": "2026-12-15"
+  },
+  {
+    "id": "c60e54c7dd4d",
+    "title": "AEE Quarters Dharmapuri",
+    "category": "Tenders",
+    "district": "Dharmapuri",
+    "town": "",
+    "event_date": "2026-12-24",
+    "end_date": "2026-12-24",
+    "date_type": "dated",
+    "date_label": "Closes 2026-12-24",
+    "summary": "PWD (Civil Works - Buildings) — bids close 2026-12-24 in Dharmapuri.",
+    "demand_signal": "Tender Value: ₹1.95 Lakh",
+    "flow": {
+      "what": "AEE Quarters Dharmapuri (ID: 2026_PWD_727745_2) issued by PWD under Civil Works - Buildings.",
+      "when_where": "Closes 2026-12-24 10:00 · Location: Dharmapuri (Pin 636705)",
+      "who": "MSME suppliers & registered contractors in Civil Works - Buildings.",
+      "cost_entry": "Tender Value: ₹1.95 Lakh. Check notice for MSME EMD exemption.",
+      "next_step": "Open the direct tender page below to download BOQ/NIT PDFs."
+    },
+    "source_url": "https://tenders.reclaimchennai.city/tender/2026_PWD_727745_2",
+    "source_name": "Reclaim TN Tenders API",
+    "source_count": 2,
+    "sources": [
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_PWD_727745_2"
+      },
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_PWD_727863_2"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
   },
   {
     "id": "f68b25194bf1",
@@ -8220,6 +9055,37 @@
     "synced_at": "2026-12-15"
   },
   {
+    "id": "fe18b0a4c5a5",
+    "title": "RENOVATION OF ADDITIONAL SUITE 11A IN ANNEXE BUILDING AT PWD CIRCUIT HOUSE, COIMBATOR",
+    "category": "Tenders",
+    "district": "Coimbatore",
+    "town": "Circuit House, Coimbatore",
+    "event_date": "2026-12-29",
+    "end_date": "2026-12-29",
+    "date_type": "dated",
+    "date_label": "Closes 2026-12-29",
+    "summary": "PWD (Civil Works - Buildings) — bids close 2026-12-29 in Circuit House, Coimbatore.",
+    "demand_signal": "1 corrigendum",
+    "flow": {
+      "what": "RENOVATION OF ADDITIONAL SUITE 11A IN ANNEXE BUILDING AT PWD CIRCUIT HOUSE, COIMBATORE (ID: 2026_PWD_732743_1) issued by PWD under Civil Works - Buildings.",
+      "when_where": "Closes 2026-12-29 10:00 · Location: Circuit House, Coimbatore (Pin 641018)",
+      "who": "MSME suppliers & registered contractors in Civil Works - Buildings.",
+      "cost_entry": "Tender Value: As per BOQ. Check notice for MSME EMD exemption.",
+      "next_step": "Open the direct tender page below to download BOQ/NIT PDFs."
+    },
+    "source_url": "https://tenders.reclaimchennai.city/tender/2026_PWD_732743_1",
+    "source_name": "Reclaim TN Tenders API",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_PWD_732743_1"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
     "id": "9bd82ea33636",
     "title": "Construction of Anganvadi Building at W.No.02, Zuzuvadi in Hosur City Municipal Corpo",
     "category": "Tenders",
@@ -8273,7 +9139,7 @@
     },
     "source_url": "https://tenders.reclaimchennai.city/tender/2026_MAWS_733534_146",
     "source_name": "Reclaim TN Tenders API",
-    "source_count": 6,
+    "source_count": 7,
     "sources": [
       {
         "name": "Reclaim TN Tenders API",
@@ -8298,6 +9164,10 @@
       {
         "name": "Reclaim TN Tenders API",
         "url": "https://tenders.reclaimchennai.city/tender/2026_MAWS_733534_15"
+      },
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_MAWS_733534_21"
       }
     ],
     "status": "upcoming",
@@ -8875,21 +9745,25 @@
     "date_type": "dated",
     "date_label": "Closes 2026-12-31",
     "summary": "PWD (Civil Works - Buildings) — bids close 2026-12-31 in Circuit House, Coimbatore.",
-    "demand_signal": "",
+    "demand_signal": "1 corrigendum",
     "flow": {
-      "what": "ORDINARY REPAIRS TO MAIN SUITE BUILDING IN  PWD CIRCUIT HOUSE AT COIMBATORE (ID: 2026_PWD_737222_1) issued by PWD under Civil Works - Buildings.",
+      "what": "ORDINARY REPAIRS TO D - BLOCK (KUMANAN ILLAM) IN  PWD CIRCUIT HOUSE AT COIMBATORE (ID: 2026_PWD_737164_1) issued by PWD under Civil Works - Buildings.",
       "when_where": "Closes 2026-12-31 10:00 · Location: Circuit House, Coimbatore (Pin 641018)",
-      "who": "Registered contractors & suppliers in Civil Works - Buildings matching tender eligibility.",
-      "cost_entry": "Tender Value: As per BOQ. Check indexed PDFs for EMD & fee.",
-      "next_step": "Open the indexed notice below to view BOQ/NIT PDFs and verify on tntenders.gov.in."
+      "who": "MSME suppliers & registered contractors in Civil Works - Buildings.",
+      "cost_entry": "Tender Value: As per BOQ. Check notice for MSME EMD exemption.",
+      "next_step": "Open the direct tender page below to download BOQ/NIT PDFs."
     },
     "source_url": "https://tenders.reclaimchennai.city/tender/2026_PWD_737222_1",
     "source_name": "Reclaim TN Tenders API",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "Reclaim TN Tenders API",
         "url": "https://tenders.reclaimchennai.city/tender/2026_PWD_737222_1"
+      },
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_PWD_737164_1"
       }
     ],
     "status": "upcoming",
@@ -8993,6 +9867,68 @@
     "synced_at": "2026-12-16"
   },
   {
+    "id": "6206cae058e4",
+    "title": "PROVIDING CUBICAL ARRANGEMENTS IN MAIN BUILDINGS REGION OFFICE IN PWD OFFICE CAMPUS A",
+    "category": "Tenders",
+    "district": "Coimbatore",
+    "town": "PWD Campus, Coimbatore",
+    "event_date": "2026-12-31",
+    "end_date": "2026-12-31",
+    "date_type": "dated",
+    "date_label": "Closes 2026-12-31",
+    "summary": "PWD (Civil Works - Buildings) — bids close 2026-12-31 in PWD Campus, Coimbatore.",
+    "demand_signal": "1 corrigendum",
+    "flow": {
+      "what": "PROVIDING CUBICAL ARRANGEMENTS IN MAIN BUILDINGS REGION OFFICE IN PWD OFFICE CAMPUS AT COIMBATORE (ID: 2026_PWD_737541_1) issued by PWD under Civil Works - Buildings.",
+      "when_where": "Closes 2026-12-31 10:00 · Location: PWD Campus, Coimbatore (Pin 641001)",
+      "who": "MSME suppliers & registered contractors in Civil Works - Buildings.",
+      "cost_entry": "Tender Value: As per BOQ. Check notice for MSME EMD exemption.",
+      "next_step": "Open the direct tender page below to download BOQ/NIT PDFs."
+    },
+    "source_url": "https://tenders.reclaimchennai.city/tender/2026_PWD_737541_1",
+    "source_name": "Reclaim TN Tenders API",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_PWD_737541_1"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "019db0866530",
+    "title": "ORDINARY REPAIRS TO A - BLOCK (ADDITIONAL - VVIPS SUITE) IN  PWD CIRCUIT HOUSE AT COI",
+    "category": "Tenders",
+    "district": "Coimbatore",
+    "town": "Circuit House, Coimbatore",
+    "event_date": "2026-12-31",
+    "end_date": "2026-12-31",
+    "date_type": "dated",
+    "date_label": "Closes 2026-12-31",
+    "summary": "PWD (Civil Works - Buildings) — bids close 2026-12-31 in Circuit House, Coimbatore.",
+    "demand_signal": "1 corrigendum",
+    "flow": {
+      "what": "ORDINARY REPAIRS TO A - BLOCK (ADDITIONAL - VVIPS SUITE) IN  PWD CIRCUIT HOUSE AT COIMBATORE (ID: 2026_PWD_737198_1) issued by PWD under Civil Works - Buildings.",
+      "when_where": "Closes 2026-12-31 10:00 · Location: Circuit House, Coimbatore (Pin 641018)",
+      "who": "MSME suppliers & registered contractors in Civil Works - Buildings.",
+      "cost_entry": "Tender Value: As per BOQ. Check notice for MSME EMD exemption.",
+      "next_step": "Open the direct tender page below to download BOQ/NIT PDFs."
+    },
+    "source_url": "https://tenders.reclaimchennai.city/tender/2026_PWD_737198_1",
+    "source_name": "Reclaim TN Tenders API",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_PWD_737198_1"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
     "id": "59caa4cdd165",
     "title": "Annual Expo 2027",
     "category": "Marketing",
@@ -9072,6 +10008,37 @@
       "who": "Open for MSMEs, large industries, and PSU vendors.",
       "cost_entry": "Check official website for registration fees.",
       "next_step": "Visit the official link to register as an exhibitor or visitor."
+    },
+    "source_url": "https://www.subcon.codissia.com/service-details.html",
+    "source_name": "CODISSIA Subcon",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "CODISSIA Subcon",
+        "url": "https://www.subcon.codissia.com/service-details.html"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "10bf3a43f9c7",
+    "title": "SUBCON 2027 B2B Trade Fair",
+    "category": "Marketing",
+    "district": "Coimbatore",
+    "town": "",
+    "event_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "date_type": "dated",
+    "date_label": "2027",
+    "summary": "SUBCON 2027 connects MSMEs, large industries, and PSUs to foster industrial subcontracting and manufacturing partnerships.",
+    "demand_signal": "",
+    "flow": {
+      "what": "A B2B industrial trade fair connecting buyers and manufacturers.",
+      "when_where": "Scheduled for 2027 at CODISSIA, Coimbatore.",
+      "who": "Open to MSMEs, PSUs, and large industries.",
+      "cost_entry": "Check official website for registration details.",
+      "next_step": "Visit the website to register for the event."
     },
     "source_url": "https://www.subcon.codissia.com/service-details.html",
     "source_name": "CODISSIA Subcon",
@@ -10029,11 +10996,15 @@
     },
     "source_url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029",
     "source_name": "CII Tamil Nadu Events",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "CII Tamil Nadu Events",
         "url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029"
+      },
+      {
+        "name": "CII Tamil Nadu Events",
+        "url": "https://cam.mycii.in/OR/EventDetailOR.html?id=E000077684"
       }
     ],
     "status": "upcoming",
@@ -10151,17 +11122,52 @@
       "cost_entry": "Delegate fee applies per CII guidelines.",
       "next_step": "Submit your application through the CII Southern Region site."
     },
-    "source_url": "https://www.cii.in/Projects.aspx?SectorID=&ty=N&gid=F&StateID=ST00000029&id=ST00000029",
+    "source_url": "https://www.cii.in/ProjectDetails.aspx?id=E000077715&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029",
     "source_name": "CII Tamil Nadu Projects & Workshops",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "CII Tamil Nadu Projects & Workshops",
         "url": "https://www.cii.in/Projects.aspx?SectorID=&ty=N&gid=F&StateID=ST00000029&id=ST00000029"
+      },
+      {
+        "name": "CII Tamil Nadu Projects & Workshops",
+        "url": "https://www.cii.in/ProjectDetails.aspx?id=E000077715&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029"
       }
     ],
     "status": "upcoming",
     "synced_at": "2026-12-15"
+  },
+  {
+    "id": "dd49d87a3b89",
+    "title": "E-TENDER FOR PRINTING AND DELIVERY OF TEXTBOOKS, CARDS AND ALLIED WORKS ON RATE CONTR",
+    "category": "Tenders",
+    "district": "All TN",
+    "town": "",
+    "event_date": "2027-01-20",
+    "end_date": "2027-01-20",
+    "date_type": "dated",
+    "date_label": "Closes 2027-01-20",
+    "summary": "Tamilnadu Textbook and Educational Services Corporation (Works) — bids close 2027-01-20 in All TN.",
+    "demand_signal": "Tender Value: ₹100.00 Cr",
+    "flow": {
+      "what": "E-TENDER FOR PRINTING AND DELIVERY OF TEXTBOOKS, CARDS AND ALLIED WORKS ON RATE CONTRACT BASIS FOR A PERIOD OF THREE YEARS FROM 2027 TO 2030 (ID: 2026_TNTBC_740518_1) issued by Tamilnadu Textbook and Educational Services Corporation under Works.",
+      "when_where": "Closes 2027-01-20 17:00 · Location: All TN",
+      "who": "MSME suppliers & registered contractors in Works.",
+      "cost_entry": "Tender Value: ₹100.00 Cr. Check notice for MSME EMD exemption.",
+      "next_step": "Open the direct tender page below to download BOQ/NIT PDFs."
+    },
+    "source_url": "https://tenders.reclaimchennai.city/tender/2026_TNTBC_740518_1",
+    "source_name": "Reclaim TN Tenders API",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_TNTBC_740518_1"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
   },
   {
     "id": "4930b22d67a8",
@@ -10244,13 +11250,17 @@
       "cost_entry": "Details are provided by TANSTIA on the event registration link.",
       "next_step": "Register as a trade visitor or exhibitor on the TANSTIA portal."
     },
-    "source_url": "https://globaltradefairs.com/tradefairs/events_summit_search/india/tamil-nadu",
+    "source_url": "https://globaltradefairs.com/tradefairs/event-details/soumex-2027-sourcing-manufacturing-supply-chain-exhibition-4th-edition",
     "source_name": "Global Trade Fairs TN",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "Global Trade Fairs TN",
         "url": "https://globaltradefairs.com/tradefairs/events_summit_search/india/tamil-nadu"
+      },
+      {
+        "name": "Global Trade Fairs TN",
+        "url": "https://globaltradefairs.com/tradefairs/event-details/soumex-2027-sourcing-manufacturing-supply-chain-exhibition-4th-edition"
       }
     ],
     "status": "upcoming",
@@ -10339,11 +11349,15 @@
     },
     "source_url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029",
     "source_name": "CII Tamil Nadu Events",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "CII Tamil Nadu Events",
         "url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029"
+      },
+      {
+        "name": "CII Tamil Nadu Events",
+        "url": "https://cam.mycii.in/OR/EventDetailOR.html?id=E000077139"
       }
     ],
     "status": "upcoming",
@@ -10757,6 +11771,68 @@
     "synced_at": "2026-12-15"
   },
   {
+    "id": "91c6ac65fd4a",
+    "title": "Selection of Concessionaire for Setting up 1000 TPD Waste Handling Facility comprisin",
+    "category": "Tenders",
+    "district": "Chennai",
+    "town": "",
+    "event_date": "2027-01-28",
+    "end_date": "2027-01-28",
+    "date_type": "dated",
+    "date_label": "Closes 2027-01-28",
+    "summary": "Corporation of Chennai (Miscellaneous Services) — bids close 2027-01-28 in Chennai.",
+    "demand_signal": "3 corrigendums",
+    "flow": {
+      "what": "Selection of Concessionaire for Setting up 1000 TPD Waste Handling Facility comprising 700 TPD Compost Processing at Perungudi Dumpsite at Chennai Greater Chennai Corporation under Design, Build, Finance, Operate and Transfer (DBFOT) Model on PPP Mod (ID: 2026_CoC_671193_1) issued by Corporation of Chennai under Miscellaneous Services.",
+      "when_where": "Closes 2027-01-28 15:00 · Location: Chennai (Pin 600003)",
+      "who": "MSME suppliers & registered contractors in Miscellaneous Services.",
+      "cost_entry": "Tender Value: As per BOQ. Check notice for MSME EMD exemption.",
+      "next_step": "Open the direct tender page below to download BOQ/NIT PDFs."
+    },
+    "source_url": "https://tenders.reclaimchennai.city/tender/2026_CoC_671193_1",
+    "source_name": "Reclaim TN Tenders API",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_CoC_671193_1"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
+    "id": "a5a65f16e004",
+    "title": "Selection of Concessionaire for Establishment of 2400 TPD Municipal WtE Facility incl",
+    "category": "Tenders",
+    "district": "Chennai",
+    "town": "",
+    "event_date": "2027-01-28",
+    "end_date": "2027-01-28",
+    "date_type": "dated",
+    "date_label": "Closes 2027-01-28",
+    "summary": "Corporation of Chennai (Miscellaneous Services) — bids close 2027-01-28 in Chennai.",
+    "demand_signal": "3 corrigendums",
+    "flow": {
+      "what": "Selection of Concessionaire for Establishment of 2400 TPD Municipal WtE Facility including Scientific Landfill at Keerappakkam for Chennai-Tambaram-Avadi Cluster, under Design, Build, Finance, Operate and Transfer (DBFOT) Model on PPP Mode (ID: 2026_CoC_671167_1) issued by Corporation of Chennai under Miscellaneous Services.",
+      "when_where": "Closes 2027-01-28 15:00 · Location: Chennai (Pin 600003)",
+      "who": "MSME suppliers & registered contractors in Miscellaneous Services.",
+      "cost_entry": "Tender Value: As per BOQ. Check notice for MSME EMD exemption.",
+      "next_step": "Open the direct tender page below to download BOQ/NIT PDFs."
+    },
+    "source_url": "https://tenders.reclaimchennai.city/tender/2026_CoC_671167_1",
+    "source_name": "Reclaim TN Tenders API",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "Reclaim TN Tenders API",
+        "url": "https://tenders.reclaimchennai.city/tender/2026_CoC_671167_1"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
     "id": "80cd628411ca",
     "title": "Design Hacks'27",
     "category": "Startup",
@@ -10943,11 +12019,15 @@
     },
     "source_url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029",
     "source_name": "CII Tamil Nadu Events",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "CII Tamil Nadu Events",
         "url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029"
+      },
+      {
+        "name": "CII Tamil Nadu Events",
+        "url": "https://cam.mycii.in/OR/EventDetailOR.html?id=E000077614"
       }
     ],
     "status": "upcoming",
@@ -11049,6 +12129,37 @@
     ],
     "status": "upcoming",
     "synced_at": "2026-12-15"
+  },
+  {
+    "id": "a05117ab242a",
+    "title": "MADITSSIA Buyer Seller Meet",
+    "category": "Marketing",
+    "district": "Madurai",
+    "town": "",
+    "event_date": "2027-02-15",
+    "end_date": "2027-02-17",
+    "date_type": "dated",
+    "date_label": "February 2027",
+    "summary": "B2B Buyer Seller Meet organized by MADITSSIA to connect regional MSME suppliers with industrial corporate buyers.",
+    "demand_signal": "",
+    "flow": {
+      "what": "B2B buyer-seller matchmaking meet for regional MSMEs.",
+      "when_where": "February 2027 at MADITSSIA Exhibition Centre, Madurai.",
+      "who": "MSME manufacturers, industrial suppliers, and institutional buyers.",
+      "cost_entry": "Stall booking details available in the brochure.",
+      "next_step": "Download the brochure and contact MADITSSIA for participation."
+    },
+    "source_url": "https://maditssia.com/assets/pdf/buyer-seller-meet.pdf",
+    "source_name": "MADITSSIA Madurai Events",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "MADITSSIA Madurai Events",
+        "url": "https://maditssia.com/assets/pdf/buyer-seller-meet.pdf"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
   },
   {
     "id": "cf3972f0c0ab",
@@ -11352,13 +12463,17 @@
       "cost_entry": "Contact CII Southern Region for registration fee details.",
       "next_step": "Register online via the CII portal or email membership@cii.in."
     },
-    "source_url": "https://www.cii.in/Projects.aspx?SectorID=&ty=N&gid=F&StateID=ST00000029&id=ST00000029",
+    "source_url": "https://www.cii.in/ProjectDetails.aspx?id=E000077795&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029",
     "source_name": "CII Tamil Nadu Projects & Workshops",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "CII Tamil Nadu Projects & Workshops",
         "url": "https://www.cii.in/Projects.aspx?SectorID=&ty=N&gid=F&StateID=ST00000029&id=ST00000029"
+      },
+      {
+        "name": "CII Tamil Nadu Projects & Workshops",
+        "url": "https://www.cii.in/ProjectDetails.aspx?id=E000077795&sectorid=&gid=F&regionid=&conid=&nrid=&StateID=ST00000029"
       }
     ],
     "status": "upcoming",
@@ -11377,11 +12492,11 @@
     "summary": "The 20th edition of Water Expo showcases top manufacturers, suppliers and innovators in water technology and solutions.",
     "demand_signal": "20th Edition",
     "flow": {
-      "what": "Industrial trade expo covering water treatment and fluid management technologies.",
-      "when_where": "Feb 25, 2027 at Chennai Trade Centre, Nandambakkam.",
-      "who": "Water treatment engineers, municipal officers, plant managers, and equipment buyers.",
-      "cost_entry": "Visitor registration terms apply via organizer portal.",
-      "next_step": "Pre-register online to receive visitor credentials."
+      "what": "Trade exhibition for water treatment technologies and industrial effluent management.",
+      "when_where": "Starts Feb 25, 2027 at Chennai Trade Centre, Nandambakkam, Chennai.",
+      "who": "Effluent plant operators, environmental engineers, pump suppliers, and manufacturing MSMEs.",
+      "cost_entry": "Registration required via website.",
+      "next_step": "Register online to secure a business visitor badge."
     },
     "source_url": "https://www.tradeindia.com/tradeshows/150432/water-expo-chennai.html",
     "source_name": "TradeIndia Chennai Tradeshows",
@@ -11567,11 +12682,11 @@
     "summary": "B2B exhibition dedicated to steel construction, showcasing products, services and technologies for the sector.",
     "demand_signal": "",
     "flow": {
-      "what": "Trade expo for structural steel and pre-engineered construction technologies.",
-      "when_where": "Mar 04, 2027 at Chennai Trade Centre, Nandambakkam.",
-      "who": "Structural engineers, steel fabricators, builders, and construction consultants.",
-      "cost_entry": "Contact organizers for visitor badge registration.",
-      "next_step": "Register online on the trade show portal before attending."
+      "what": "Exhibition showcasing steel structures, pre-engineered buildings, and metal fabrication.",
+      "when_where": "Starts Mar 4, 2027 at Chennai Trade Centre, Nandambakkam, Chennai.",
+      "who": "Steel fabricators, structural engineers, PEB manufacturers, and construction contractors.",
+      "cost_entry": "Trade visitor entry rules apply.",
+      "next_step": "Sign up on the event page for visitor entry."
     },
     "source_url": "https://www.tradeindia.com/tradeshows/151734/steel-construction-expo-chennai.html",
     "source_name": "TradeIndia Chennai Tradeshows",
@@ -11664,6 +12779,37 @@
     "synced_at": "2026-12-15"
   },
   {
+    "id": "c1c0bfdc438d",
+    "title": "MADITSSIA Print N Pack Exhibition",
+    "category": "Marketing",
+    "district": "Madurai",
+    "town": "",
+    "event_date": "2027-03-10",
+    "end_date": "2027-03-12",
+    "date_type": "dated",
+    "date_label": "March 2027",
+    "summary": "Flagship B2B trade exhibition highlighting printing machinery, packaging technology, and paper processing solutions.",
+    "demand_signal": "",
+    "flow": {
+      "what": "B2B trade expo for printing and packaging technology.",
+      "when_where": "March 2027 in Madurai.",
+      "who": "Packaging units, printing press operators, and machinery vendors.",
+      "cost_entry": "Exhibitor stall charges apply as per brochure.",
+      "next_step": "Download official brochure and apply for stall space."
+    },
+    "source_url": "https://maditssia.com/assets/pdf/print-n-pack.pdf",
+    "source_name": "MADITSSIA Madurai Events",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "MADITSSIA Madurai Events",
+        "url": "https://maditssia.com/assets/pdf/print-n-pack.pdf"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
+  },
+  {
     "id": "c82ed7e24e88",
     "title": "MADITSSIA MSME Connect Conclave",
     "category": "Startup",
@@ -11693,6 +12839,37 @@
     ],
     "status": "upcoming",
     "synced_at": "2026-12-15"
+  },
+  {
+    "id": "f77d42aeb417",
+    "title": "MADITSSIA Tex Next Textile Expo",
+    "category": "Marketing",
+    "district": "Madurai",
+    "town": "",
+    "event_date": "2027-04-05",
+    "end_date": "2027-04-07",
+    "date_type": "dated",
+    "date_label": "April 2027",
+    "summary": "Textile machinery and technology trade fair focused on industrial weaving, spinning, and garment machinery innovations.",
+    "demand_signal": "",
+    "flow": {
+      "what": "B2B trade fair for textile machinery and technology.",
+      "when_where": "April 2027 in Madurai.",
+      "who": "Textile units, garment manufacturers, and equipment distributors.",
+      "cost_entry": "Stall allocation fees apply.",
+      "next_step": "Review brochure PDF and submit stall booking application."
+    },
+    "source_url": "https://maditssia.com/assets/pdf/tex-next.pdf",
+    "source_name": "MADITSSIA Madurai Events",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "MADITSSIA Madurai Events",
+        "url": "https://maditssia.com/assets/pdf/tex-next.pdf"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
   },
   {
     "id": "ed9691fd6407",
@@ -12009,11 +13186,11 @@
     "summary": "Automotive and industrial paint exhibition showing modern spraying technology, surface pretreatment, and coating systems.",
     "demand_signal": "",
     "flow": {
-      "what": "B2B expo dedicated to industrial paint and surface finishing technology.",
-      "when_where": "May 14, 2027 at Chennai Trade Centre, Nandambakkam.",
-      "who": "Industrial paint applicators, auto refinishers, and coating chemical suppliers.",
-      "cost_entry": "Refer to official registration link for fee structure.",
-      "next_step": "Complete visitor registration on the event portal."
+      "what": "Exhibition for industrial coatings, paint application equipment, and surface finishing.",
+      "when_where": "Starts May 14, 2027 at Chennai Trade Centre, Nandambakkam, Chennai.",
+      "who": "Auto coaters, industrial paint applicators, chemical suppliers, and MSME finishers.",
+      "cost_entry": "Visitor registration details available online.",
+      "next_step": "Visit link to book a trade pass."
     },
     "source_url": "https://theexpoco.com/venue/chennai-trade-centre",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
@@ -12044,11 +13221,11 @@
     "summary": "Building and construction paint trade show spotlighting architectural coatings, decorative paints, and application tools.",
     "demand_signal": "",
     "flow": {
-      "what": "Exhibition for professional painting products and architectural surface coatings.",
-      "when_where": "May 14, 2027 at Chennai Trade Centre, Nandambakkam.",
-      "who": "Painting contractors, civil builders, interior decorators, and paint dealers.",
-      "cost_entry": "Visitor pass terms managed by organizer.",
-      "next_step": "Register visitor credentials online before entry."
+      "what": "Trade fair for architectural paints, decorative coatings, and waterproofing products.",
+      "when_where": "Starts May 14, 2027 at Chennai Trade Centre, Nandambakkam, Chennai.",
+      "who": "Painting contractors, construction MSMEs, paint distributors, and raw material suppliers.",
+      "cost_entry": "Free trade registration upon sign-up.",
+      "next_step": "Register through the event link for entry."
     },
     "source_url": "https://theexpoco.com/venue/chennai-trade-centre",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
@@ -12127,6 +13304,37 @@
     ],
     "status": "upcoming",
     "synced_at": "2026-12-15"
+  },
+  {
+    "id": "922c661c5a96",
+    "title": "MADITSSIA Build Ex Construction Expo",
+    "category": "Marketing",
+    "district": "Madurai",
+    "town": "",
+    "event_date": "2027-05-14",
+    "end_date": "2027-05-16",
+    "date_type": "dated",
+    "date_label": "May 2027",
+    "summary": "Comprehensive building materials, construction equipment, and architectural technology B2B exhibition.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Building materials and construction tech trade expo.",
+      "when_where": "May 2027 in Madurai.",
+      "who": "Civil contractors, building material suppliers, and hardware MSMEs.",
+      "cost_entry": "Stall rental charges apply.",
+      "next_step": "Download Build Ex report brochure for stall registration."
+    },
+    "source_url": "https://maditssia.com/assets/pdf/build-ex-report.pdf",
+    "source_name": "MADITSSIA Madurai Events",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "MADITSSIA Madurai Events",
+        "url": "https://maditssia.com/assets/pdf/build-ex-report.pdf"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
   },
   {
     "id": "1bd3e2b5407d",
@@ -12462,15 +13670,50 @@
     },
     "source_url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029",
     "source_name": "CII Tamil Nadu Events",
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
       {
         "name": "CII Tamil Nadu Events",
         "url": "https://www.cii.in/Events.aspx?SectorID=&ty=N&StateID=ST00000029&id=ST00000029"
+      },
+      {
+        "name": "CII Tamil Nadu Events",
+        "url": "https://cam.mycii.in/OR/EventDetailOR.html?id=E000074807"
       }
     ],
     "status": "upcoming",
     "synced_at": "2026-12-15"
+  },
+  {
+    "id": "20137966cd02",
+    "title": "MADITSSIA Indexpo Industrial Trade Fair",
+    "category": "Marketing",
+    "district": "Madurai",
+    "town": "",
+    "event_date": "2027-06-18",
+    "end_date": "2027-06-20",
+    "date_type": "dated",
+    "date_label": "June 2027",
+    "summary": "Industrial engineering machinery, machine tools, and automation exhibition hosted by MADITSSIA.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Industrial engineering tools and automation machinery trade fair.",
+      "when_where": "June 2027 in Madurai.",
+      "who": "Engineering MSMEs, machine tool makers, and industrial buyers.",
+      "cost_entry": "Exhibitor fee required.",
+      "next_step": "Access Indexpo article brochure and book stall with MADITSSIA."
+    },
+    "source_url": "https://maditssia.com/assets/pdf/indexpo-article.pdf",
+    "source_name": "MADITSSIA Madurai Events",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "MADITSSIA Madurai Events",
+        "url": "https://maditssia.com/assets/pdf/indexpo-article.pdf"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
   },
   {
     "id": "9b030c185835",
@@ -12637,6 +13880,37 @@
     ],
     "status": "upcoming",
     "synced_at": "2026-12-15"
+  },
+  {
+    "id": "65552532e0db",
+    "title": "MADITSSIA Food Tech Expo",
+    "category": "Marketing",
+    "district": "Madurai",
+    "town": "",
+    "event_date": "2027-07-09",
+    "end_date": "2027-07-11",
+    "date_type": "dated",
+    "date_label": "July 2027",
+    "summary": "Specialized B2B exhibition showcasing food processing machinery, preservation techniques, and packaging equipment.",
+    "demand_signal": "",
+    "flow": {
+      "what": "Food processing machinery and packaging trade show.",
+      "when_where": "July 2027 in Madurai.",
+      "who": "Food processors, agro-MSMEs, and processing machinery dealers.",
+      "cost_entry": "Stall fee details available via MADITSSIA office.",
+      "next_step": "Contact MADITSSIA office to reserve exhibition space."
+    },
+    "source_url": "https://maditssia.com/events/",
+    "source_name": "MADITSSIA Madurai Events",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "MADITSSIA Madurai Events",
+        "url": "https://maditssia.com/events/"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
   },
   {
     "id": "17c47a746b28",
@@ -12816,6 +14090,37 @@
     ],
     "status": "upcoming",
     "synced_at": "2026-12-15"
+  },
+  {
+    "id": "b6b99141a6bf",
+    "title": "MADITSSIA MSME Connect Trade Summit",
+    "category": "Startup",
+    "district": "Madurai",
+    "town": "",
+    "event_date": "2027-08-20",
+    "end_date": "2027-08-21",
+    "date_type": "dated",
+    "date_label": "August 2027",
+    "summary": "Networking summit and exhibition focused on MSME scheme awareness, funding access, and local supply chain integration.",
+    "demand_signal": "",
+    "flow": {
+      "what": "MSME business networking summit and policy seminar.",
+      "when_where": "August 2027 in Madurai.",
+      "who": "MSME founders, industrial entrepreneurs, and financial advisors.",
+      "cost_entry": "Free entry for registered MSMEs.",
+      "next_step": "Register with MADITSSIA to participate in the summit sessions."
+    },
+    "source_url": "https://maditssia.com/events/",
+    "source_name": "MADITSSIA Madurai Events",
+    "source_count": 1,
+    "sources": [
+      {
+        "name": "MADITSSIA Madurai Events",
+        "url": "https://maditssia.com/events/"
+      }
+    ],
+    "status": "upcoming",
+    "synced_at": "2026-12-16"
   },
   {
     "id": "e432c233964d",
