@@ -418,6 +418,7 @@ const eventsData = Array.isArray(rawEvents) ? rawEvents : [];
         display: flex;
         flex-direction: column;
         height: 100%;
+        cursor: pointer;
         opacity: 0;
         animation: cardFadeUp 0.35s ease forwards;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -997,7 +998,7 @@ const eventsData = Array.isArray(rawEvents) ? rawEvents : [];
             const delay = Math.min(idx, 18) * 45;
 
             return `
-              <article class="event-card" style="animation-delay:${delay}ms">
+              <article class="event-card" data-id="${esc(e.id)}" style="animation-delay:${delay}ms">
                 <div class="card-top">
                   <span class="cat-pill ${catClass(e.category)}">${esc(e.category || 'Event')}</span>
                   <span class="card-date ${dl.urgent ? 'is-urgent' : ''}" data-deadline-id="${esc(e.id)}">${esc(dl.text)}</span>
@@ -1012,15 +1013,15 @@ const eventsData = Array.isArray(rawEvents) ? rawEvents : [];
                     </svg>
                     <span>${esc(loc)}</span>
                   </span>
-                  <button class="brief-btn" type="button" data-id="${esc(e.id)}">View Brief &#9672;</button>
+                  <button class="brief-btn" type="button">View Brief &#9672;</button>
                 </div>
               </article>
             `;
           }).join('');
 
-          els.cardsGrid.querySelectorAll('.brief-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const id = btn.getAttribute('data-id');
+          els.cardsGrid.querySelectorAll('.event-card').forEach(card => {
+            card.addEventListener('click', () => {
+              const id = card.getAttribute('data-id');
               const ev = ALL_EVENTS.find(item => String(item.id) === String(id));
               if (ev) openBrief(ev);
             });
