@@ -202,7 +202,12 @@ const eventsJson = JSON.stringify(eventsData);
       transition: all 0.15s ease;
     }
 
-    .btn:hover { background: var(--surface-muted); }
+    .btn:hover:not(:disabled) { background: var(--surface-muted); }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
 
     .btn.active {
       background: var(--porul);
@@ -212,7 +217,7 @@ const eventsJson = JSON.stringify(eventsData);
 
     .controls-grid {
       display: grid;
-      grid-template-columns: 230px 1fr 190px;
+      grid-template-columns: 230px 1fr 200px;
       gap: 10px;
     }
 
@@ -300,7 +305,7 @@ const eventsJson = JSON.stringify(eventsData);
 
     .cal-cell.past {
       background: #f4f0e8;
-      opacity: 0.78;
+      opacity: 0.82;
     }
 
     .cal-cell.today {
@@ -405,7 +410,6 @@ const eventsJson = JSON.stringify(eventsData);
       padding: 7px 11px;
     }
 
-    /* Rich Informative Cards in Porul Theme */
     .events-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -432,7 +436,7 @@ const eventsJson = JSON.stringify(eventsData);
     }
 
     .event-card.archived-card {
-      opacity: 0.86;
+      opacity: 0.88;
       background: #f9f6f0;
     }
 
@@ -704,25 +708,29 @@ const eventsJson = JSON.stringify(eventsData);
         padding: 10px 14px;
       }
       .topbar-meta { display: none; }
-      .container { padding: 18px 12px 48px; }
-      .panel { padding: 12px; }
-      .events-grid { grid-template-columns: 1fr; }
+      .container { padding: 16px 12px 48px; }
+      .panel { padding: 14px 12px; margin-bottom: 14px; }
+      .events-grid { grid-template-columns: 1fr; gap: 14px; }
+      .event-card { padding: 15px; }
 
+      .cal-header { gap: 8px; }
+      .cal-nav .btn { padding: 6px 10px; font-size: 0.75rem; }
       .cal-weekdays, .cal-grid { gap: 3px; }
-      .cal-weekdays { font-size: 0.65rem; }
+      .cal-weekdays { font-size: 0.62rem; }
       .cal-cell {
-        min-height: 48px;
-        padding: 4px;
+        min-height: 46px;
+        padding: 4px 3px;
         border-radius: 7px;
       }
-      .cal-day-num { font-size: 0.74rem; }
+      .cal-day-num { font-size: 0.72rem; }
       .today-pill { display: none; }
       .cal-count {
-        min-width: 18px;
-        height: 18px;
-        font-size: 0.65rem;
+        min-width: 17px;
+        height: 17px;
+        font-size: 0.62rem;
         padding: 0 4px;
       }
+      .results-bar { padding: 12px 14px; margin-bottom: 14px; }
       .cat-filter-wrap { width: 100%; justify-content: space-between; }
       .cat-filter-wrap select { min-width: 0; flex: 1; }
     }
@@ -736,14 +744,14 @@ const eventsJson = JSON.stringify(eventsData);
       <span class="brand-tag">MSME Radar</span>
       <span class="version-badge">v1.2</span>
     </div>
-    <div class="topbar-meta">Auto-synced Daily · Plain-English 5-Step Guide · Direct Source Links</div>
+    <div class="topbar-meta">Auto-synced Daily · Official Event Briefs · Direct Source Links</div>
   </header>
 
   <main class="container">
     <section class="hero">
       <div class="hero-eyebrow">Tamil Nadu · All 38 Districts &amp; Statewide</div>
       <h1>Tamil Nadu MSME Events, <em>Schemes</em> &amp; Tenders.</h1>
-      <p>Click any event or date for a simple 5-step guide — what it is, when &amp; where, who should go, cost/value, and exact next step.</p>
+      <p>Select any event or date for full eligibility, schedule, funding or tender value, and official registration links.</p>
     </section>
 
     <section class="panel">
@@ -772,9 +780,9 @@ const eventsJson = JSON.stringify(eventsData);
         />
 
         <select id="status-select" aria-label="Status Filter">
+          <option value="all" selected>All (Upcoming + Past)</option>
           <option value="upcoming">Upcoming Only</option>
           <option value="archived">Past / Archived</option>
-          <option value="all">All (Upcoming + Past)</option>
         </select>
       </div>
     </section>
@@ -784,7 +792,7 @@ const eventsJson = JSON.stringify(eventsData);
         <div id="cal-month-label" class="cal-month">December 2026</div>
         <div class="cal-nav">
           <button id="cal-prev" class="btn" type="button">← Prev</button>
-          <button id="cal-clear" class="btn" type="button">Clear Date</button>
+          <button id="cal-clear" class="btn" type="button" disabled>All Dates</button>
           <button id="cal-next" class="btn" type="button">Next →</button>
         </div>
       </div>
@@ -892,6 +900,7 @@ const eventsJson = JSON.stringify(eventsData);
     const calPanelEl = document.getElementById('calendar-panel');
     const calGridEl = document.getElementById('cal-grid');
     const calMonthEl = document.getElementById('cal-month-label');
+    const calClearEl = document.getElementById('cal-clear');
     const resultsCountEl = document.getElementById('results-count');
     const eventsGridEl = document.getElementById('events-grid');
 
@@ -956,6 +965,18 @@ const eventsJson = JSON.stringify(eventsData);
         categoryEl.value = currentCat;
       } else {
         categoryEl.value = 'ALL';
+      }
+    }
+
+    function updateClearDateBtn() {
+      if (selectedDate) {
+        calClearEl.disabled = false;
+        calClearEl.classList.add('active');
+        calClearEl.textContent = `Clear (${selectedDate.slice(5)}) ×`;
+      } else {
+        calClearEl.disabled = true;
+        calClearEl.classList.remove('active');
+        calClearEl.textContent = 'All Dates';
       }
     }
 
@@ -1025,14 +1046,21 @@ const eventsJson = JSON.stringify(eventsData);
         return true;
       });
 
-      filtered.sort((a, b) => (a._date || '9999-99-99').localeCompare(b._date || '9999-99-99'));
+      // Keep Today & Upcoming first (chronological), followed by Past/Archived (most recent first)
+      filtered.sort((a, b) => {
+        const aPast = a._date && a._date < todayIso;
+        const bPast = b._date && b._date < todayIso;
+        if (aPast !== bPast) return aPast ? 1 : -1;
+        if (!aPast) return (a._date || '9999-99-99').localeCompare(b._date || '9999-99-99');
+        return (b._date || '').localeCompare(a._date || '');
+      });
 
       resultsCountEl.textContent = selectedDate
         ? `Showing ${filtered.length} events on ${selectedDate}`
         : `Showing ${filtered.length} events`;
 
       if (filtered.length === 0) {
-        eventsGridEl.innerHTML = `<div class="empty-state">No matching MSME events found. Try clearing the date filter, switching status to "All", or broadening your keyword.</div>`;
+        eventsGridEl.innerHTML = `<div class="empty-state">No matching MSME events found. Try clearing the date filter, switching status, or broadening your keyword.</div>`;
         return;
       }
 
@@ -1074,7 +1102,7 @@ const eventsJson = JSON.stringify(eventsData);
                 ${pinSvg}
                 <span>${escapeHtml(loc)}</span>
               </div>
-              <span class="details-link">5-Step Guide →</span>
+              <span class="details-link">View Brief →</span>
             </div>
           </article>
         `;
@@ -1099,11 +1127,11 @@ const eventsJson = JSON.stringify(eventsData);
       document.getElementById('modal-summary').textContent = ev.summary || '';
 
       const steps = [
-        ['1. What It Is', flow.what || ev.summary || 'MSME opportunity'],
-        ['2. When & Where', flow.when_where || `${ev._date} · ${ev.district}`],
-        ['3. Who Should Go', flow.who || 'Tamil Nadu MSMEs & Entrepreneurs'],
-        ['4. Cost / Value', flow.cost_entry || 'Refer to official notice'],
-        ['5. Exact Next Step', flow.how_to_apply || 'Visit official source link below']
+        ['1. Overview', flow.what || ev.summary || 'MSME opportunity'],
+        ['2. Schedule & Venue', flow.when_where || `${ev._date} · ${ev.district}`],
+        ['3. Eligibility', flow.who || 'Tamil Nadu MSMEs & Entrepreneurs'],
+        ['4. Funding / Fee', flow.cost_entry || 'Refer to official notice'],
+        ['5. How to Apply', flow.how_to_apply || 'Visit official source link below']
       ];
 
       document.getElementById('modal-flow').innerHTML = steps.map(([lbl, val]) => `
@@ -1141,7 +1169,7 @@ const eventsJson = JSON.stringify(eventsData);
       render();
     });
 
-    document.getElementById('cal-clear').addEventListener('click', () => {
+    calClearEl.addEventListener('click', () => {
       selectedDate = null;
       render();
     });
@@ -1167,6 +1195,7 @@ const eventsJson = JSON.stringify(eventsData);
       const baseEvents = getBaseFilteredEvents();
       const dateScoped = selectedDate ? baseEvents.filter(e => e._date === selectedDate) : baseEvents;
       updateCategoryDropdown(dateScoped);
+      updateClearDateBtn();
       renderCalendar(baseEvents);
       renderCards(baseEvents);
     }
