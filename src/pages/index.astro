@@ -234,7 +234,6 @@ const eventsJson = JSON.stringify(eventsData);
       outline-offset: -1px;
     }
 
-    /* Calendar */
     .cal-header {
       display: flex;
       justify-content: space-between;
@@ -384,7 +383,6 @@ const eventsJson = JSON.stringify(eventsData);
       color: #fff;
     }
 
-    /* Results Bar */
     .results-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -422,7 +420,6 @@ const eventsJson = JSON.stringify(eventsData);
       padding: 7px 11px;
     }
 
-    /* Equal-Height Linear Staggered Cards */
     @keyframes cardFadeIn {
       0% {
         opacity: 0;
@@ -595,7 +592,6 @@ const eventsJson = JSON.stringify(eventsData);
       color: var(--text-muted);
     }
 
-    /* Clean 5-Step Brief Modal with Highlighted Parameters */
     @keyframes modalIn {
       from { opacity: 0; transform: translateY(12px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -925,8 +921,10 @@ const eventsJson = JSON.stringify(eventsData);
 
     const ALL_EVENTS = RAW_EVENTS.map((ev, idx) => {
       const flow = ev.flow || {};
-      const dateStr = (ev.event_date || '').slice(0, 10);
-      const effectiveStatus = (dateStr && dateStr < todayIso) ? 'archived' : (ev.status || 'upcoming');
+      const startStr = (ev.event_date || '').slice(0, 10);
+      const rawEnd = (ev.end_date || ev.event_date || '').slice(0, 10);
+      const endStr = (rawEnd && rawEnd >= startStr) ? rawEnd : startStr;
+      const effectiveStatus = (endStr && endStr < todayIso) ? 'archived' : 'upcoming';
       const displayTitle = cleanTitle(ev);
       const searchBlob = [
         displayTitle,
@@ -947,12 +945,18 @@ const eventsJson = JSON.stringify(eventsData);
       return {
         ...ev,
         _idx: idx,
-        _date: dateStr,
+        _date: startStr,
+        _endDate: endStr,
         _status: effectiveStatus,
         _displayTitle: displayTitle,
         _searchText: searchBlob
       };
     });
+
+    function eventCoversDate(ev, iso) {
+      if (!ev._date || !iso) return false;
+      return ev._date <= iso && iso <= (ev._endDate || ev._date);
+    }
 
     const [tYear, tMonth] = todayIso.split('-').map(Number);
     let viewYear = tYear;
@@ -987,13 +991,21 @@ const eventsJson = JSON.stringify(eventsData);
       return (cat || 'MSME').toUpperCase();
     }
 
-    function formatDisplayDate(iso) {
+    function formatDisplayDate(ev) {
+      const iso = ev._date;
+      const end = ev._endDate;
       if (!iso) return 'TBA';
       const [y, m, d] = iso.split('-').map(Number);
       const dt = new Date(Date.UTC(y, m - 1, d));
       const label = dt.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-      if (iso === todayIso) return `TODAY · ${label}`;
-      if (iso < todayIso) return `Past · ${label}`;
+      if (eventCoversDate(ev, todayIso)) return `TODAY · ${label}`;
+      if (end && end < todayIso) return `Past · ${label}`;
+      if (end && end !== iso) {
+        const [ey, em, ed] = end.split('-').map(Number);
+        const edt = new Date(Date.UTC(ey, em - 1, ed));
+        const elabel = edt.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+        return `${label} – ${elabel}`;
+      }
       return label;
     }
 
@@ -1050,24 +1062,32 @@ const eventsJson = JSON.stringify(eventsData);
     function renderCalendar(baseEvents) {
       const monthNames = ["January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"];
-      const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
-
-      const countsByDate = {};
-      let monthTotal = 0;
       const cat = categoryEl.value;
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      const countsByDay = {};
+      let monthUnique = 0;
+
       baseEvents.forEach(ev => {
         if (cat !== 'ALL' && ev.category !== cat) return;
         if (!ev._date) return;
-        countsByDate[ev._date] = (countsByDate[ev._date] || 0) + 1;
-        if (ev._date.startsWith(monthPrefix)) monthTotal++;
+        let inThisMonth = false;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const mm = String(viewMonth + 1).padStart(2, '0');
+          const dd = String(day).padStart(2, '0');
+          const iso = `${viewYear}-${mm}-${dd}`;
+          if (eventCoversDate(ev, iso)) {
+            countsByDay[iso] = (countsByDay[iso] || 0) + 1;
+            inThisMonth = true;
+          }
+        }
+        if (inThisMonth) monthUnique++;
       });
 
-      calMonthEl.innerHTML = `${monthNames[viewMonth]} ${viewYear} <span class="cal-month-count">(${monthTotal} in month)</span>`;
+      calMonthEl.innerHTML = `${monthNames[viewMonth]} ${viewYear} <span class="cal-month-count">(${monthUnique} active)</span>`;
 
-      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
-      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
       let html = '';
-
       for (let i = 0; i < firstDay; i++) {
         html += `<div class="cal-cell empty"></div>`;
       }
@@ -1076,7 +1096,7 @@ const eventsJson = JSON.stringify(eventsData);
         const mm = String(viewMonth + 1).padStart(2, '0');
         const dd = String(day).padStart(2, '0');
         const iso = `${viewYear}-${mm}-${dd}`;
-        const count = countsByDate[iso] || 0;
+        const count = countsByDay[iso] || 0;
         const isToday = iso === todayIso;
         const isPast = iso < todayIso;
         const isSelected = selectedDate === iso;
@@ -1116,13 +1136,13 @@ const eventsJson = JSON.stringify(eventsData);
       const cat = categoryEl.value;
       let filtered = baseEvents.filter(ev => {
         if (cat !== 'ALL' && ev.category !== cat) return false;
-        if (selectedDate && ev._date !== selectedDate) return false;
+        if (selectedDate && !eventCoversDate(ev, selectedDate)) return false;
         return true;
       });
 
       filtered.sort((a, b) => {
-        const aPast = a._date && a._date < todayIso;
-        const bPast = b._date && b._date < todayIso;
+        const aPast = a._status === 'archived';
+        const bPast = b._status === 'archived';
         if (aPast !== bPast) return aPast ? 1 : -1;
         if (!aPast) return (a._date || '9999-99-99').localeCompare(b._date || '9999-99-99');
         return (b._date || '').localeCompare(a._date || '');
@@ -1149,7 +1169,7 @@ const eventsJson = JSON.stringify(eventsData);
         const rawSummary = (ev.summary || '').trim();
         const rawWhat = (flow.what || '').trim();
         const desc = (rawWhat.length > rawSummary.length + 12) ? rawWhat : (rawSummary || rawWhat);
-        const dateCls = ev._date === todayIso ? 'card-date is-today' : 'card-date';
+        const dateCls = eventCoversDate(ev, todayIso) ? 'card-date is-today' : 'card-date';
         const cardCls = ev._status === 'archived' ? 'event-card archived-card' : 'event-card';
         const delayMs = Math.min(i, 24) * 45;
 
@@ -1158,7 +1178,7 @@ const eventsJson = JSON.stringify(eventsData);
             <div>
               <div class="card-top">
                 <span class="cat-pill ${catClass(ev.category)}">${escapeHtml(catShortLabel(ev.category))}</span>
-                <span class="${dateCls}">${escapeHtml(formatDisplayDate(ev._date))}</span>
+                <span class="${dateCls}">${escapeHtml(formatDisplayDate(ev))}</span>
               </div>
               <h3 class="card-title">${escapeHtml(ev._displayTitle)}</h3>
               <p class="card-desc">${escapeHtml(desc)}</p>
@@ -1197,7 +1217,7 @@ const eventsJson = JSON.stringify(eventsData);
 
       document.getElementById('modal-badges').innerHTML = `
         <span class="cat-pill ${catClass(ev.category)}">${escapeHtml(ev.category)}</span>
-        <span class="version-badge">${escapeHtml(formatDisplayDate(ev._date))}</span>
+        <span class="version-badge">${escapeHtml(formatDisplayDate(ev))}</span>
         ${signalBadge}
       `;
       document.getElementById('modal-title').textContent = ev._displayTitle || '';
@@ -1279,7 +1299,7 @@ const eventsJson = JSON.stringify(eventsData);
 
     function render() {
       const baseEvents = getBaseFilteredEvents();
-      const dateScoped = selectedDate ? baseEvents.filter(e => e._date === selectedDate) : baseEvents;
+      const dateScoped = selectedDate ? baseEvents.filter(e => eventCoversDate(e, selectedDate)) : baseEvents;
       updateCategoryDropdown(dateScoped);
       updateClearDateBtn();
       renderCalendar(baseEvents);
