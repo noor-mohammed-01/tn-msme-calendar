@@ -20,7 +20,7 @@ const districts = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TN Events Radar — Tamil Nadu Business, Startup & MSME Calendar</title>
+  <title>TN MSME Events Radar v1.1 — Tamil Nadu Business, Expos & Tenders</title>
   <style is:global>
     :root {
       --bg: #f6f3ee;
@@ -58,8 +58,17 @@ const districts = [
       top: 0;
       z-index: 20;
     }
-    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 0.5rem; }
     .brand span { color: var(--accent); }
+    .ver-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
     .meta-tag { font-size: 0.82rem; color: var(--muted); }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem; }
@@ -424,16 +433,16 @@ const districts = [
 </head>
 <body>
   <header>
-    <div class="brand">TN <span>Events Radar</span></div>
-    <div class="meta-tag">Auto-synced Morning &amp; Night · Plain-English Briefings · Source-linked</div>
+    <div class="brand">TN <span>MSME Events</span> <span class="ver-pill">v1.1</span></div>
+    <div class="meta-tag">Auto-synced Daily · Plain-English 5-Step Guide · Direct Source Links</div>
   </header>
 
   <main class="container">
     <section class="hero">
       <div class="eyebrow">All 38 Tamil Nadu Districts</div>
-      <h1>Upcoming business events, expos, summits &amp; tenders.</h1>
+      <h1>MSME trade fairs, govt camps, workshops &amp; tenders.</h1>
       <p class="subtitle">
-        Click any event or date to read a simple 5-step breakdown — what it is, when &amp; where, who should go, cost, and what to do next.
+        Click any event or date for a simple 5-step guide — what it is, when &amp; where, who should go, cost/value, and exact next step.
       </p>
     </section>
 
@@ -448,7 +457,8 @@ const districts = [
 
       <div class="filters">
         <select id="district-filter">
-          <option value="All">All 38 Districts</option>
+          <option value="All">All 38 Districts + Statewide</option>
+          <option value="All TN">Statewide (All TN)</option>
           {districts.map(d => <option value={d}>{d}</option>)}
         </select>
         <input id="search-input" type="text" placeholder="Search town, topic, or keyword (e.g. Hosur, textile, expo)..." />
@@ -482,8 +492,8 @@ const districts = [
         <select id="category-filter">
           <option value="All">All Categories</option>
           <option value="Marketing">Marketing &amp; Expos</option>
-          <option value="Investment">Investment</option>
-          <option value="Startup">Startup</option>
+          <option value="Investment">Investment &amp; Chambers</option>
+          <option value="Startup">MSME Training &amp; Startup</option>
           <option value="Tenders">Tenders</option>
         </select>
       </div>
@@ -543,7 +553,7 @@ const districts = [
 
       <div class="modal-foot">
         <div id="m-sources" style="font-size:0.82rem;color:var(--muted);"></div>
-        <a id="m-link" class="source-btn" href="#" target="_blank" rel="noopener noreferrer">Open Original Source &#8599;</a>
+        <a id="m-link" class="source-btn" href="#" target="_blank" rel="noopener noreferrer">Open Direct Source &#8599;</a>
       </div>
     </div>
   </div>
@@ -557,8 +567,8 @@ const districts = [
     const catLabels = {
       All: "All Categories",
       Marketing: "Marketing & Expos",
-      Investment: "Investment",
-      Startup: "Startup",
+      Investment: "Investment & Chambers",
+      Startup: "MSME Training & Startup",
       Tenders: "Tenders",
     };
 
@@ -590,7 +600,8 @@ const districts = [
       return events.filter(ev => {
         if (!ignoreCat && activeCat !== "All" && ev.category !== activeCat) return false;
         if (st !== "all" && ev.status !== st) return false;
-        if (dist !== "All" && ev.district !== dist && ev.district !== "All TN") return false;
+        // Exact district matching across all 38 districts (no All TN leakage)
+        if (dist !== "All" && ev.district !== dist) return false;
         if (!ignoreDate && selectedDate && !eventCoversDate(ev, selectedDate)) return false;
         if (q) {
           const hay = `${ev.title} ${ev.summary} ${ev.district} ${ev.town} ${ev.category}`.toLowerCase();
@@ -601,7 +612,6 @@ const districts = [
     }
 
     function updateCategoryCounts() {
-      // Matches the exact list shown below: date-filtered when a date is clicked, or all matching items otherwise
       const base = getFiltered(false, true);
       Array.from(catEl.options).forEach(opt => {
         const cnt = opt.value === "All" ? base.length : base.filter(e => e.category === opt.value).length;
@@ -679,9 +689,9 @@ const districts = [
 
       document.getElementById("m-what").innerHTML = hl(flow.what || ev.summary);
       document.getElementById("m-when-where").innerHTML = hl(flow.when_where || `${ev.date_label || ev.event_date} · ${ev.district}`);
-      document.getElementById("m-who").innerHTML = hl(flow.who || "MSMEs, startups, and business owners.");
+      document.getElementById("m-who").innerHTML = hl(flow.who || "TN MSMEs, manufacturers, and traders.");
       document.getElementById("m-cost").innerHTML = hl(flow.cost_entry || "Check official notice.");
-      document.getElementById("m-next").innerHTML = hl(flow.next_step || "Open the original source link below.");
+      document.getElementById("m-next").innerHTML = hl(flow.next_step || "Open the direct source link below.");
 
       document.getElementById("m-sources").textContent =
         `Source: ${ev.source_name}` + (ev.source_count > 1 ? ` (+${ev.source_count - 1} more)` : "");
@@ -697,7 +707,7 @@ const districts = [
       activeDatePill.textContent = selectedDate ? `Filtered to date: ${selectedDate}` : "";
 
       if (!items.length) {
-        gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No matching events found. Try clearing the date or district filter.</div>`;
+        gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No matching MSME events found. Try selecting "All 38 Districts + Statewide" or clearing the date filter.</div>`;
         return;
       }
 
@@ -780,5 +790,3 @@ const districts = [
   </script>
 </body>
 </html>
-
-
