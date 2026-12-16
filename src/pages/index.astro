@@ -44,6 +44,7 @@ const eventsJson = JSON.stringify(eventsData);
       --porul: #7c3518;
       --porul-dark: #632810;
       --porul-soft: #f5e9e2;
+      --cal-green: #16a34a;
       --green: #166534;
       --green-soft: #dcfce7;
       --blue: #1e40af;
@@ -308,9 +309,9 @@ const eventsJson = JSON.stringify(eventsData);
     }
 
     .cal-cell.selected {
-      background: var(--porul);
+      background: var(--text);
       color: #fff;
-      border-color: var(--porul);
+      border-color: var(--text);
     }
 
     .cal-cell-top {
@@ -340,12 +341,12 @@ const eventsJson = JSON.stringify(eventsData);
 
     .cal-cell.selected .today-pill {
       background: #fff;
-      color: var(--porul);
+      color: var(--text);
     }
 
     .cal-count {
       align-self: flex-end;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       min-width: 22px;
       height: 22px;
@@ -354,7 +355,7 @@ const eventsJson = JSON.stringify(eventsData);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--porul);
+      background: var(--cal-green);
       color: #fff;
     }
 
@@ -365,7 +366,7 @@ const eventsJson = JSON.stringify(eventsData);
 
     .cal-cell.selected .cal-count {
       background: #fff;
-      color: var(--porul);
+      color: var(--text);
     }
 
     .results-bar {
@@ -404,17 +405,18 @@ const eventsJson = JSON.stringify(eventsData);
       padding: 7px 11px;
     }
 
+    /* Rich Informative Cards in Porul Theme */
     .events-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
     .event-card {
       background: var(--surface-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -470,7 +472,7 @@ const eventsJson = JSON.stringify(eventsData);
     }
 
     .card-title {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
       line-height: 1.35;
       color: var(--text);
@@ -482,12 +484,45 @@ const eventsJson = JSON.stringify(eventsData);
     }
 
     .card-desc {
-      font-size: 0.83rem;
-      line-height: 1.45;
+      font-size: 0.84rem;
+      line-height: 1.48;
       color: var(--text-muted);
-      margin-top: 6px;
+      margin-top: 7px;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-info-box {
+      margin-top: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    .card-info-row {
+      display: flex;
+      gap: 6px;
+      line-height: 1.35;
+    }
+
+    .card-info-label {
+      font-weight: 700;
+      color: var(--porul);
+      flex-shrink: 0;
+    }
+
+    .card-info-val {
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -506,7 +541,7 @@ const eventsJson = JSON.stringify(eventsData);
       align-items: center;
       gap: 5px;
       font-size: 0.8rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-muted);
       min-width: 0;
     }
@@ -525,7 +560,7 @@ const eventsJson = JSON.stringify(eventsData);
     }
 
     .details-link {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--porul);
       white-space: nowrap;
@@ -804,11 +839,23 @@ const eventsJson = JSON.stringify(eventsData);
       day: '2-digit'
     }).format(new Date());
 
+    function cleanTitle(ev) {
+      const t = (ev.title || '').trim();
+      const isGenericMonth = /^(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{4}$/i.test(t);
+      if (!t || t.length < 10 || isGenericMonth) {
+        const fallback = (ev.flow && ev.flow.what) || ev.summary || t;
+        return fallback.split('—')[0].trim();
+      }
+      return t;
+    }
+
     const ALL_EVENTS = RAW_EVENTS.map((ev, idx) => {
       const flow = ev.flow || {};
       const dateStr = (ev.event_date || '').slice(0, 10);
       const effectiveStatus = (dateStr && dateStr < todayIso) ? 'archived' : (ev.status || 'upcoming');
+      const displayTitle = cleanTitle(ev);
       const searchBlob = [
+        displayTitle,
         ev.title,
         ev.summary,
         ev.district,
@@ -828,6 +875,7 @@ const eventsJson = JSON.stringify(eventsData);
         _idx: idx,
         _date: dateStr,
         _status: effectiveStatus,
+        _displayTitle: displayTitle,
         _searchText: searchBlob
       };
     });
@@ -996,6 +1044,8 @@ const eventsJson = JSON.stringify(eventsData);
           ? `${ev.district} · ${ev.town}`
           : (ev.district || 'Statewide (All TN)');
         const desc = ev.summary || flow.what || '';
+        const valueInfo = flow.cost_entry || ev.demand_signal || 'Check official notice';
+        const whoInfo = flow.who || 'Tamil Nadu MSMEs & Entrepreneurs';
         const dateCls = ev._date === todayIso ? 'card-date is-today' : 'card-date';
         const cardCls = ev._status === 'archived' ? 'event-card archived-card' : 'event-card';
 
@@ -1006,15 +1056,25 @@ const eventsJson = JSON.stringify(eventsData);
                 <span class="cat-pill ${catClass(ev.category)}">${escapeHtml(catShortLabel(ev.category))}</span>
                 <span class="${dateCls}">${escapeHtml(formatDisplayDate(ev._date))}</span>
               </div>
-              <h3 class="card-title">${escapeHtml(ev.title)}</h3>
+              <h3 class="card-title">${escapeHtml(ev._displayTitle)}</h3>
               <p class="card-desc">${escapeHtml(desc)}</p>
+              <div class="card-info-box">
+                <div class="card-info-row">
+                  <span class="card-info-label">Value:</span>
+                  <span class="card-info-val">${escapeHtml(valueInfo)}</span>
+                </div>
+                <div class="card-info-row">
+                  <span class="card-info-label">For:</span>
+                  <span class="card-info-val">${escapeHtml(whoInfo)}</span>
+                </div>
+              </div>
             </div>
             <div class="card-bottom">
               <div class="card-location">
                 ${pinSvg}
                 <span>${escapeHtml(loc)}</span>
               </div>
-              <span class="details-link">Details →</span>
+              <span class="details-link">5-Step Guide →</span>
             </div>
           </article>
         `;
@@ -1035,7 +1095,7 @@ const eventsJson = JSON.stringify(eventsData);
         <span class="cat-pill ${catClass(ev.category)}">${escapeHtml(ev.category)}</span>
         <span class="version-badge" style="margin-left:6px;">${escapeHtml(formatDisplayDate(ev._date))}</span>
       `;
-      document.getElementById('modal-title').textContent = ev.title || '';
+      document.getElementById('modal-title').textContent = ev._displayTitle || '';
       document.getElementById('modal-summary').textContent = ev.summary || '';
 
       const steps = [
