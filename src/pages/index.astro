@@ -713,7 +713,8 @@ const eventsData = Array.isArray(rawEvents) ? rawEvents : [];
           category: 'all',
           viewMode: 'both',
           limit: PAGE_SIZE,
-          lastToday: getTodayIST()
+          lastToday: getTodayIST(),
+          visible: []
         };
 
         const els = {
@@ -988,6 +989,7 @@ const eventsData = Array.isArray(rawEvents) ? rawEvents : [];
           }
 
           const visible = finalEvents.slice(0, state.limit);
+          state.visible = visible;
           els.cardsGrid.innerHTML = visible.map((e, idx) => {
             const dl = getDeadlineInfo(e);
             const title = cleanTitle(e);
@@ -998,10 +1000,10 @@ const eventsData = Array.isArray(rawEvents) ? rawEvents : [];
             const delay = Math.min(idx, 18) * 45;
 
             return `
-              <article class="event-card" data-id="${esc(e.id)}" style="animation-delay:${delay}ms">
+              <article class="event-card" data-idx="${idx}" style="animation-delay:${delay}ms">
                 <div class="card-top">
                   <span class="cat-pill ${catClass(e.category)}">${esc(e.category || 'Event')}</span>
-                  <span class="card-date ${dl.urgent ? 'is-urgent' : ''}" data-deadline-id="${esc(e.id)}">${esc(dl.text)}</span>
+                  <span class="card-date ${dl.urgent ? 'is-urgent' : ''}" data-deadline-idx="${idx}">${esc(dl.text)}</span>
                 </div>
                 <h2 class="card-title">${esc(title)}</h2>
                 <p class="card-desc">${esc(desc)}</p>
@@ -1021,8 +1023,7 @@ const eventsData = Array.isArray(rawEvents) ? rawEvents : [];
 
           els.cardsGrid.querySelectorAll('.event-card').forEach(card => {
             card.addEventListener('click', () => {
-              const id = card.getAttribute('data-id');
-              const ev = ALL_EVENTS.find(item => String(item.id) === String(id));
+              const ev = state.visible[Number(card.getAttribute('data-idx'))];
               if (ev) openBrief(ev);
             });
           });
