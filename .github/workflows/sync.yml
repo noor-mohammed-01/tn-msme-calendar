@@ -24,5 +24,16 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config http.version HTTP/1.1
+          git config http.postBuffer 524288000
           git add data/events_archive.json data/seen_urls.json
-          git diff --staged --quiet || (git commit -m "chore: auto-sync TN events" && git pull --rebase -X ours origin main && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: auto-sync TN events"
+            git pull --rebase -X ours origin main
+            for i in 1 2 3; do
+              git push && exit 0
+              echo "Push failed (attempt $i), retrying..."
+              sleep 5
+            done
+            exit 1
+          fi
