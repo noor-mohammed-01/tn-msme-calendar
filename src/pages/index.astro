@@ -792,13 +792,14 @@ const eventsData = Array.isArray(rawEvents) ? rawEvents : [];
           return { text: rangeText, urgent: false };
         }
 
-        function effectiveStatus(e) {
+function effectiveStatus(e) {
           const today = getTodayIST();
-          const start = e.event_date || '';
-          if (!start) return 'upcoming';
-          return start < today ? 'archived' : 'upcoming';
+          const start = String(e.event_date || '').slice(0, 10);
+          const end = String(e.end_date || '').slice(0, 10);
+          const cutoff = /^\d{4}-\d{2}-\d{2}$/.test(end) && end >= start ? end : start;
+          if (!cutoff) return 'upcoming';
+          return cutoff < today ? 'archived' : 'upcoming';
         }
-
         function cleanTitle(e) {
           let t = String(e.title || '').trim();
           if (/^(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{4}\s*\(id:/i.test(t)) {

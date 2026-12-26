@@ -1,9 +1,11 @@
 import datetime
+import hashlib
 import html as html_lib
 import json
 import os
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -110,6 +112,32 @@ HEADERS = {
 }
 
 
+def clean_iso_date(value) -> str:
+    s = str(value or "").strip()[:10]
+    return s if re.match(r"^\d{4}-\d{2}-\d{2}$", s) else ""
+
+
+def make_event_id(ev: dict) -> str:
+    existing_id = str(ev.get("id") or "").strip()
+    if existing_id:
+        return existing_id
+    raw = (
+        f"{(ev.get('title') or '').strip().lower()}|"
+        f"{clean_iso_date(ev.get('event_date'))}|"
+        f"{(ev.get('district') or '').strip().lower()}"
+    )
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def compute_effective_status(ev: dict, today_ist: str = TODAY_IST) -> str:
+    start_d = clean_iso_date(ev.get("event_date"))
+    end_d = clean_iso_date(ev.get("end_date"))
+    cutoff_d = end_d if end_d else start_d
+    if not cutoff_d:
+        return ev.get("status") if ev.get("status") in {"upcoming", "archived"} else "upcoming"
+    return "archived" if cutoff_d < today_ist else "upcoming"
+
+
 def fetch_url(url: str, timeout: int = 25) -> str:
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -178,8 +206,11 @@ def call_gemini_json(prompt: str) -> list[dict]:
     if not ACTIVE_MODELS or not GEMINI_API_KEY:
         return []
 
-    for round_idx in range(3):
+    dead_models = set()
+    for _round_idx in range(3):
         for model in list(ACTIVE_MODELS):
+            if model in dead_models:
+                continue
             elapsed = time.time() - LAST_CALL_TS
             if elapsed < 6.5:
                 time.sleep(6.5 - elapsed)
@@ -204,8 +235,7 @@ def call_gemini_json(prompt: str) -> list[dict]:
                     return parsed if isinstance(parsed, list) else parsed.get("events", [])
             except urllib.error.HTTPError as e:
                 if e.code == 404:
-                    if model in ACTIVE_MODELS:
-                        ACTIVE_MODELS.remove(model)
+                    dead_models.add(model)
                     continue
                 if e.code in (429, 503):
                     print(f"  -> {model} HTTP {e.code}, cooling down 25s...")
@@ -219,9 +249,13 @@ def call_gemini_json(prompt: str) -> list[dict]:
 
 def normalize_item(item: dict, fallback_source: str, fallback_url: str) -> dict | None:
     title = (item.get("title") or "").strip()
-    date_str = (item.get("event_date") or "").strip()[:10]
-    if not title or not re.match(r"^\d{4}-\d{2}-\d{2}$", date_str):
+    date_str = clean_iso_date(item.get("event_date"))
+    if not title or not date_str:
         return None
+
+    end_str = clean_iso_date(item.get("end_date"))
+    if end_str and end_str < date_str:
+        end_str = ""
 
     cat = item.get("category", "Marketing")
     if cat not in VALID_CATEGORIES:
@@ -231,15 +265,14 @@ def normalize_item(item: dict, fallback_source: str, fallback_url: str) -> dict 
     if dist not in TN_DISTRICTS:
         dist = "Statewide (All TN)"
 
-    status = "archived" if date_str < TODAY_IST else "upcoming"
     flow = item.get("flow") or {}
-    return {
+    record = {
         "title": title,
         "event_date": date_str,
         "district": dist,
         "town": (item.get("town") or dist).strip(),
         "category": cat,
-        "status": status,
+        "status": "archived" if (end_str or date_str) < TODAY_IST else "upcoming",
         "summary": (item.get("summary") or title).strip(),
         "demand_signal": (item.get("demand_signal") or "Verified TN MSME Opportunity").strip(),
         "source_name": (item.get("source_name") or fallback_source).strip(),
@@ -252,6 +285,14 @@ def normalize_item(item: dict, fallback_source: str, fallback_url: str) -> dict 
             "how_to_apply": (flow.get("how_to_apply") or "Open official source link").strip(),
         },
     }
+    if end_str:
+        record["end_date"] = end_str
+    if item.get("date_label"):
+        record["date_label"] = str(item["date_label"]).strip()
+    if item.get("id"):
+        record["id"] = str(item["id"]).strip()
+    record["id"] = make_event_id(record)
+    return record
 
 
 def fetch_reclaim_tenders() -> list[dict]:
@@ -262,16 +303,17 @@ def fetch_reclaim_tenders() -> list[dict]:
         out = []
         for t in items:
             title = (t.get("title") or t.get("work_description") or "").strip()
-            closing = (t.get("closing_date") or t.get("submission_end_date") or "")[:10]
-            if not title or not re.match(r"^\d{4}-\d{2}-\d{2}$", closing):
+            closing = clean_iso_date(t.get("closing_date") or t.get("submission_end_date"))
+            if not title or not closing:
                 continue
             dist = (t.get("district") or "Statewide (All TN)").strip()
             if dist not in TN_DISTRICTS:
                 dist = "Statewide (All TN)"
             val = t.get("estimated_value") or t.get("tender_value") or "See tender notice"
-            out.append({
+            rec = {
                 "title": title[:160],
                 "event_date": closing,
+                "end_date": closing,
                 "district": dist,
                 "town": dist,
                 "category": "Tenders",
@@ -287,7 +329,9 @@ def fetch_reclaim_tenders() -> list[dict]:
                     "cost_entry": str(val),
                     "how_to_apply": "Review tender documents and submit bid via official portal before closing date.",
                 },
-            })
+            }
+            rec["id"] = make_event_id(rec)
+            out.append(rec)
         print(f"Fetched {len(out)} live dated tenders from Reclaim API.")
         return out
     except Exception as e:
@@ -306,20 +350,23 @@ def extract_json_ld_allevents(raw_html: str, source_name: str, fallback_url: str
                 if c.get("@type") != "Event":
                     continue
                 name = (c.get("name") or "").strip()
-                sd = (c.get("startDate") or "")[:10]
-                if not name or not re.match(r"^\d{4}-\d{2}-\d{2}$", sd):
+                sd = clean_iso_date(c.get("startDate"))
+                if not name or not sd:
                     continue
+                ed = clean_iso_date(c.get("endDate"))
+                if ed and ed < sd:
+                    ed = ""
                 loc_obj = c.get("location") or {}
                 addr = loc_obj.get("address") or {}
                 city = (addr.get("addressLocality") or "").strip()
                 dist = "Coimbatore" if "coimbatore" in source_name.lower() else ("Chennai" if "chennai" in source_name.lower() else "Statewide (All TN)")
-                out.append({
+                rec = {
                     "title": name,
                     "event_date": sd,
                     "district": dist,
                     "town": city or dist,
                     "category": "Marketing",
-                    "status": "archived" if sd < TODAY_IST else "upcoming",
+                    "status": "archived" if (ed or sd) < TODAY_IST else "upcoming",
                     "summary": (c.get("description") or name)[:240],
                     "demand_signal": "Business Expo / Networking",
                     "source_name": source_name,
@@ -331,7 +378,11 @@ def extract_json_ld_allevents(raw_html: str, source_name: str, fallback_url: str
                         "cost_entry": "Check registration link",
                         "how_to_apply": "Open event page to register or book stall.",
                     },
-                })
+                }
+                if ed:
+                    rec["end_date"] = ed
+                rec["id"] = make_event_id(rec)
+                out.append(rec)
         except Exception:
             continue
     return out
@@ -365,7 +416,7 @@ Valid categories: "Tenders", "Marketing", "Govt Schemes & Subsidies", "Startup",
 Valid districts: {', '.join(TN_DISTRICTS)}.
 Use exact [LINK: url] deep-links from the text for source_url whenever present; otherwise use {site['url']}.
 Return a JSON array of objects with keys:
-title, event_date (YYYY-MM-DD), district, town, category, summary, demand_signal, source_name, source_url,
+title, event_date (YYYY-MM-DD), end_date (YYYY-MM-DD or ""), district, town, category, summary, demand_signal, source_name, source_url,
 flow: {{what, when_where, who, cost_entry, how_to_apply}}.
 
 SOURCE: {site['name']} ({site['url']})
@@ -407,17 +458,46 @@ def extract_rss_events(seen_urls: set[str]) -> tuple[list[dict], set[str]]:
         prompt = f"""Filter and convert these Tamil Nadu news items into MSME events/schemes/tenders ONLY if they represent an actionable MSME expo, camp, subsidy scheme, training, or tender with a clear date (YYYY-MM-DD). Skip generic political news.
 Today's IST date is {TODAY_IST}.
 Valid categories: "Tenders", "Marketing", "Govt Schemes & Subsidies", "Startup", "Investment".
-Return a JSON array with keys: title, event_date, district, town, category, summary, demand_signal, source_name, source_url, flow: {{what, when_where, who, cost_entry, how_to_apply}}.
+Return a JSON array with keys: title, event_date, end_date, district, town, category, summary, demand_signal, source_name, source_url, flow: {{what, when_where, who, cost_entry, how_to_apply}}.
 ITEMS:
 {json.dumps(batch, ensure_ascii=False)}"""
         rows = call_gemini_json(prompt)
+        batch_links = {c["title"].strip().lower(): c["link"] for c in batch if c.get("title")}
+        fallback_link = batch[0]["link"] if batch else ""
         for r in rows:
-            n = normalize_item(r, "TN News RSS", batch[0]["link"])
+            matched_url = batch_links.get((r.get("title") or "").strip().lower()) or fallback_link
+            n = normalize_item(r, "TN News RSS", matched_url)
             if n:
                 results.append(n)
         for b in batch:
             seen_urls.add(b["link"])
     return results, seen_urls
+
+
+def merge_event_record(existing_ev: dict | None, incoming_ev: dict) -> dict:
+    if not existing_ev:
+        merged = dict(incoming_ev)
+        merged["id"] = make_event_id(merged)
+        merged["status"] = compute_effective_status(merged)
+        return merged
+
+    merged = dict(existing_ev)
+    for k, v in incoming_ev.items():
+        if k == "flow" and isinstance(v, dict):
+            base_flow = dict(existing_ev.get("flow") or {})
+            for fk, fv in v.items():
+                if fv:
+                    base_flow[fk] = fv
+            merged["flow"] = base_flow
+        elif v not in (None, ""):
+            merged[k] = v
+
+    if not clean_iso_date(merged.get("end_date")) and clean_iso_date(existing_ev.get("end_date")):
+        merged["end_date"] = clean_iso_date(existing_ev.get("end_date"))
+
+    merged["id"] = str(existing_ev.get("id") or "").strip() or make_event_id(merged)
+    merged["status"] = compute_effective_status(merged)
+    return merged
 
 
 def main():
@@ -426,11 +506,21 @@ def main():
 
     existing = []
     if ARCHIVE_FILE.exists():
-        existing = json.loads(ARCHIVE_FILE.read_text(encoding="utf-8"))
+        try:
+            loaded = json.loads(ARCHIVE_FILE.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                existing = loaded
+        except Exception as e:
+            print(f"Warning: could not parse {ARCHIVE_FILE}: {e}")
 
     seen_urls = set()
     if SEEN_FILE.exists():
-        seen_urls = set(json.loads(SEEN_FILE.read_text(encoding="utf-8")))
+        try:
+            loaded_seen = json.loads(SEEN_FILE.read_text(encoding="utf-8"))
+            if isinstance(loaded_seen, list):
+                seen_urls = set(loaded_seen)
+        except Exception as e:
+            print(f"Warning: could not parse {SEEN_FILE}: {e}")
 
     new_items = []
     new_items.extend(fetch_reclaim_tenders())
@@ -438,20 +528,37 @@ def main():
     rss_items, seen_urls = extract_rss_events(seen_urls)
     new_items.extend(rss_items)
 
-    # Deduplicate by (normalized title, event_date) and auto-flip past dates to archived
+    # Deduplicate by (normalized title, event_date), preserve existing metadata, and auto-flip past dates
     merged = {}
-    for ev in existing + new_items:
-        d = (ev.get("event_date") or "")[:10]
+    for ev in existing:
+        if not isinstance(ev, dict):
+            continue
+        d = clean_iso_date(ev.get("event_date"))
         if not d:
             continue
-        ev["status"] = "archived" if d < TODAY_IST else "upcoming"
         key = (re.sub(r"\W+", "", (ev.get("title") or "").lower())[:70], d)
-        merged[key] = ev
+        merged[key] = merge_event_record(merged.get(key), ev)
+
+    for ev in new_items:
+        if not isinstance(ev, dict):
+            continue
+        d = clean_iso_date(ev.get("event_date"))
+        if not d:
+            continue
+        key = (re.sub(r"\W+", "", (ev.get("title") or "").lower())[:70], d)
+        merged[key] = merge_event_record(merged.get(key), ev)
 
     final_list = sorted(merged.values(), key=lambda x: x.get("event_date", "9999-99-99"))
     ARCHIVE_FILE.write_text(json.dumps(final_list, indent=2, ensure_ascii=False), encoding="utf-8")
     SEEN_FILE.write_text(json.dumps(sorted(seen_urls), indent=2), encoding="utf-8")
-    print(f"Saved {len(final_list)} total MSME events to {ARCHIVE_FILE} (seen cache: {len(seen_urls)} URLs).")
+    upcoming_cnt = sum(1 for x in final_list if x.get("status") == "upcoming")
+    archived_cnt = sum(1 for x in final_list if x.get("status") == "archived")
+    missing_id_cnt = sum(1 for x in final_list if not x.get("id"))
+    print(
+        f"Saved {len(final_list)} total MSME events to {ARCHIVE_FILE} "
+        f"(upcoming: {upcoming_cnt}, archived: {archived_cnt}, missing_id: {missing_id_cnt}, "
+        f"seen cache: {len(seen_urls)} URLs)."
+    )
 
 
 if __name__ == "__main__":
