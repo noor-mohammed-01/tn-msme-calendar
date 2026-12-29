@@ -1,5 +1,21 @@
 # Changelog
 
+## [v2.0.0-beta] - 2026-12-29 (Branch: `feat/radar-v2-ui`)
+### Added
+- **4-Color Flat-Print Design System & Paper Texture:** Implemented `Paper #FFFFFF`, `Air #8FD3FF`, `Plum #3F172D`, and restrained `Coral #F5705A`, with a two-layer uncoated book-paper texture (`280px` warm-stone mottle + `180px` fine pulp grain via `multiply`) across the canvas, cards, Air lead bodies, 4-cell title blocks, View Brief modal, and View all sheet.
+- **38-District Coral Monoline Landmark Strip:** Replaced basic tiles with `All Tamil Nadu` + all `38` districts (including `Krishnagiri`), each rendered as a uniform `52×52` Coral monoline SVG (`viewBox="0 0 64 64"`, `fill="none"`) above the district name only, with hidden scrollbar, `Swipe →` / `நகர்த்துக →` cue, and active Plum state with a `7×7px` Air corner dot.
+- **Card Badges & 4-Cell Title Block Icons:** Added flat Coral scalloped rosette ribbon badges beside Major Notice titles, red lollipop map pins top-right next to district names, red `#A3231C` `Closing in X days` / `Closes today` urgency tags, and uniform 4-cell title blocks with distinct Plum+Air icons (`Source` globe, `Read on` open book, status-aware icon, `Checked by` shield-check).
+- **Framed View Brief Modal & Audio Transcript:** Added `12px` mobile / `24px` desktop outer margin, numbered `1–5` Air square step badges, restored 4-cell title block above the disclaimer, and `manifest.json` Tamil transcript card.
+- **Filter Recovery & Accessibility:** Added active-filter strip with 1-tap `Clear all` / `அனைத்தையும் நீக்கு`, framed zero-results empty state, `aria-live="polite"` status updates, modal/sheet focus move-in and restore, `touch-action: manipulation`, safe-area bottom padding, and `prefers-reduced-motion` fallbacks.
+
+### Changed
+- **Mirrored Air Lead Cards:** Both *Closing within 7 days* and *Major department notices* now highlight their `#1` lead card with the Air `#8FD3FF` upper body and Paper 4-cell title block (consistent across SSR, language toggle, and View all sheet).
+- **Zero-Jump Calendar & Circular Badges:** Rebuilt calendar grid lines with fixed summary (`min-height: 48px`) and uniform cell heights (`58px` mobile / `64px` desktop), replaced square/dot markers with circular `#1E8E4E` count pills (`border-radius: 999px`), and defaulted Explore sorting to today-first.
+- **Refined Tamil Labels & Numbers Strip:** Updated UI labels to natural Tamil (`புதுப்பித்த தேதி`, `நிலுவையில் உள்ளது`, `உறுதிப்படுத்தப்பட்டது`, `படித்துக் காட்டு`, `பொருள் அரசு இணையதளம் அல்ல.`), turned Numbers Strip numerals crisp white (`#FFFFFF`), and added banned-word sanitization on SSR and client renders.
+
+### Fixed
+- **District Count & Select Layout Bugs:** Unified district tile, `<select>`, calendar summary, and list counts under one matching scope, fixed border overlap across `"Select district"`, fixed clipped tile labels (`Chengalpattu`), and verified zero horizontal overflow across `360px`–`1280px` with `npm run build` passing.
+
 ## [v1.2] - 2026-12-16
 ### Added
 - **Compact Card UI Redesign:** Low-cognitive-load 3-column card grid featuring category pills, live IST `TODAY` indicators, lollipop map-pin location icons, and compact cost/source pills (`Details →` modal trigger).
