@@ -1,0 +1,657 @@
+---
+// Desktop-only radar stage component
+// Only displays at >= 1024px
+import { SOUTH_INDIA_PATH, VIEWBOX } from '../data/southIndiaPaths';
+
+const openTenders = 1247;
+const totalEntries = 5432;
+const districtsCount = 38;
+const audioBriefings = 89;
+---
+
+<!-- Desktop Radar Stage - Only visible at >= 1024px -->
+<div class="drs-root" id="drs-page1">
+  <!-- PAGE 1: Coral Hero -->
+  <section class="drs-page1" aria-labelledby="drs-hero-title">
+    <!-- Background with Coral and grain texture -->
+    <div class="drs-bg-coral">
+      <svg class="drs-grain" viewBox="0 0 600 680" preserveAspectRatio="none">
+        <defs>
+          <filter id="grainFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/>
+          </filter>
+          <mask id="grainMask">
+            <rect width="100%" height="100%" fill="url(#grainPattern)"/>
+          </mask>
+          <pattern id="grainPattern" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="#3F172D" opacity="0.15"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" filter="url(#grainFilter)"/>
+      </svg>
+    </div>
+
+    <!-- Transparent Borderless Navbar -->
+    <nav class="drs-navbar">
+      <!-- Left: Radar Logo -->
+      <div class="drs-nav-left">
+        <svg class="drs-radar-logo" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+          <path d="M53.3 26.3 A22 22 0 1 1 37.7 10.7" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="butt"/>
+          <circle cx="32" cy="32" r="6" fill="#FFFFFF"/>
+        </svg>
+        <span class="drs-brand-name">Radar</span>
+      </div>
+
+      <!-- Center: Navigation Links -->
+      <div class="drs-nav-center">
+        <a href="#tenders" class="drs-nav-link">Tenders</a>
+        <a href="#events" class="drs-nav-link">Events</a>
+        <a href="#calendar" class="drs-nav-link">Calendar</a>
+        <a href="#districts" class="drs-nav-link">Districts</a>
+      </div>
+
+      <!-- Right: Tamil Language Toggle -->
+      <button class="drs-lang-toggle" type="button" aria-label="Switch to Tamil">
+        <span class="drs-lang-text">தமிழ்</span>
+      </button>
+    </nav>
+
+    <!-- Navbar Bottom Hairline -->
+    <div class="drs-nav-hairline"></div>
+
+    <!-- South India Coastline Outline -->
+    <div class="drs-coastline-wrapper">
+      <svg class="drs-coastline" viewBox="{VIEWBOX}" preserveAspectRatio="xMidYMid meet">
+        <path d="{SOUTH_INDIA_PATH}" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.38" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="drs-hero-content">
+      <h1 id="drs-hero-title" class="drs-hero-title">
+        Know what's happening around you.
+      </h1>
+      <p class="drs-hero-subtitle">
+        Different MSME events collected, organised and presented in one place, so you don't have to.
+      </p>
+
+      <!-- 4 Staggered Compact Cards -->
+      <div class="drs-cards">
+        <!-- Left Column -->
+        <div class="drs-card-column drs-card-column-left">
+          <div class="drs-card" data-card="tenders">
+            <h3 class="drs-card-title">Tenders</h3>
+            <p class="drs-card-desc">Open work near you, with the last date and how to apply.</p>
+          </div>
+          <div class="drs-card drs-card-staggered-left" data-card="schemes">
+            <h3 class="drs-card-title">Schemes</h3>
+            <p class="drs-card-desc">Who benefits and what to do next.</p>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="drs-card-column drs-card-column-right">
+          <div class="drs-card" data-card="events">
+            <h3 class="drs-card-title">Events</h3>
+            <p class="drs-card-desc">Expos, meets and workshops, place by place.</p>
+          </div>
+          <div class="drs-card drs-card-staggered-right" data-card="calendar">
+            <h3 class="drs-card-title">Calendar</h3>
+            <p class="drs-card-desc">Pick a date and see everything happening that day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: Air Ocean + Map Reveal -->
+  <section class="drs-page2" id="drs-page2" aria-labelledby="drs-page2-title">
+    <!-- Air Ocean Background with Grain -->
+    <div class="drs-bg-air">
+      <svg class="drs-grain" viewBox="0 0 600 680" preserveAspectRatio="none">
+        <defs>
+          <filter id="airGrainFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+          </filter>
+          <mask id="airGrainMask">
+            <rect width="100%" height="100%" fill="url(#airGrainPattern)"/>
+          </mask>
+          <pattern id="airGrainPattern" x="0" y="0" width="3" height="3" patternUnits="userSpaceOnUse">
+            <rect width="3" height="3" fill="#8FD3FF" opacity="0.08"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" filter="url(#airGrainFilter)"/>
+      </svg>
+    </div>
+
+    <!-- Map Stage -->
+    <div class="drs-map-stage">
+      <svg class="drs-map" viewBox="{VIEWBOX}" preserveAspectRatio="xMidYMid meet">
+        <!-- Outer South India Coastline -->
+        <g class="drs-map-coastline">
+          <path d="{SOUTH_INDIA_PATH}" fill="#FFFFFF" stroke="#3F172D" stroke-width="1.1" stroke-opacity="0.82" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Tamil Nadu Districts (inward nerve-draw) -->
+        <g class="drs-districts" id="drs-districts-group">
+          <!-- Districts will be animated with JS -->
+        </g>
+      </svg>
+    </div>
+
+    <!-- 4 Rising Stats -->
+    <div class="drs-stats-row">
+      <div class="drs-stat-item">
+        <span class="drs-stat-value">{openTenders}+</span>
+        <span class="drs-stat-label">Open Tenders</span>
+      </div>
+      <div class="drs-stat-item">
+        <span class="drs-stat-value">{totalEntries}+</span>
+        <span class="drs-stat-label">Total Entries</span>
+      </div>
+      <div class="drs-stat-item">
+        <span class="drs-stat-value">{districtsCount}</span>
+        <span class="drs-stat-label">Districts</span>
+      </div>
+      <div class="drs-stat-item">
+        <span class="drs-stat-value">{audioBriefings}+</span>
+        <span class="drs-stat-label">Tamil Briefs</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Only run if window is >= 1024px
+  if (!window.matchMedia('(min-width: 1024px)').matches) {
+    // Don't execute any code
+  } else {
+
+  // District paths data
+  const districtPaths = {
+    'Chennai': "M 310 280 L 320 270 L 330 280 L 330 320 L 320 330 L 310 320 Z",
+    'Kanchipuram': "M 320 280 L 350 270 L 360 300 L 350 330 L 320 340 L 310 310 Z",
+    'Vellore': "M 280 280 L 310 270 L 320 300 L 310 330 L 280 340 L 270 310 Z",
+    'Thiruvallur': "M 250 280 L 280 270 L 290 300 L 280 330 L 250 340 L 240 310 Z",
+    'Tiruppur': "M 360 300 L 380 290 L 390 320 L 380 350 L 360 360 L 350 330 Z",
+    'Erode': "M 330 320 L 360 310 L 370 340 L 360 370 L 330 380 L 320 350 Z",
+    'Salem': "M 300 340 L 330 330 L 340 360 L 330 390 L 300 400 L 290 370 Z",
+    'Namakkal': "M 320 360 L 350 350 L 360 380 L 350 410 L 320 420 L 310 390 Z",
+    'Dharmapuri': "M 280 350 L 310 340 L 320 370 L 310 400 L 280 410 L 270 380 Z",
+    'Krishnagiri': "M 240 340 L 270 330 L 280 360 L 270 390 L 240 400 L 230 370 Z",
+    'Tiruchirappalli': "M 340 380 L 370 370 L 380 400 L 370 430 L 340 440 L 330 410 Z",
+    'Perambalur': "M 320 400 L 350 390 L 360 420 L 350 450 L 320 460 L 310 430 Z",
+    'Ariyalur': "M 340 420 L 370 410 L 380 440 L 370 470 L 340 480 L 330 450 Z",
+    'Pudukkottai': "M 370 400 L 400 390 L 410 420 L 400 450 L 370 460 L 360 430 Z",
+    'Thanjavur': "M 390 420 L 420 410 L 430 440 L 420 470 L 390 480 L 380 450 Z",
+    'Tiruvarur': "M 420 440 L 450 430 L 460 460 L 450 490 L 420 500 L 410 470 Z",
+    'Thiruvarur': "M 420 440 L 450 430 L 460 460 L 450 490 L 420 500 L 410 470 Z",
+    'Nagapattinam': "M 450 460 L 480 450 L 490 480 L 480 510 L 450 520 L 440 490 Z",
+    'Karaikudi': "M 380 460 L 410 450 L 420 480 L 410 510 L 380 520 L 370 490 Z",
+    'Sivaganga': "M 340 460 L 370 450 L 380 480 L 370 510 L 340 520 L 330 490 Z",
+    'Madurai': "M 380 480 L 410 470 L 420 500 L 410 530 L 380 540 L 370 510 Z",
+    'Ramanathapuram': "M 410 500 L 440 490 L 450 520 L 440 550 L 410 560 L 400 530 Z",
+    'Theni': "M 360 500 L 390 490 L 400 520 L 390 550 L 360 560 L 350 530 Z",
+    'Dindigul': "M 360 500 L 390 490 L 400 520 L 390 550 L 360 560 L 350 530 Z",
+    'Virudhunagar': "M 390 520 L 420 510 L 430 540 L 420 570 L 390 580 L 380 550 Z",
+    'Thoothukudi': "M 430 540 L 460 530 L 470 560 L 460 590 L 430 600 L 420 570 Z",
+    'Tuticorin': "M 430 540 L 460 530 L 470 560 L 460 590 L 430 600 L 420 570 Z",
+    'Kanniyakumari': "M 460 570 L 480 560 L 490 590 L 480 620 L 460 630 L 450 600 Z",
+    'Coimbatore': "M 380 340 L 410 330 L 420 360 L 410 390 L 380 400 L 370 370 Z",
+    'Erode': "M 330 320 L 360 310 L 370 340 L 360 370 L 330 380 L 320 350 Z",
+    'Tirupathur': "M 280 320 L 310 310 L 320 340 L 310 370 L 280 380 L 270 350 Z",
+    'Tirunelveli': "M 400 560 L 430 550 L 440 580 L 430 610 L 400 620 L 390 590 Z",
+    'Kanyakumari': "M 460 570 L 480 560 L 490 590 L 480 620 L 460 630 L 450 600 Z",
+    'The Nilgiris': "M 320 300 L 350 290 L 360 320 L 350 350 L 320 360 L 310 330 Z",
+  };
+
+  // Populate district paths in SVG
+  const districtsGroup = document.getElementById('drs-districts-group');
+  Object.entries(districtPaths).forEach(([name, path]) => {
+    const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pathEl.setAttribute('d', path);
+    pathEl.setAttribute('fill', 'none');
+    pathEl.setAttribute('stroke', '#3F172D');
+    pathEl.setAttribute('stroke-width', '1.2');
+    pathEl.setAttribute('stroke-opacity', '0.82');
+    pathEl.setAttribute('stroke-linecap', 'round');
+    pathEl.setAttribute('stroke-linejoin', 'round');
+    pathEl.setAttribute('class', 'drs-district-path');
+    pathEl.setAttribute('data-district-name', name);
+    districtsGroup.appendChild(pathEl);
+  });
+
+  // Coastline transfer animation
+  const page1 = document.getElementById('drs-page1');
+  const page2 = document.getElementById('drs-page2');
+  const coastline = document.querySelector('.drs-map-coastline path');
+  const page2Coastline = document.querySelector('.drs-page2 .drs-coastline path');
+
+  // Intersection Observer for page 2
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Coastline transfer
+        coastline.style.transition = 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 650ms cubic-bezier(0.22, 1, 0.36, 1)';
+        coastline.style.transform = 'translateY(-48px)';
+        coastline.style.opacity = '0.45';
+
+        // Page 2 coastline appears
+        page2Coastline.style.transition = 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 650ms cubic-bezier(0.22, 1, 0.36, 1)';
+        page2Coastline.style.transform = 'translateY(0)';
+        page2Coastline.style.opacity = '1';
+
+        // Start district animation
+        startDistrictAnimation();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  if (page2) {
+    observer.observe(page2);
+  }
+
+  // District inward nerve-draw animation
+  function startDistrictAnimation() {
+    const districtPaths = document.querySelectorAll('.drs-district-path');
+    const stats = document.querySelectorAll('.drs-stat-value');
+
+    districtPaths.forEach((path, index) => {
+      const length = path.getTotalLength();
+      path.style.strokeDasharray = length;
+      path.style.strokeDashoffset = length;
+      path.style.transition = 'stroke-dashoffset 2000ms cubic-bezier(0.22, 1, 0.36, 1)';
+
+      // Stagger animation
+      setTimeout(() => {
+        path.style.strokeDashoffset = '0';
+      }, index * 50);
+    });
+
+    // Stats roll-up animation
+    stats.forEach((stat, index) => {
+      const target = parseInt(stat.textContent);
+      let current = 0;
+      const duration = 2200;
+      const startTime = performance.now();
+
+      function animate(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeProgress = 1 - Math.pow(1 - progress, 3);
+
+        current = Math.floor(target * easeProgress);
+        stat.textContent = current + '+';
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        }
+      }
+
+      setTimeout(() => {
+        requestAnimationFrame(animate);
+      }, index * 50);
+    });
+  }
+
+  // Card interactions
+  document.querySelectorAll('.drs-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const cardType = card.getAttribute('data-card');
+      if (cardType === 'tenders') {
+        document.querySelector('.radar-tab[data-radar-tab="tenders"]')?.click();
+      } else if (cardType === 'events') {
+        document.querySelector('.radar-tab[data-radar-tab="events"]')?.click();
+      } else if (cardType === 'calendar') {
+        document.querySelector('.radar-tab[data-radar-tab="calendar"]')?.click();
+      }
+      window.scrollTo({ top: document.querySelector('.radar-tabs').offsetTop - 20, behavior: 'smooth' });
+    });
+  });
+
+  // Language toggle
+  document.querySelector('.drs-lang-toggle')?.addEventListener('click', () => {
+    const langToggle = document.querySelector('[data-lang-pick]');
+    if (langToggle) {
+      langToggle.click();
+    }
+  });
+
+  // Reduced motion support
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const districtPaths = document.querySelectorAll('.drs-district-path');
+    districtPaths.forEach(path => {
+      path.style.transition = 'none';
+      path.style.strokeDasharray = path.getTotalLength();
+      path.style.strokeDashoffset = '0';
+    });
+
+    const stats = document.querySelectorAll('.drs-stat-value');
+    stats.forEach(stat => {
+      stat.style.transition = 'none';
+    });
+  }
+  }
+</script>
+
+<style is:global>
+  /* Desktop Radar Stage - Only visible at >= 1024px */
+  .drs-root {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .drs-root {
+      display: block;
+    }
+  }
+
+  /* Page 1: Coral Hero */
+  .drs-page1 {
+    position: relative;
+    min-height: 100vh;
+    background: #F5705A;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .drs-bg-coral {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .drs-grain {
+    width: 100%;
+    height: 100%;
+    opacity: 0.4;
+  }
+
+  /* Navbar */
+  .drs-navbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    gap: 24px;
+  }
+
+  .drs-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .drs-radar-logo {
+    flex-shrink: 0;
+  }
+
+  .drs-brand-name {
+    font-family: 'Anek Latin', 'Anek Tamil', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+  }
+
+  .drs-nav-center {
+    display: flex;
+    gap: 24px;
+  }
+
+  .drs-nav-link {
+    font-family: 'Anek Latin', 'Anek Tamil', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #FFFFFF;
+    text-decoration: none;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+
+  .drs-nav-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  .drs-lang-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.32);
+    background: transparent;
+    color: #FFFFFF;
+    font-family: 'Anek Latin', 'Anek Tamil', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .drs-lang-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .drs-nav-hairline {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 64px);
+    height: 1px;
+    background: rgba(255, 255, 255, 0.32);
+  }
+
+  /* Coastline */
+  .drs-coastline-wrapper {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 680px;
+    z-index: 1;
+  }
+
+  .drs-coastline {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Hero Content */
+  .drs-hero-content {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 32px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .drs-hero-title {
+    font-family: 'Anek Latin', 'Anek Tamil', sans-serif;
+    font-size: clamp(40px, 4.4vw, 60px);
+    font-weight: 700;
+    line-height: 1.08;
+    color: #FFFFFF;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px 0;
+    text-align: center;
+  }
+
+  .drs-hero-subtitle {
+    font-size: clamp(17px, 1.8vw, 19px);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92);
+    text-align: center;
+    max-width: 44ch;
+    margin: 0 auto;
+  }
+
+  /* Cards */
+  .drs-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .drs-card-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .drs-card-column-left {
+    padding-left: 16px;
+  }
+
+  .drs-card-column-right {
+    padding-right: 16px;
+  }
+
+  .drs-card {
+    background: #3F172D;
+    color: #FFFFFF;
+    padding: 20px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0;
+    box-shadow: 0 12px 28px rgba(30, 8, 20, 0.28);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .drs-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(30, 8, 20, 0.36);
+  }
+
+  .drs-card-staggered-left {
+    margin-left: 36px;
+  }
+
+  .drs-card-staggered-right {
+    margin-right: 36px;
+  }
+
+  .drs-card-title {
+    font-family: 'Anek Latin', 'Anek Tamil', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.01em;
+  }
+
+  .drs-card-desc {
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+  }
+
+  /* Page 2: Air Ocean */
+  .drs-page2 {
+    position: relative;
+    min-height: 92vh;
+    background: #8FD3FF;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .drs-bg-air {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .drs-map-stage {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+  }
+
+  .drs-map {
+    width: 600px;
+    height: 680px;
+  }
+
+  .drs-map-coastline {
+    opacity: 0;
+    transform: translateY(-48px);
+  }
+
+  .drs-district-path {
+    opacity: 0;
+  }
+
+  .drs-stats-row {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.5);
+    border-top: 1px solid rgba(63, 23, 45, 0.2);
+  }
+
+  .drs-stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .drs-stat-value {
+    font-family: 'Anek Latin', 'Anek Tamil', sans-serif;
+    font-size: clamp(34px, 3.6vw, 52px);
+    font-weight: 700;
+    line-height: 1;
+    color: #FFFFFF;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 8px;
+  }
+
+  .drs-stat-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(63, 23, 45, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .drs-coastline,
+    .drs-district-path,
+    .drs-stat-value {
+      transition: none !important;
+    }
+
+    .drs-coastline,
+    .drs-page2 .drs-coastline {
+      opacity: 1;
+      transform: none;
+    }
+
+    .drs-district-path {
+      opacity: 1;
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>
