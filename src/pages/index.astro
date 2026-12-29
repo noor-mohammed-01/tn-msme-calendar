@@ -1945,6 +1945,22 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
       }
       .radar-tab:first-child { border-left: 0; }
+      /* Sliding Coral tab underline */
+      .radar-tab::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2.5px;
+        background: var(--coral);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 180ms var(--ease-editorial);
+      }
+      .radar-tab.is-active::after {
+        transform: scaleX(1);
+      }
       .radar-tab.is-active {
         background: var(--paper);
         background: color-mix(in srgb, var(--coral) 14%, var(--paper));
@@ -2078,18 +2094,11 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         border: 0;
       }
       .tender-filter-row .select-cell select, .events-filter-row .select-cell select { padding-left: 14px; padding-right: 32px; }
-      .tender-filter-row .search-row input, .events-filter-row .search-row input { padding-left: 14px; padding-right: 10px; }
+      .tender-filter-row .search-row input, .events-filter-row .search-row input { padding-left: 43px; padding-right: 10px; }
       .tender-filter-row .search-row > svg, .events-filter-row .search-row > svg { left: 14px; width: 20px; height: 20px; }
       .tender-filter-row .select-cell > svg, .events-filter-row .select-cell > svg { width: 18px; height: 18px; right: 8px; }
-      /* Editorial focus choreography */
-      .tender-filter-row .select-cell:focus-within, .events-filter-row .select-cell:focus-within,
-      .tender-filter-row .search-row:focus-within, .events-filter-row .search-row:focus-within {
-        border-color: var(--coral);
-      }
-      .tender-filter-row .select-cell:focus-within::after,
-      .events-filter-row .select-cell:focus-within::after,
-      .tender-filter-row .search-row:focus-within::after,
-      .events-filter-row .search-row:focus-within::after {
+      /* Base focus states */
+      .select-cell::after, .search-row::after {
         content: '';
         position: absolute;
         bottom: 0;
@@ -2101,23 +2110,24 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         transform-origin: left;
         transition: transform 240ms var(--ease-editorial);
       }
-      .tender-filter-row .select-cell:focus-within::after,
-      .events-filter-row .select-cell:focus-within::after {
-        transform-origin: left;
+      .select-cell:focus-within::after {
+        transform: scaleX(1);
       }
-      .tender-filter-row .search-row:focus-within::after,
-      .events-filter-row .search-row:focus-within::after {
-        transform-origin: left;
+      .search-row:focus-within::after {
+        transform: scaleX(1);
       }
-      .tender-filter-row .select-cell:focus-within > svg,
-      .events-filter-row .select-cell:focus-within > svg {
-        transform: rotate(180deg);
+      /* SVG transitions */
+      .select-cell > svg {
         transition: transform 200ms var(--ease-editorial);
       }
-      .tender-filter-row .search-row:focus-within > svg,
-      .events-filter-row .search-row:focus-within > svg {
-        opacity: 0.7;
+      .search-row > svg {
         transition: opacity 200ms var(--ease-editorial);
+      }
+      .select-cell:focus-within > svg {
+        transform: rotate(180deg);
+      }
+      .search-row:focus-within > svg {
+        opacity: 0.7;
       }
 
       /* Compact cards + 3-line display title */
