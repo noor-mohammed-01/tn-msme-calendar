@@ -97,6 +97,11 @@ for (const file of audioFiles) {
   const ext = match[2].toLowerCase();
   if (ext === 'mp3' || !audioExtById[id]) audioExtById[id] = ext;
 }
+if (Object.keys(audioExtById).length === 0) {
+  for (const id of Object.keys(manifestEntries)) {
+    if (/^[0-9a-f]{12}$/i.test(id)) audioExtById[id.toLowerCase()] = 'mp3';
+  }
+}
 const audioTranscripts = {};
 for (const [id, entry] of Object.entries(manifestEntries)) {
   if (entry && entry.script) audioTranscripts[id] = sanitizeCopy(entry.script);
@@ -2074,7 +2079,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         }
         function audioUrlFor(id) {
           var ext = id ? DATA.audioExt[id] : '';
-          return ext ? '/audio/' + id + '.' + ext : '';
+          return ext ? 'https://tn-msme-audio.noor-01.workers.dev/' + id + '.' + ext : '';
         }
         function titleBlockInline(ev, status, extraClass) {
           var domain = domainOf(ev);
