@@ -534,6 +534,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             </button>
             <button type="button" class="radar-tab" data-radar-tab="calendar" role="tab" aria-selected="false">
               <span data-i18n="tabCalendar">Calendar</span>
+              <span class="radar-tab-count">{eventsData.length.toLocaleString('en-IN')}</span>
             </button>
           </nav>
 
@@ -541,23 +542,21 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             <section class="content-section panel-section" aria-labelledby="tendersTitle">
               <h2 id="tendersTitle" class="sr-only" data-i18n="tendersHeading">Tenders</h2>
               <div class="tender-toolbar">
-                <div class="toolbar-top">
-                  <div class="tender-pills" role="group" aria-label="Tender status">
-                    <button type="button" class="tender-pill is-active" data-tender-mode="open" aria-pressed="true">
-                      <span data-i18n="tenderPillOpen">Open</span>
-                      <span class="tender-pill-count">{tenderUpcomingCount.toLocaleString('en-IN')}</span>
-                    </button>
-                    <button type="button" class="tender-pill" data-tender-mode="closing" aria-pressed="false">
-                      <span data-i18n="tenderPillClosing">Closing 7d</span>
-                      <span class="tender-pill-count">{tenderClosingCount.toLocaleString('en-IN')}</span>
-                    </button>
-                    <button type="button" class="tender-pill" data-tender-mode="archived" aria-pressed="false">
-                      <span data-i18n="tenderPillArchived">Archived</span>
-                      <span class="tender-pill-count">{tenderArchivedCount.toLocaleString('en-IN')}</span>
-                    </button>
-                  </div>
-                  <p class="toolbar-result" id="tenderCount" data-tender-result>Showing {tenderUpcomingCount.toLocaleString('en-IN')} tenders</p>
+                <div class="tender-pills" role="group" aria-label="Tender status">
+                  <button type="button" class="tender-pill is-active" data-tender-mode="open" aria-pressed="true">
+                    <span data-i18n="tenderPillOpen">Open</span>
+                    <span class="tender-pill-count">{tenderUpcomingCount.toLocaleString('en-IN')}</span>
+                  </button>
+                  <button type="button" class="tender-pill" data-tender-mode="closing" aria-pressed="false">
+                    <span data-i18n="tenderPillClosing">Closing 7d</span>
+                    <span class="tender-pill-count">{tenderClosingCount.toLocaleString('en-IN')}</span>
+                  </button>
+                  <button type="button" class="tender-pill" data-tender-mode="archived" aria-pressed="false">
+                    <span data-i18n="tenderPillArchived">Archived</span>
+                    <span class="tender-pill-count">{tenderArchivedCount.toLocaleString('en-IN')}</span>
+                  </button>
                 </div>
+                <p class="toolbar-result" id="tenderCount" data-tender-result>Showing {tenderUpcomingCount.toLocaleString('en-IN')} tenders</p>
                 <div class="tender-filter-row">
                   <div class="select-cell">
                     <select id="tenderDistrict" aria-label="Tender district filter" data-i18n-aria="selectDistrictLabel">
@@ -586,17 +585,15 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             <section class="content-section panel-section" id="events-hub" aria-labelledby="eventsTitle">
               <h2 id="eventsTitle" class="sr-only" data-i18n="tabEvents">Events</h2>
               <div class="events-toolbar">
-                <div class="toolbar-top">
-                  <div class="events-pills" role="group" aria-label="Event categories">
-                    <button type="button" class="event-pill is-active" data-events-cat="all" aria-pressed="true"><span data-i18n="eventPillAll">All</span></button>
-                    <button type="button" class="event-pill" data-events-cat="schemes" aria-pressed="false"><span data-i18n="eventPillSchemes">Schemes</span></button>
-                    <button type="button" class="event-pill" data-events-cat="expos" aria-pressed="false"><span data-i18n="eventPillExpos">Expos</span></button>
-                    <button type="button" class="event-pill" data-events-cat="startup" aria-pressed="false"><span data-i18n="eventPillStartup">Startup</span></button>
-                    <button type="button" class="event-pill" data-events-cat="investment" aria-pressed="false"><span data-i18n="eventPillInvestment">Investment</span></button>
-                    <button type="button" class="event-pill" data-events-cat="notices" aria-pressed="false"><span data-i18n="eventPillNotices">Notices</span></button>
-                  </div>
-                  <p class="toolbar-result" id="eventsCount" data-events-result>Showing {nonTenderCount.toLocaleString('en-IN')} events</p>
+                <div class="events-pills" role="group" aria-label="Event categories">
+                  <button type="button" class="event-pill is-active" data-events-cat="all" aria-pressed="true"><span data-i18n="eventPillAll">All</span></button>
+                  <button type="button" class="event-pill" data-events-cat="schemes" aria-pressed="false"><span data-i18n="eventPillSchemes">Schemes</span></button>
+                  <button type="button" class="event-pill" data-events-cat="expos" aria-pressed="false"><span data-i18n="eventPillExpos">Expos</span></button>
+                  <button type="button" class="event-pill" data-events-cat="startup" aria-pressed="false"><span data-i18n="eventPillStartup">Startup</span></button>
+                  <button type="button" class="event-pill" data-events-cat="investment" aria-pressed="false"><span data-i18n="eventPillInvestment">Investment</span></button>
+                  <button type="button" class="event-pill" data-events-cat="notices" aria-pressed="false"><span data-i18n="eventPillNotices">Notices</span></button>
                 </div>
+                <p class="toolbar-result" id="eventsCount" data-events-result>Showing {nonTenderCount.toLocaleString('en-IN')} events</p>
                 <div class="events-filter-row" id="eventsFilterRow">
                   <div class="select-cell">
                     <select id="eventsDistrict" aria-label="Event district filter" data-i18n-aria="selectDistrictLabel">
@@ -1872,6 +1869,10 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         }
       }
     /* v2.2 Tender/Events/Calendar radar: compact mobile-first, smooth scroll, staggered cards. */
+      /* Editorial easing curve */
+      :root {
+        --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      }
       .radar-panel[hidden] { display: none !important; }
       .tabs-sentinel { height: 1px; }
       .hero-copy-cell { padding: 14px 16px; gap: 6px; }
@@ -1933,6 +1934,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         line-height: 1.1;
         white-space: nowrap;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 4px;
@@ -1949,23 +1951,51 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         color: var(--plum);
         border-bottom-color: var(--coral);
       }
-      html[lang='ta'] .radar-tab { font-family: 'Anek Tamil', 'Anek Latin', sans-serif; font-size: 12px; gap: 3px; padding: 0 3px; }
       .radar-tab-count {
         flex: none;
         font-size: 10.5px;
         font-weight: 700;
-        line-height: 1.35;
-        padding: 1px 5px;
+        line-height: 1.2;
+        padding: 2px 7px;
         border-radius: 999px;
         background: var(--air);
         color: var(--plum);
         font-variant-numeric: tabular-nums;
       }
       .radar-tab.is-active .radar-tab-count { background: var(--coral); color: var(--plum); }
+      /* Mobile tab layout: stacked label + badge on narrow screens */
+      @media (max-width: 640px) {
+        .radar-tab {
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 4px;
+          padding: 10px 6px;
+          min-height: 60px;
+          font-size: clamp(12px, 3.4vw, 13.5px);
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          overflow: hidden;
+          max-width: 100%;
+        }
+        .radar-tab-count {
+          padding: 2px 7px;
+          line-height: 1.2;
+          font-size: 10px;
+        }
+      }
+      html[lang='ta'] .radar-tab { font-family: 'Anek Tamil', 'Anek Latin', sans-serif; font-size: 12px; gap: 3px; padding: 0 3px; }
+      html[lang='ta'] .radar-tab-count { font-size: 10px; }
       .radar-panel:not([hidden]) { animation: panelIn 220ms var(--ease-out) both; }
       @keyframes panelIn {
         from { opacity: 0; transform: translate3d(0, 6px, 0); }
         to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      /* Content reveal on tab/filter switch */
+      .radar-panel { opacity: 1; transform: none; transition: opacity 260ms var(--ease-editorial), transform 260ms var(--ease-editorial); }
+      .radar-panel.is-fading {
+        opacity: 0;
+        transform: translateY(6px);
       }
       .radar-panel > .content-section { margin-top: 10px; }
 
@@ -1981,17 +2011,19 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         background: var(--paper);
         min-width: 0;
       }
-      .toolbar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-      .toolbar-result { margin: 0; flex: none; font-size: 12px; line-height: 1.25; font-weight: 600; color: var(--plum); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .toolbar-result { margin: 0; flex: none; font-size: 12px; line-height: 1.25; font-weight: 600; color: var(--plum); white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 1; transition: opacity 180ms var(--ease-editorial), transform 180ms var(--ease-editorial); }
+      .toolbar-result.is-pulse {
+        opacity: 0.4;
+        transform: translateY(3px);
+      }
       .tender-pills, .events-pills {
         display: flex;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
-        flex: 1 1 auto;
+        gap: 8px;
+        width: 100%;
         min-width: 0;
-        overflow-x: auto;
-        padding: 1px 1px 3px;
+        padding: 12px 12px 8px;
         scrollbar-width: none;
         -ms-overflow-style: none;
         -webkit-overflow-scrolling: touch;
@@ -2015,32 +2047,78 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         align-items: center;
         gap: 5px;
         touch-action: manipulation;
-        transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+        transition: background-color 200ms var(--ease-editorial), color 200ms var(--ease-editorial), border-color 200ms var(--ease-editorial), transform 90ms ease;
       }
       html[lang='ta'] .tender-pill, html[lang='ta'] .event-pill { font-family: 'Anek Tamil', 'Anek Latin', sans-serif; }
       .tender-pill.is-active, .event-pill.is-active { background: var(--plum); color: var(--paper); }
       .tender-pill[data-tender-mode="closing"].is-active { background: var(--closed); border-color: var(--closed); color: var(--paper); }
       .tender-pill-count { font-variant-numeric: tabular-nums; opacity: 0.85; }
+      /* Editorial motion: filter pill interactions */
+      .tender-pill:active, .event-pill:active {
+        transform: scale(0.97);
+      }
+      @media (hover: hover) {
+        .tender-pill:hover, .event-pill:hover { transform: translateY(-1px); }
+      }
       .tender-filter-row, .events-filter-row { display: grid; grid-template-columns: 1fr; gap: 8px; min-width: 0; }
       .tender-filter-row .select-cell, .events-filter-row .select-cell,
       .tender-filter-row .search-row, .events-filter-row .search-row { 
-        min-height: 40px; 
-        height: 40px;
+        min-height: 48px; 
+        height: 48px;
         border: 1.5px solid var(--plum);
+        position: relative;
       }
       .tender-filter-row .select-cell select, .events-filter-row .select-cell select,
       .tender-filter-row .search-row input, .events-filter-row .search-row input {
-        min-height: 40px;
-        height: 40px;
+        min-height: 48px;
+        height: 48px;
         padding-top: 4px;
         padding-bottom: 4px;
         font-size: 14px;
         border: 0;
       }
-      .tender-filter-row .select-cell select, .events-filter-row .select-cell select { padding-left: 10px; padding-right: 32px; }
-      .tender-filter-row .search-row input, .events-filter-row .search-row input { padding-left: 38px; padding-right: 10px; }
-      .tender-filter-row .search-row > svg, .events-filter-row .search-row > svg { left: 9px; width: 20px; height: 20px; }
+      .tender-filter-row .select-cell select, .events-filter-row .select-cell select { padding-left: 14px; padding-right: 32px; }
+      .tender-filter-row .search-row input, .events-filter-row .search-row input { padding-left: 14px; padding-right: 10px; }
+      .tender-filter-row .search-row > svg, .events-filter-row .search-row > svg { left: 14px; width: 20px; height: 20px; }
       .tender-filter-row .select-cell > svg, .events-filter-row .select-cell > svg { width: 18px; height: 18px; right: 8px; }
+      /* Editorial focus choreography */
+      .tender-filter-row .select-cell:focus-within, .events-filter-row .select-cell:focus-within,
+      .tender-filter-row .search-row:focus-within, .events-filter-row .search-row:focus-within {
+        border-color: var(--coral);
+      }
+      .tender-filter-row .select-cell:focus-within::after,
+      .events-filter-row .select-cell:focus-within::after,
+      .tender-filter-row .search-row:focus-within::after,
+      .events-filter-row .search-row:focus-within::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--coral);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 240ms var(--ease-editorial);
+      }
+      .tender-filter-row .select-cell:focus-within::after,
+      .events-filter-row .select-cell:focus-within::after {
+        transform-origin: left;
+      }
+      .tender-filter-row .search-row:focus-within::after,
+      .events-filter-row .search-row:focus-within::after {
+        transform-origin: left;
+      }
+      .tender-filter-row .select-cell:focus-within > svg,
+      .events-filter-row .select-cell:focus-within > svg {
+        transform: rotate(180deg);
+        transition: transform 200ms var(--ease-editorial);
+      }
+      .tender-filter-row .search-row:focus-within > svg,
+      .events-filter-row .search-row:focus-within > svg {
+        opacity: 0.7;
+        transition: opacity 200ms var(--ease-editorial);
+      }
 
       /* Compact cards + 3-line display title */
       .event-grid { gap: 10px; padding: 10px; }
@@ -2974,7 +3052,16 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             }).join('');
             tenderList.hidden = list.length === 0;
             if (tenderEmpty) tenderEmpty.hidden = list.length !== 0;
-            if (tenderCount) tenderCount.textContent = T().showingTenders(list.length);
+            if (tenderCount) {
+              var oldText = tenderCount.textContent;
+              tenderCount.textContent = T().showingTenders(list.length);
+              if (oldText !== tenderCount.textContent) {
+                tenderCount.classList.add('is-pulse');
+                setTimeout(function () {
+                  tenderCount.classList.remove('is-pulse');
+                }, 180);
+              }
+            }
             if (tenderMore) {
               var left = list.length - shown.length;
               tenderMore.hidden = left <= 0;
@@ -2997,7 +3084,16 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
               pillBtns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
             }
             syncTenderDistrictOptions();
-            renderTenderHub();
+            var targetPanel = document.getElementById('tenders-hub');
+            if (targetPanel) {
+              targetPanel.classList.add('is-fading');
+              setTimeout(function () {
+                renderTenderHub();
+                targetPanel.classList.remove('is-fading');
+              }, 260);
+            } else {
+              renderTenderHub();
+            }
           }
           function setRadarTab(tab, scrollInto) {
             var valid = (tab === 'events' || tab === 'calendar') ? tab : 'tenders';
@@ -3007,7 +3103,21 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
               tabBtns[i].setAttribute('aria-selected', active ? 'true' : 'false');
             }
             for (var j = 0; j < tabPanels.length; j++) {
-              tabPanels[j].hidden = tabPanels[j].getAttribute('data-tab-panel') !== valid;
+              var panel = tabPanels[j];
+              if (panel.getAttribute('data-tab-panel') !== valid) {
+                panel.hidden = true;
+                panel.classList.remove('is-fading');
+              }
+            }
+            var targetPanel = document.querySelector('[data-tab-panel="' + valid + '"]');
+            if (targetPanel) {
+              targetPanel.classList.add('is-fading');
+              setTimeout(function () {
+                targetPanel.hidden = false;
+                setTimeout(function () {
+                  targetPanel.classList.remove('is-fading');
+                }, 260);
+              }, 0);
             }
             if (scrollInto && tabsNav.getBoundingClientRect().top < 0) {
               var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3045,14 +3155,32 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             tenderDistrict.addEventListener('change', function () {
               tenderState.district = this.value || '';
               tenderState.page = 1;
-              renderTenderHub();
+              var targetPanel = document.getElementById('tenders-hub');
+              if (targetPanel) {
+                targetPanel.classList.add('is-fading');
+                setTimeout(function () {
+                  renderTenderHub();
+                  targetPanel.classList.remove('is-fading');
+                }, 260);
+              } else {
+                renderTenderHub();
+              }
             });
           }
           if (tenderSearch) {
             tenderSearch.addEventListener('input', function () {
               tenderState.query = this.value || '';
               tenderState.page = 1;
-              renderTenderHub();
+              var targetPanel = document.getElementById('tenders-hub');
+              if (targetPanel) {
+                targetPanel.classList.add('is-fading');
+                setTimeout(function () {
+                  renderTenderHub();
+                  targetPanel.classList.remove('is-fading');
+                }, 260);
+              } else {
+                renderTenderHub();
+              }
             });
           }
           if (tenderMore) {
@@ -3220,7 +3348,16 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             }).join('');
             eventsList.hidden = list.length === 0;
             if (eventsEmpty) eventsEmpty.hidden = list.length !== 0;
-            if (eventsCount) eventsCount.textContent = dict.showingEvents(list.length);
+            if (eventsCount) {
+              var oldText = eventsCount.textContent;
+              eventsCount.textContent = dict.showingEvents(list.length);
+              if (oldText !== eventsCount.textContent) {
+                eventsCount.classList.add('is-pulse');
+                setTimeout(function () {
+                  eventsCount.classList.remove('is-pulse');
+                }, 180);
+              }
+            }
             if (eventsMore) {
               var left = list.length - shown.length;
               eventsMore.hidden = left <= 0;
@@ -3244,7 +3381,16 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
               catBtns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
             }
             syncEventsDistrictOptions();
-            renderEventsHub();
+            var targetPanel = document.getElementById('panel-events');
+            if (targetPanel) {
+              targetPanel.classList.add('is-fading');
+              setTimeout(function () {
+                renderEventsHub();
+                targetPanel.classList.remove('is-fading');
+              }, 260);
+            } else {
+              renderEventsHub();
+            }
           }
           radarSetEventsCat = setEventsCat;
           for (var c = 0; c < catBtns.length; c++) {
@@ -3256,14 +3402,32 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             eventsDistrict.addEventListener('change', function () {
               eventsState.district = this.value || '';
               eventsState.page = 1;
-              renderEventsHub();
+              var targetPanel = document.getElementById('panel-events');
+              if (targetPanel) {
+                targetPanel.classList.add('is-fading');
+                setTimeout(function () {
+                  renderEventsHub();
+                  targetPanel.classList.remove('is-fading');
+                }, 260);
+              } else {
+                renderEventsHub();
+              }
             });
           }
           if (eventsSearch) {
             eventsSearch.addEventListener('input', function () {
               eventsState.query = this.value || '';
               eventsState.page = 1;
-              renderEventsHub();
+              var targetPanel = document.getElementById('panel-events');
+              if (targetPanel) {
+                targetPanel.classList.add('is-fading');
+                setTimeout(function () {
+                  renderEventsHub();
+                  targetPanel.classList.remove('is-fading');
+                }, 260);
+              } else {
+                renderEventsHub();
+              }
             });
           }
           if (eventsMore) {
