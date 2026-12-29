@@ -1864,7 +1864,8 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           transform: none;
         }
         .menu-drawer:not([hidden]), .detail-drawer, .section-view-sheet,
-        .calendar-grid.is-settling .cal-cell, .explore-list.is-settling .event-cell {
+        .calendar-grid.is-settling .cal-cell, .explore-list.is-settling .event-cell,
+        .radar-panel:not([hidden]) {
           animation: none;
         }
       }
@@ -1914,7 +1915,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         position: sticky;
         top: 0;
         z-index: 60;
-        box-shadow: none;
+        box-shadow: 0 2px 0 rgba(63, 23, 45, 0.08);
         transition: box-shadow 180ms var(--ease-out);
       }
       .radar-tabs.is-stuck { box-shadow: 0 6px 16px rgba(63, 23, 45, 0.18); }
@@ -2002,17 +2003,14 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       }
       html[lang='ta'] .radar-tab { font-family: 'Anek Tamil', 'Anek Latin', sans-serif; font-size: 12px; gap: 3px; padding: 0 3px; }
       html[lang='ta'] .radar-tab-count { font-size: 10px; }
-      .radar-panel:not([hidden]) { animation: panelIn 220ms var(--ease-out) both; }
-      @keyframes panelIn {
-        from { opacity: 0; transform: translate3d(0, 6px, 0); }
-        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      @keyframes panelSettle {
+        from { opacity: 0.88; transform: translateY(3px); }
+        to { opacity: 1; transform: translateY(0); }
       }
-      /* Content reveal on tab/filter switch */
-      .radar-panel { opacity: 1; transform: none; transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
-      .radar-panel.is-fading {
-        opacity: 0;
-        transform: translateY(4px);
+      .radar-panel:not([hidden]) {
+        animation: panelSettle 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
+      .radar-panel > .content-section { margin-top: 10px; }
       .radar-panel > .content-section { margin-top: 10px; }
 
       /* Compact toolbars */
@@ -2027,40 +2025,79 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         background: var(--paper);
         min-width: 0;
       }
-      .toolbar-result { margin: 0; flex: none; font-size: 11px; line-height: 1.15; font-weight: 600; color: var(--plum); white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 1; transition: opacity 180ms var(--ease-editorial), transform 180ms var(--ease-editorial); }
+      .toolbar-result {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 8px 14px;
+        font-size: 12px;
+        line-height: 1.3;
+        font-weight: 600;
+        color: #3F172D;
+        background: #FAF7F8;
+        border-top: 1.5px solid #3F172D;
+        border-inline: 0;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        opacity: 1;
+      }
       .toolbar-result.is-pulse {
         opacity: 0.4;
         transform: translateY(3px);
       }
-      .tender-pills, .events-pills {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-        width: 100%;
-        min-width: 0;
-        padding: 12px 12px 8px;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        -webkit-overflow-scrolling: touch;
+      @media (max-width: 640px) {
+        .tender-pills, .events-pills {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 6px;
+          width: 100%;
+          padding: 10px 12px;
+          box-sizing: border-box;
+        }
+        .tender-pill, .event-pill {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          width: 100%;
+          min-width: 0;
+          min-height: 48px;
+          padding: 6px 4px;
+          white-space: nowrap;
+          font-size: clamp(11px, 3vw, 12px);
+          line-height: 1.2;
+          box-sizing: border-box;
+        }
+      }
+      @media (min-width: 641px) {
+        .tender-pills, .events-pills {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 8px;
+          padding: 10px 14px;
+        }
+        .tender-pill, .event-pill {
+          display: inline-flex;
+          flex-direction: row;
+          align-items: center;
+          gap: 6px;
+        }
       }
       .tender-pills::-webkit-scrollbar, .events-pills::-webkit-scrollbar { display: none; }
       .tender-pill, .event-pill {
         appearance: none;
-        flex: 0 0 auto;
         background: var(--paper);
         color: var(--plum);
         border: 1.5px solid var(--plum);
-        min-height: 34px;
-        padding: 6px 10px;
         font-family: 'Anek Latin', 'Anek Tamil', sans-serif;
         font-size: 12px;
         font-weight: 700;
         line-height: 1.1;
         white-space: nowrap;
         cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
         touch-action: manipulation;
         transition: background-color 200ms var(--ease-editorial), color 200ms var(--ease-editorial), border-color 200ms var(--ease-editorial), transform 90ms ease;
       }
@@ -2075,27 +2112,34 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       @media (hover: hover) {
         .tender-pill:hover, .event-pill:hover { transform: translateY(-1px); }
       }
-      .tender-filter-row, .events-filter-row { display: grid; grid-template-columns: 1fr; gap: 8px; min-width: 0; }
+      .tender-filter-row, .events-filter-row { display: grid; grid-template-columns: 1fr; gap: 0; min-width: 0; }
       .tender-filter-row .select-cell, .events-filter-row .select-cell,
       .tender-filter-row .search-row, .events-filter-row .search-row { 
-        min-height: 40px; 
-        height: 40px;
-        border: 1.5px solid var(--plum);
+        min-height: 46px; 
+        height: 46px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
         position: relative;
+        border-inline: 0;
+        border-top: 1.5px solid var(--plum);
+        border-bottom: 0;
       }
       .tender-filter-row .select-cell select, .events-filter-row .select-cell select,
       .tender-filter-row .search-row input, .events-filter-row .search-row input {
-        min-height: 48px;
-        height: 48px;
-        padding-top: 4px;
-        padding-bottom: 4px;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
         font-size: 14px;
         border: 0;
       }
-      .tender-filter-row .select-cell select, .events-filter-row .select-cell select { padding-left: 14px; padding-right: 32px; }
-      .tender-filter-row .search-row input, .events-filter-row .search-row input { padding-left: 43px; padding-right: 10px; }
-      .tender-filter-row .search-row > svg, .events-filter-row .search-row > svg { left: 14px; width: 20px; height: 20px; }
-      .tender-filter-row .select-cell > svg, .events-filter-row .select-cell > svg { width: 18px; height: 18px; right: 8px; }
+      .tender-filter-row .select-cell select, .events-filter-row .select-cell select { padding: 0 36px 0 14px; }
+      .tender-filter-row .search-row input, .events-filter-row .search-row input { padding: 0 12px 0 43px; }
+      .tender-filter-row .search-row > svg, .events-filter-row .search-row > svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; pointer-events: none; }
+      .tender-filter-row .select-cell > svg, .events-filter-row .select-cell > svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; pointer-events: none; }
       /* Base focus states */
       .select-cell::after, .search-row::after {
         content: '';
@@ -3095,11 +3139,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             syncTenderDistrictOptions();
             var targetPanel = document.getElementById('tenders-hub');
             if (targetPanel) {
-              targetPanel.classList.add('is-fading');
-              setTimeout(function () {
-                renderTenderHub();
-                targetPanel.classList.remove('is-fading');
-              }, 260);
+              renderTenderHub();
             } else {
               renderTenderHub();
             }
@@ -3115,18 +3155,11 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
               var panel = tabPanels[j];
               if (panel.getAttribute('data-tab-panel') !== valid) {
                 panel.hidden = true;
-                panel.classList.remove('is-fading');
               }
             }
             var targetPanel = document.querySelector('[data-tab-panel="' + valid + '"]');
             if (targetPanel) {
-              targetPanel.classList.add('is-fading');
-              setTimeout(function () {
-                targetPanel.hidden = false;
-                setTimeout(function () {
-                  targetPanel.classList.remove('is-fading');
-                }, 260);
-              }, 0);
+              targetPanel.hidden = false;
             }
             if (scrollInto && tabsNav.getBoundingClientRect().top < 0) {
               var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3166,10 +3199,10 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
               tenderState.page = 1;
               var targetPanel = document.getElementById('tenders-hub');
               if (targetPanel) {
-                targetPanel.classList.add('is-fading');
+                
                 setTimeout(function () {
                   renderTenderHub();
-                  targetPanel.classList.remove('is-fading');
+                  
                 }, 260);
               } else {
                 renderTenderHub();
@@ -3182,10 +3215,10 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
               tenderState.page = 1;
               var targetPanel = document.getElementById('tenders-hub');
               if (targetPanel) {
-                targetPanel.classList.add('is-fading');
+                
                 setTimeout(function () {
                   renderTenderHub();
-                  targetPanel.classList.remove('is-fading');
+                  
                 }, 260);
               } else {
                 renderTenderHub();
@@ -3392,10 +3425,10 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             syncEventsDistrictOptions();
             var targetPanel = document.getElementById('panel-events');
             if (targetPanel) {
-              targetPanel.classList.add('is-fading');
+              
               setTimeout(function () {
                 renderEventsHub();
-                targetPanel.classList.remove('is-fading');
+                
               }, 260);
             } else {
               renderEventsHub();
@@ -3413,10 +3446,10 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
               eventsState.page = 1;
               var targetPanel = document.getElementById('panel-events');
               if (targetPanel) {
-                targetPanel.classList.add('is-fading');
+                
                 setTimeout(function () {
                   renderEventsHub();
-                  targetPanel.classList.remove('is-fading');
+                  
                 }, 260);
               } else {
                 renderEventsHub();
@@ -3429,10 +3462,10 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
               eventsState.page = 1;
               var targetPanel = document.getElementById('panel-events');
               if (targetPanel) {
-                targetPanel.classList.add('is-fading');
+                
                 setTimeout(function () {
                   renderEventsHub();
-                  targetPanel.classList.remove('is-fading');
+                  
                 }, 260);
               } else {
                 renderEventsHub();
