@@ -250,15 +250,33 @@ const keyAuthorityAll = eventsData
     const strong = STRONG_AUTH.some((r) => r.test(hay));
     const major = MAJOR_DEPT.test(ev.source_name || '');
     if (!strong && !major) return null;
-    const nonTender = ev.category !== 'Tenders';
     const upcoming = w.cut >= buildTodayIst;
     const recent = w.cut >= recentFloor && w.cut <= addDaysIso(buildTodayIst, 14);
-    const score = (strong ? 60 : 0) + (!strong && major ? 40 : 0) + (upcoming ? 15 : 0) + (nonTender ? 10 : 0) + (recent ? 5 : 0);
+    const score = (strong ? 60 : 0) + (!strong && major ? 40 : 0) + (upcoming ? 15 : 0) + (recent ? 5 : 0);
     return { ev, idx, start: w.start, cut: w.cut, score };
   })
   .filter(Boolean)
   .sort((a, b) => b.score - a.score || b.cut.localeCompare(a.cut) || a.idx - b.idx);
 const keyAuthority = keyAuthorityAll.slice(0, 2);
+// Tender-first collections: upcoming active deadlines first, archived separated.
+const tenderUpcomingAll = eventsData
+  .map((ev, idx) => { const w = windowOf(ev); return { ev, idx, start: w.start, cut: w.cut }; })
+  .filter((x) => x.ev.category === 'Tenders' && x.ev.status !== 'archived')
+  .sort((a, b) => {
+    const aLive = a.cut && a.cut >= buildTodayIst ? 0 : 1;
+    const bLive = b.cut && b.cut >= buildTodayIst ? 0 : 1;
+    if (aLive !== bLive) return aLive - bLive;
+    return (a.cut || '9999-99-99').localeCompare(b.cut || '9999-99-99') || a.idx - b.idx;
+  });
+const tenderClosingAll = tenderUpcomingAll.filter((x) => x.cut && x.cut >= buildTodayIst && x.cut <= weekEnd);
+const tenderArchivedAll = eventsData
+  .map((ev, idx) => { const w = windowOf(ev); return { ev, idx, start: w.start, cut: w.cut }; })
+  .filter((x) => x.ev.category === 'Tenders' && x.ev.status === 'archived')
+  .sort((a, b) => (b.cut || b.start || '').localeCompare(a.cut || a.start || '') || a.idx - b.idx);
+const tenderUpcomingPreview = tenderUpcomingAll.slice(0, 8);
+const tenderUpcomingCount = tenderUpcomingAll.length;
+const tenderClosingCount = tenderClosingAll.length;
+const tenderArchivedCount = tenderArchivedAll.length;
 
 
 
@@ -448,6 +466,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             </div>
           </header>
           <nav class="menu-drawer" id="menuDrawer" aria-label="Sections" hidden>
+            <a href="#tenders-hub" data-i18n="navTenders">Tenders</a>
             <a href="#district-calendar" data-i18n="navMap">Find events</a>
             <a href="#closing-soon" data-i18n="navWeek">Closing soon</a>
             <a href="#major-notices" data-i18n="navMajor">Major notices</a>
@@ -457,22 +476,21 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         <main>
           <section class="hero" aria-labelledby="heroTitle">
             <div class="hero-copy-cell">
-              <h1 id="heroTitle" data-i18n="heroTitle">Know what is happening around you.</h1>
-              <p class="hero-summary" data-i18n="heroSummary">Schemes, tenders, expos and trade meets across Tamil Nadu, arranged by date and district in plain words.</p>
-              <div class="hero-actions">
-                <a class="btn btn-solid" id="heroTodayLink" href="#district-calendar" data-i18n="heroCtaToday">See today’s events</a>
-                <a class="btn btn-outline" href="#district-calendar" data-i18n="heroCtaMap">Browse by district</a>
+              <h1 id="heroTitle" data-i18n="heroTitle">Tamil Nadu tenders, tracked daily.</h1>
+              <p class="hero-summary" data-i18n="heroSummary">Open MSME and public tenders first, with Tamil voice briefs, schemes and district calendar a tap away.</p>
+              <div class="hero-meta-row">
+                <p class="notice hero-notice"><span class="coral-dot" aria-hidden="true"></span><span data-i18n="notGov">Porul is not a government site.</span></p>
+                <a class="hero-quick-link" id="heroTodayLink" href="#district-calendar" data-i18n="heroCtaToday">Today’s calendar →</a>
               </div>
-              <p class="notice hero-notice"><span class="coral-dot" aria-hidden="true"></span><span data-i18n="notGov">Porul is not a government site.</span></p>
             </div>
             <div class="numbers-grid cols-4">
               <div class="number-cell">
-                <strong class="number" data-count-target={totalEvents}>{totalEvents.toLocaleString('en-IN')}</strong>
-                <span class="number-label" data-i18n="eventsIndexed">Events indexed</span>
+                <strong class="number" data-count-target={tenderUpcomingCount}>{tenderUpcomingCount.toLocaleString('en-IN')}</strong>
+                <span class="number-label" data-i18n="openTenders">Open tenders</span>
               </div>
               <div class="number-cell">
-                <strong class="number" data-count-target={sourcesCount}>{sourcesCount}</strong>
-                <span class="number-label" data-i18n="sourcesTrackedShort">Sources tracked</span>
+                <strong class="number" data-count-target={tenderClosingCount}>{tenderClosingCount.toLocaleString('en-IN')}</strong>
+                <span class="number-label" data-i18n="closing7d">Closing in 7d</span>
               </div>
               <div class="number-cell">
                 <strong class="number" data-count-target={districtsCount}>{districtsCount}</strong>
@@ -485,111 +503,172 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             </div>
           </section>
 
+          <nav class="radar-tabs" role="tablist" aria-label="Views">
+            <button type="button" class="radar-tab is-active" data-radar-tab="tenders" role="tab" aria-selected="true">
+              <span data-i18n="tabTenders">Tenders</span>
+              <span class="radar-tab-count">{tenderUpcomingCount.toLocaleString('en-IN')}</span>
+            </button>
+            <button type="button" class="radar-tab" data-radar-tab="explore" role="tab" aria-selected="false">
+              <span data-i18n="tabExplore">Districts &amp; calendar</span>
+            </button>
+            <button type="button" class="radar-tab" data-radar-tab="notices" role="tab" aria-selected="false">
+              <span data-i18n="tabNotices">Notices</span>
+              <span class="radar-tab-count">{closingAll.length.toLocaleString('en-IN')}</span>
+            </button>
+          </nav>
 
-
-          <section class="content-section" id="closing-soon" aria-labelledby="closingTitle">
-            <div class="section-head">
-              <h2 id="closingTitle" data-i18n="closingHeading">Closing within 7 days</h2>
-              <span class="section-count" id="closingCount">{closingAll.length.toLocaleString('en-IN')}</span>
-            </div>
-            <div class="event-grid" id="closingList">
-              {closingSoon.map((x, i) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: i === 0 })} />)}
-            </div>
-            {closingAll.length > 2 && (
-              <button type="button" class="btn btn-outline view-all-btn" data-view-all="closing" data-view-count={closingAll.length}>View all ({closingAll.length})</button>
-            )}
-          </section>
-
-          <section class="content-section" id="major-notices" aria-labelledby="majorTitle">
-            <div class="section-head">
-              <h2 id="majorTitle" data-i18n="majorHeading">Major department notices</h2>
-              <span class="section-count" id="majorCount">{keyAuthorityAll.length.toLocaleString('en-IN')}</span>
-            </div>
-            <div class="event-grid" id="keyList">
-              {keyAuthority.map((x, i) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: i === 0, important: true })} />)}
-            </div>
-            {keyAuthorityAll.length > 2 && (
-              <button type="button" class="btn btn-outline view-all-btn" data-view-all="major" data-view-count={keyAuthorityAll.length}>View all ({keyAuthorityAll.length})</button>
-            )}
-          </section>
-
-          <section class="content-section explore-section" id="district-calendar" aria-labelledby="exploreTitle">
-            <div class="section-head">
-              <h2 id="exploreTitle" data-i18n="exploreHeading">District &amp; calendar</h2>
-              <span class="section-count" id="exploreTotalCount">{totalEvents.toLocaleString('en-IN')}</span>
-            </div>
-            <div class="district-control-bar">
-              <div class="district-select-cell">
-                <div class="control-label-row">
-                  <label class="control-label" for="districtSelect" data-i18n="selectDistrictLabel">Select district</label>
-                  <span class="swipe-cue" data-i18n="swipeCue" aria-hidden="true">Swipe →</span>
+          <div class="radar-panel" id="tenders-hub" data-tab-panel="tenders" role="tabpanel">
+            <section class="content-section" aria-labelledby="tendersTitle">
+              <div class="section-head">
+                <h2 id="tendersTitle" data-i18n="tendersHeading">Tenders</h2>
+                <span class="section-count" id="tenderCount">{tenderUpcomingCount.toLocaleString('en-IN')}</span>
+              </div>
+              <div class="tender-toolbar">
+                <div class="tender-pills" role="group" aria-label="Tender status">
+                  <button type="button" class="tender-pill is-active" data-tender-mode="open" aria-pressed="true">
+                    <span data-i18n="tenderPillOpen">Open</span>
+                    <span class="tender-pill-count">{tenderUpcomingCount.toLocaleString('en-IN')}</span>
+                  </button>
+                  <button type="button" class="tender-pill" data-tender-mode="closing" aria-pressed="false">
+                    <span data-i18n="tenderPillClosing">Closing 7d</span>
+                    <span class="tender-pill-count">{tenderClosingCount.toLocaleString('en-IN')}</span>
+                  </button>
+                  <button type="button" class="tender-pill" data-tender-mode="archived" aria-pressed="false">
+                    <span data-i18n="tenderPillArchived">Archived</span>
+                    <span class="tender-pill-count">{tenderArchivedCount.toLocaleString('en-IN')}</span>
+                  </button>
                 </div>
-                <div class="select-cell">
-                  <select id="districtSelect" aria-label="District filter" data-i18n-aria="selectDistrictLabel">
-                    <option value="" data-i18n="allTN">All Tamil Nadu · {initialMonthDistrictCounts[''].toLocaleString('en-IN')}</option>
-                    {districtTiles.map((t) => <option value={t.name} data-district-option data-label-en={t.name} data-label-ta={DISTRICT_TA[t.name] || t.name}>{t.name} · {t.count.toLocaleString('en-IN')}</option>)}
+                <div class="tender-filter-row">
+                  <div class="select-cell">
+                    <select id="tenderDistrict" aria-label="Tender district filter" data-i18n-aria="selectDistrictLabel">
+                      <option value="">All districts · {tenderUpcomingCount.toLocaleString('en-IN')}</option>
+                    </select>
+                    <Fragment set:html={ICON.caret} />
+                  </div>
+                  <div class="search-row">
+                    <Fragment set:html={ICON.search} />
+                    <input id="tenderSearch" type="search" autocomplete="off" placeholder="Search work, dept, town" data-i18n-placeholder="tenderSearchPlaceholder" aria-label="Search tenders" data-i18n-aria="searchAria" />
+                  </div>
+                </div>
+              </div>
+              <div class="event-grid" id="tenderList">
+                {tenderUpcomingPreview.map((x) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: false })} />)}
+              </div>
+              <div class="empty-state" id="tenderEmpty" hidden>
+                <p data-i18n="tenderEmptyText">No tenders match these filters.</p>
+                <button type="button" class="btn btn-solid" id="tenderResetBtn" data-i18n="showAllTenders">Show open tenders</button>
+              </div>
+              <button type="button" class="btn btn-outline load-more-btn" id="tenderMore" data-i18n="showMore">Load more</button>
+            </section>
+          </div>
+
+          <div class="radar-panel" id="panel-explore" data-tab-panel="explore" role="tabpanel" hidden>
+            <section class="content-section explore-section" id="district-calendar" aria-labelledby="exploreTitle">
+              <div class="section-head">
+                <h2 id="exploreTitle" data-i18n="exploreHeading">District &amp; calendar</h2>
+                <span class="section-count" id="exploreTotalCount">{totalEvents.toLocaleString('en-IN')}</span>
+              </div>
+              <div class="district-control-bar">
+                <div class="district-select-cell">
+                  <div class="control-label-row">
+                    <label class="control-label" for="districtSelect" data-i18n="selectDistrictLabel">Select district</label>
+                    <span class="swipe-cue" data-i18n="swipeCue" aria-hidden="true">Swipe →</span>
+                  </div>
+                  <div class="select-cell">
+                    <select id="districtSelect" aria-label="District filter" data-i18n-aria="selectDistrictLabel">
+                      <option value="" data-i18n="allTN">All Tamil Nadu · {initialMonthDistrictCounts[''].toLocaleString('en-IN')}</option>
+                      {districtTiles.map((t) => <option value={t.name} data-district-option data-label-en={t.name} data-label-ta={DISTRICT_TA[t.name] || t.name}>{t.name} · {t.count.toLocaleString('en-IN')}</option>)}
+                    </select>
+                    <Fragment set:html={ICON.caret} />
+                  </div>
+                </div>
+                <div class="district-banner-wrap">
+                  <div class="district-banner" id="districtStrip" role="group" aria-label="Districts">
+                    <button type="button" class="strip-tile is-active" data-strip-district="" aria-pressed="true">
+                      <span class="strip-landmark" aria-hidden="true"><Fragment set:html={ALL_TN_LANDMARK} /></span>
+                      <span class="strip-name" data-strip-label data-label-en="All Tamil Nadu" data-label-ta="முழு தமிழ்நாடு">All Tamil Nadu</span>
+                    </button>
+                    {districtTiles.map((t) => (
+                      <button type="button" class="strip-tile" data-strip-district={t.name} aria-pressed="false">
+                        <span class="strip-landmark" aria-hidden="true"><Fragment set:html={DISTRICT_LANDMARKS[t.name] || LANDMARK_FALLBACK} /></span>
+                        <span class="strip-name" data-strip-label data-label-en={t.name} data-label-ta={DISTRICT_TA[t.name] || t.name}>{t.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div class="explore-tools">
+                <div class="search-row">
+                  <Fragment set:html={ICON.search} />
+                  <input id="exploreSearch" type="search" autocomplete="off" placeholder="Search town, scheme, tender" data-i18n-placeholder="searchPlaceholder" aria-label="Search events" data-i18n-aria="searchAria" />
+                </div>
+                <div class="select-cell category-cell">
+                  <select id="exploreCategory" aria-label="Category" data-i18n-aria="categoryAria">
+                    <option value="all" data-i18n="allCategories">All categories</option>
+                    {clientCategories.map((c) => <option value={c}>{c}</option>)}
                   </select>
                   <Fragment set:html={ICON.caret} />
                 </div>
               </div>
-              <div class="district-banner-wrap">
-                <div class="district-banner" id="districtStrip" role="group" aria-label="Districts">
-                  <button type="button" class="strip-tile is-active" data-strip-district="" aria-pressed="true">
-                    <span class="strip-landmark" aria-hidden="true"><Fragment set:html={ALL_TN_LANDMARK} /></span>
-                    <span class="strip-name" data-strip-label data-label-en="All Tamil Nadu" data-label-ta="முழு தமிழ்நாடு">All Tamil Nadu</span>
-                  </button>
-                  {districtTiles.map((t) => (
-                    <button type="button" class="strip-tile" data-strip-district={t.name} aria-pressed="false">
-                      <span class="strip-landmark" aria-hidden="true"><Fragment set:html={DISTRICT_LANDMARKS[t.name] || LANDMARK_FALLBACK} /></span>
-                      <span class="strip-name" data-strip-label data-label-en={t.name} data-label-ta={DISTRICT_TA[t.name] || t.name}>{t.name}</span>
-                    </button>
-                  ))}
+              <div class="calendar-panel" aria-labelledby="calendarTitle">
+                <div class="calendar-head">
+                  <button type="button" class="cal-nav-btn" id="calendarPrev" aria-label="Previous month" data-i18n-aria="prevMonth">&#8592;</button>
+                  <h3 id="calendarTitle" class="calendar-title">December 2026</h3>
+                  <button type="button" class="cal-nav-btn" id="calendarNext" aria-label="Next month" data-i18n-aria="nextMonth">&#8594;</button>
+                </div>
+                <p class="calendar-summary" id="calendarSummary" aria-live="polite"></p>
+                <div class="calendar-weekdays" id="calendarWeekdays" aria-hidden="true"></div>
+                <div class="calendar-grid" id="calendarGrid" role="grid" aria-labelledby="calendarTitle"></div>
+                <div class="date-filter-row" id="dateFilterRow" hidden>
+                  <button type="button" class="date-chip" id="dateFilterChip"></button>
                 </div>
               </div>
-            </div>
-            <div class="explore-tools">
-              <div class="search-row">
-                <Fragment set:html={ICON.search} />
-                <input id="exploreSearch" type="search" autocomplete="off" placeholder="Search town, scheme, tender" data-i18n-placeholder="searchPlaceholder" aria-label="Search events" data-i18n-aria="searchAria" />
+              <div class="explore-list-head">
+                <h3 data-i18n="eventsListHeading">Events</h3>
+                <span class="section-count" id="exploreListCount" aria-live="polite"></span>
               </div>
-              <div class="select-cell category-cell">
-                <select id="exploreCategory" aria-label="Category" data-i18n-aria="categoryAria">
-                  <option value="all" data-i18n="allCategories">All categories</option>
-                  {clientCategories.map((c) => <option value={c}>{c}</option>)}
-                </select>
-                <Fragment set:html={ICON.caret} />
+              <div class="active-filters" id="activeFilters" hidden>
+                <div class="active-filter-chips" id="activeFilterChips"></div>
+                <button type="button" class="btn btn-outline clear-filters-btn" id="clearAllFilters" data-i18n="clearAll">Clear all</button>
               </div>
-            </div>
-            <div class="calendar-panel" aria-labelledby="calendarTitle">
-              <div class="calendar-head">
-                <button type="button" class="cal-nav-btn" id="calendarPrev" aria-label="Previous month" data-i18n-aria="prevMonth">&#8592;</button>
-                <h3 id="calendarTitle" class="calendar-title">December 2026</h3>
-                <button type="button" class="cal-nav-btn" id="calendarNext" aria-label="Next month" data-i18n-aria="nextMonth">&#8594;</button>
+              <div class="event-grid explore-list" id="exploreList">
+                {initialExplore.map((x) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: false })} />)}
               </div>
-              <p class="calendar-summary" id="calendarSummary" aria-live="polite"></p>
-              <div class="calendar-weekdays" id="calendarWeekdays" aria-hidden="true"></div>
-              <div class="calendar-grid" id="calendarGrid" role="grid" aria-labelledby="calendarTitle"></div>
-              <div class="date-filter-row" id="dateFilterRow" hidden>
-                <button type="button" class="date-chip" id="dateFilterChip"></button>
+              <div class="empty-state" id="exploreEmpty" hidden>
+                <p data-i18n="emptyText">No events match these filters.</p>
+                <button type="button" class="btn btn-solid" id="exploreResetBtn" data-i18n="showAllEvents">Show all events</button>
               </div>
-            </div>
-            <div class="explore-list-head">
-              <h3 data-i18n="eventsListHeading">Events</h3>
-              <span class="section-count" id="exploreListCount" aria-live="polite"></span>
-            </div>
-            <div class="active-filters" id="activeFilters" hidden>
-              <div class="active-filter-chips" id="activeFilterChips"></div>
-              <button type="button" class="btn btn-outline clear-filters-btn" id="clearAllFilters" data-i18n="clearAll">Clear all</button>
-            </div>
-            <div class="event-grid explore-list" id="exploreList">
-              {initialExplore.map((x) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: false })} />)}
-            </div>
-            <div class="empty-state" id="exploreEmpty" hidden>
-              <p data-i18n="emptyText">No events match these filters.</p>
-              <button type="button" class="btn btn-solid" id="exploreResetBtn" data-i18n="showAllEvents">Show all events</button>
-            </div>
-            <button type="button" class="btn btn-outline load-more-btn" id="exploreMore" data-i18n="showMore">Load more</button>
-          </section>
+              <button type="button" class="btn btn-outline load-more-btn" id="exploreMore" data-i18n="showMore">Load more</button>
+            </section>
+          </div>
+
+          <div class="radar-panel" id="panel-notices" data-tab-panel="notices" role="tabpanel" hidden>
+            <section class="content-section" id="closing-soon" aria-labelledby="closingTitle">
+              <div class="section-head">
+                <h2 id="closingTitle" data-i18n="closingHeading">Closing within 7 days</h2>
+                <span class="section-count" id="closingCount">{closingAll.length.toLocaleString('en-IN')}</span>
+              </div>
+              <div class="event-grid" id="closingList">
+                {closingSoon.map((x, i) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: i === 0 })} />)}
+              </div>
+              {closingAll.length > 2 && (
+                <button type="button" class="btn btn-outline view-all-btn" data-view-all="closing" data-view-count={closingAll.length}>View all ({closingAll.length})</button>
+              )}
+            </section>
+
+            <section class="content-section" id="major-notices" aria-labelledby="majorTitle">
+              <div class="section-head">
+                <h2 id="majorTitle" data-i18n="majorHeading">Major department notices</h2>
+                <span class="section-count" id="majorCount">{keyAuthorityAll.length.toLocaleString('en-IN')}</span>
+              </div>
+              <div class="event-grid" id="keyList">
+                {keyAuthority.map((x, i) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: i === 0, important: true })} />)}
+              </div>
+              {keyAuthorityAll.length > 2 && (
+                <button type="button" class="btn btn-outline view-all-btn" data-view-all="major" data-view-count={keyAuthorityAll.length}>View all ({keyAuthorityAll.length})</button>
+              )}
+            </section>
+          </div>
         </main>
 
         <footer class="site-footer">
@@ -1759,6 +1838,130 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           animation: none;
         }
       }
+    /* v2.1 Tender-first compact mobile layout (keeps Porul tokens intact). */
+      .radar-panel[hidden] { display: none !important; }
+      .hero-copy-cell { padding: 14px 16px; gap: 6px; }
+      .hero h1 { font-size: clamp(22px, 6vw, 32px); line-height: 1.15; margin: 0; }
+      .hero-summary { font-size: 14px; line-height: 1.38; margin: 0; }
+      .hero-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 12px;
+        margin-top: 2px;
+      }
+      .hero-quick-link {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--plum);
+        text-decoration: underline;
+        text-decoration-color: var(--coral);
+        text-underline-offset: 3px;
+        white-space: nowrap;
+      }
+      .numbers-grid .number-cell { min-height: 52px; padding: 8px 12px; }
+      .numbers-grid .number { font-size: clamp(22px, 5.5vw, 30px); line-height: 1.05; }
+      .numbers-grid .number-label { font-size: 12px; line-height: 1.2; }
+      .radar-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border: 1.5px solid var(--plum);
+        border-top: 0;
+        background: var(--paper);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .radar-tab {
+        appearance: none;
+        background: transparent;
+        border: 0;
+        border-left: 1.5px solid var(--plum);
+        border-bottom: 3px solid transparent;
+        color: var(--plum);
+        padding: 10px 6px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        cursor: pointer;
+        text-align: center;
+      }
+      .radar-tab:first-child { border-left: 0; }
+      .radar-tab.is-active {
+        background: var(--plum);
+        color: var(--paper);
+        border-bottom-color: var(--coral);
+      }
+      .radar-tab-count {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: var(--air);
+        color: var(--plum);
+        font-variant-numeric: tabular-nums;
+      }
+      .radar-tab.is-active .radar-tab-count {
+        background: var(--coral);
+        color: var(--plum);
+      }
+      .content-section { margin-top: 12px; }
+      .section-head { padding: 10px 14px; }
+      .tender-toolbar {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+        border-bottom: 1.5px solid var(--plum);
+      }
+      .tender-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tender-pill {
+        appearance: none;
+        background: var(--paper);
+        color: var(--plum);
+        border: 1.5px solid var(--plum);
+        padding: 6px 10px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .tender-pill.is-active { background: var(--plum); color: var(--paper); }
+      .tender-pill[data-tender-mode="closing"].is-active {
+        background: var(--closed);
+        border-color: var(--closed);
+        color: var(--paper);
+      }
+      .tender-pill-count {
+        font-variant-numeric: tabular-nums;
+        opacity: 0.85;
+      }
+      .tender-filter-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .event-grid { gap: 10px; padding: 12px; }
+      .event-body { padding: 12px 14px; gap: 6px; }
+      .event-title { font-size: 16px; line-height: 1.3; }
+      @media (min-width: 720px) {
+        .hero-copy-cell { padding: 18px 24px; gap: 8px; }
+        .numbers-grid .number { font-size: clamp(28px, 3vw, 38px); }
+        .radar-tab { font-size: 14px; padding: 12px 10px; }
+        .tender-filter-row { grid-template-columns: 240px 1fr; }
+        .event-grid { padding: 14px; gap: 12px; }
+        .event-body { padding: 16px 18px; }
+      }
     </style>
 
         <script is:inline set:html={`window.__PORUL__ = ${JSON.stringify({
@@ -1775,6 +1978,9 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       districtCounts,
       closingIndices: closingAll.map((x) => x.idx),
       majorIndices: keyAuthorityAll.map((x) => x.idx),
+      tenderUpcomingIndices: tenderUpcomingAll.map((x) => x.idx),
+      tenderClosingIndices: tenderClosingAll.map((x) => x.idx),
+      tenderArchivedIndices: tenderArchivedAll.map((x) => x.idx),
       initialCalendarYear,
       initialCalendarMonth,
       initialMonthCount: initialExploreAll.length,
@@ -1787,14 +1993,27 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           en: {
             brandName: 'Porul Radar',
             menuLabel: 'Menu',
-            navMap: 'Find events',
+            navTenders: 'Tenders',
+            navMap: 'Districts & calendar',
             navWeek: 'Closing soon',
             navMajor: 'Major notices',
             navDistricts: 'All districts',
-            heroTitle: 'Know what is happening around you.',
-            heroSummary: 'Schemes, tenders, expos and trade meets across Tamil Nadu, arranged by date and district in plain words.',
-            heroCtaToday: 'See today\u2019s events',
+            heroTitle: 'Tamil Nadu tenders, tracked daily.',
+            heroSummary: 'Open MSME and public tenders first, with Tamil voice briefs, schemes and district calendar a tap away.',
+            heroCtaToday: 'Today\u2019s calendar \u2192',
             heroCtaMap: 'Browse by district',
+            openTenders: 'Open tenders',
+            closing7d: 'Closing in 7d',
+            tabTenders: 'Tenders',
+            tabExplore: 'Districts & calendar',
+            tabNotices: 'Notices',
+            tendersHeading: 'Tenders',
+            tenderPillOpen: 'Open',
+            tenderPillClosing: 'Closing 7d',
+            tenderPillArchived: 'Archived',
+            tenderSearchPlaceholder: 'Search work, dept, town',
+            tenderEmptyText: 'No tenders match these filters.',
+            showAllTenders: 'Show open tenders',
             notGov: 'Porul is not a government site.',
             sourcesTracked: 'Sources tracked',
             lastRead: 'Last read',
@@ -1870,14 +2089,27 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           ta: {
             brandName: 'பொருள் ராடார்',
             menuLabel: 'பட்டி',
-            navMap: 'நிகழ்வுகளைக் காணுங்கள்',
+            navTenders: 'டெண்டர்கள்',
+            navMap: 'மாவட்டம் & நாள்காட்டி',
             navWeek: 'விரைவில் முடிபவை',
             navMajor: 'முக்கிய அறிவிப்புகள்',
             navDistricts: 'மாவட்டங்கள்',
-            heroTitle: 'உங்களைச் சுற்றி என்ன நடக்கிறது என்று தெரிந்துகொள்ளுங்கள்.',
-            heroSummary: 'தமிழ்நாட்டின் திட்டங்கள், டெண்டர்கள், கண்காட்சிகள் மற்றும் வணிகச் சந்திப்புகள் — தேதி, மாவட்டம் வாரியாக எளிய தமிழில்.',
-            heroCtaToday: 'இன்றைய நிகழ்வுகள்',
+            heroTitle: 'தமிழ்நாடு டெண்டர்கள், உடனுக்குடன்.',
+            heroSummary: 'திறந்த டெண்டர்கள் முதலில் — தமிழ் ஆடியோ, திட்டங்கள் மற்றும் மாவட்ட நாள்காட்டி ஒரே தட்டலில்.',
+            heroCtaToday: 'இன்றைய நாள்காட்டி \u2192',
             heroCtaMap: 'மாவட்டங்கள்',
+            openTenders: 'திறந்த டெண்டர்கள்',
+            closing7d: '7 நாளில் முடியும்',
+            tabTenders: 'டெண்டர்கள்',
+            tabExplore: 'மாவட்டம் & நாள்காட்டி',
+            tabNotices: 'அறிவிப்புகள்',
+            tendersHeading: 'டெண்டர்கள்',
+            tenderPillOpen: 'திறந்தவை',
+            tenderPillClosing: '7 நாளில்',
+            tenderPillArchived: 'முடிந்தவை',
+            tenderSearchPlaceholder: 'பணி, துறை, ஊர் தேடுங்கள்',
+            tenderEmptyText: 'இந்தத் தேர்வுக்கு டெண்டர்கள் இல்லை.',
+            showAllTenders: 'திறந்த டெண்டர்களைக் காட்டு',
             notGov: 'பொருள் அரசு இணையதளம் அல்ல.',
             sourcesTracked: 'தகவல் தளங்கள்',
             lastRead: 'புதுப்பித்த தேதி',
@@ -2408,6 +2640,207 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           if (majorCount) majorCount.textContent = majorIdx.length.toLocaleString('en-IN');
           updateViewAllLabels();
         }
+        /* Tender-first radar tabs and compact hub (reuses renderEventCell + drawer + audio). */
+        (function initTenderRadar() {
+          var tabsNav = document.querySelector('.radar-tabs');
+          var tabBtns = document.querySelectorAll('[data-radar-tab]');
+          var tabPanels = document.querySelectorAll('[data-tab-panel]');
+          var tenderList = document.getElementById('tenderList');
+          var tenderCount = document.getElementById('tenderCount');
+          var tenderDistrict = document.getElementById('tenderDistrict');
+          var tenderSearch = document.getElementById('tenderSearch');
+          var tenderEmpty = document.getElementById('tenderEmpty');
+          var tenderResetBtn = document.getElementById('tenderResetBtn');
+          var tenderMore = document.getElementById('tenderMore');
+          var pillBtns = document.querySelectorAll('[data-tender-mode]');
+          if (!tenderList || !tabsNav) return;
+
+          var TENDER_PAGE_SIZE = 8;
+          var tenderState = { mode: 'open', district: '', query: '', page: 1 };
+
+          function isTa() {
+            var b = document.querySelector('[data-lang-pick="ta"]');
+            return !!b && b.getAttribute('aria-pressed') === 'true';
+          }
+          function normDistKey(v) {
+            var k = String(v || '').trim().toLowerCase();
+            if (!k) return '';
+            if (DATA.aliases && DATA.aliases[k]) return String(DATA.aliases[k]).trim().toLowerCase();
+            return k;
+          }
+          function labelForDistrict(name) {
+            if (!name) return isTa() ? 'அனைத்து மாவட்டங்கள்' : 'All districts';
+            return (isTa() && DATA.districtTa && DATA.districtTa[name]) ? DATA.districtTa[name] : name;
+          }
+          function tenderPool(mode) {
+            if (mode === 'closing') return DATA.tenderClosingIndices || [];
+            if (mode === 'archived') return DATA.tenderArchivedIndices || [];
+            return DATA.tenderUpcomingIndices || [];
+          }
+          function syncTenderDistrictOptions() {
+            if (!tenderDistrict) return;
+            var pool = tenderPool(tenderState.mode);
+            var counts = {};
+            var namesByNorm = {};
+            for (var i = 0; i < pool.length; i++) {
+              var ev = DATA.events[pool[i]];
+              if (!ev || !ev.district) continue;
+              var raw = String(ev.district).trim();
+              var nk = normDistKey(raw);
+              if (!nk) continue;
+              counts[nk] = (counts[nk] || 0) + 1;
+              if (!namesByNorm[nk]) namesByNorm[nk] = raw;
+            }
+            var prev = tenderState.district;
+            var prevNorm = normDistKey(prev);
+            var keys = Object.keys(counts).sort(function (a, b) {
+              return namesByNorm[a].localeCompare(namesByNorm[b]);
+            });
+            var html = '<option value="">' + esc(labelForDistrict('')) + ' · ' + pool.length.toLocaleString('en-IN') + '</option>';
+            for (var j = 0; j < keys.length; j++) {
+              var name = namesByNorm[keys[j]];
+              var sel = prevNorm && prevNorm === keys[j] ? ' selected' : '';
+              html += '<option value="' + esc(name) + '"' + sel + '>' + esc(labelForDistrict(name)) + ' · ' + counts[keys[j]].toLocaleString('en-IN') + '</option>';
+            }
+            tenderDistrict.innerHTML = html;
+            if (prevNorm && !counts[prevNorm]) tenderState.district = '';
+          }
+          function filteredTenders() {
+            var pool = tenderPool(tenderState.mode);
+            var dNorm = normDistKey(tenderState.district);
+            var q = String(tenderState.query || '').trim().toLowerCase();
+            var out = [];
+            for (var i = 0; i < pool.length; i++) {
+              var idx = pool[i];
+              var ev = DATA.events[idx];
+              if (!ev) continue;
+              if (dNorm && normDistKey(ev.district) !== dNorm) continue;
+              if (q) {
+                var hay = [ev.title, ev.district, ev.town, ev.source_name, ev.summary, ev.demand_signal]
+                  .filter(Boolean).join(' ').toLowerCase();
+                if (hay.indexOf(q) === -1) continue;
+              }
+              out.push(idx);
+            }
+            return out;
+          }
+          function renderTenderHub() {
+            var list = filteredTenders();
+            var shown = list.slice(0, tenderState.page * TENDER_PAGE_SIZE);
+            tenderList.innerHTML = shown.map(function (idx) {
+              return renderEventCell(DATA.events[idx], idx, false);
+            }).join('');
+            tenderList.hidden = list.length === 0;
+            if (tenderEmpty) tenderEmpty.hidden = list.length !== 0;
+            if (tenderCount) tenderCount.textContent = list.length.toLocaleString('en-IN');
+            if (tenderMore) {
+              var left = list.length - shown.length;
+              tenderMore.hidden = left <= 0;
+              tenderMore.disabled = left <= 0;
+              if (left > 0) {
+                tenderMore.textContent = isTa()
+                  ? 'மேலும் காட்டு (' + left.toLocaleString('en-IN') + ')'
+                  : 'Load more (' + left.toLocaleString('en-IN') + ' left)';
+              }
+            }
+            syncListenButtons();
+          }
+          function setTenderMode(mode) {
+            tenderState.mode = mode;
+            tenderState.page = 1;
+            for (var i = 0; i < pillBtns.length; i++) {
+              var active = pillBtns[i].getAttribute('data-tender-mode') === mode;
+              pillBtns[i].classList.toggle('is-active', active);
+              pillBtns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+            }
+            syncTenderDistrictOptions();
+            renderTenderHub();
+          }
+          function setRadarTab(tab, scrollInto) {
+            var valid = (tab === 'explore' || tab === 'notices') ? tab : 'tenders';
+            for (var i = 0; i < tabBtns.length; i++) {
+              var active = tabBtns[i].getAttribute('data-radar-tab') === valid;
+              tabBtns[i].classList.toggle('is-active', active);
+              tabBtns[i].setAttribute('aria-selected', active ? 'true' : 'false');
+            }
+            for (var j = 0; j < tabPanels.length; j++) {
+              tabPanels[j].hidden = tabPanels[j].getAttribute('data-tab-panel') !== valid;
+            }
+            if (scrollInto && tabsNav.getBoundingClientRect().top < 0) {
+              tabsNav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+          function tabForHash(hash) {
+            if (hash === '#district-calendar') return 'explore';
+            if (hash === '#closing-soon' || hash === '#major-notices') return 'notices';
+            if (hash === '#tenders-hub') return 'tenders';
+            return '';
+          }
+
+          for (var t = 0; t < tabBtns.length; t++) {
+            tabBtns[t].addEventListener('click', function () {
+              setRadarTab(this.getAttribute('data-radar-tab'), false);
+            });
+          }
+          for (var p = 0; p < pillBtns.length; p++) {
+            pillBtns[p].addEventListener('click', function () {
+              setTenderMode(this.getAttribute('data-tender-mode'));
+            });
+          }
+          if (tenderDistrict) {
+            tenderDistrict.addEventListener('change', function () {
+              tenderState.district = this.value || '';
+              tenderState.page = 1;
+              renderTenderHub();
+            });
+          }
+          if (tenderSearch) {
+            tenderSearch.addEventListener('input', function () {
+              tenderState.query = this.value || '';
+              tenderState.page = 1;
+              renderTenderHub();
+            });
+          }
+          if (tenderMore) {
+            tenderMore.addEventListener('click', function () {
+              tenderState.page += 1;
+              renderTenderHub();
+            });
+          }
+          if (tenderResetBtn) {
+            tenderResetBtn.addEventListener('click', function () {
+              tenderState.mode = 'open';
+              tenderState.district = '';
+              tenderState.query = '';
+              tenderState.page = 1;
+              if (tenderSearch) tenderSearch.value = '';
+              setTenderMode('open');
+            });
+          }
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest('a[href^="#"]');
+            if (!a) return;
+            var targetTab = tabForHash(a.getAttribute('href'));
+            if (targetTab) setRadarTab(targetTab, false);
+          }, true);
+          window.addEventListener('hashchange', function () {
+            var targetTab = tabForHash(window.location.hash);
+            if (targetTab) setRadarTab(targetTab, false);
+          });
+          var langBtns = document.querySelectorAll('[data-lang-pick]');
+          for (var l = 0; l < langBtns.length; l++) {
+            langBtns[l].addEventListener('click', function () {
+              setTimeout(function () {
+                syncTenderDistrictOptions();
+                renderTenderHub();
+              }, 0);
+            });
+          }
+
+          syncTenderDistrictOptions();
+          renderTenderHub();
+          setRadarTab(tabForHash(window.location.hash) || 'tenders', false);
+        })();
         function sectionConfig(key) {
           return key === 'closing'
             ? { titleKey: 'closingHeading', indices: DATA.closingIndices || [], airFirst: true, important: false }
@@ -2450,6 +2883,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           return m + ':' + (s < 10 ? '0' : '') + s;
         };
         function syncListenButtons() {
+          if (!player) return;
           var buttons = document.querySelectorAll('[data-listen-id]');
           for (var i = 0; i < buttons.length; i++) {
             var id = buttons[i].getAttribute('data-listen-id');
