@@ -1914,7 +1914,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         position: sticky;
         top: 0;
         z-index: 60;
-        box-shadow: 0 2px 0 rgba(63, 23, 45, 0.08);
+        box-shadow: none;
         transition: box-shadow 180ms var(--ease-out);
       }
       .radar-tabs.is-stuck { box-shadow: 0 6px 16px rgba(63, 23, 45, 0.18); }
@@ -2008,10 +2008,10 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         to { opacity: 1; transform: translate3d(0, 0, 0); }
       }
       /* Content reveal on tab/filter switch */
-      .radar-panel { opacity: 1; transform: none; transition: opacity 260ms var(--ease-editorial), transform 260ms var(--ease-editorial); }
+      .radar-panel { opacity: 1; transform: none; transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
       .radar-panel.is-fading {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(4px);
       }
       .radar-panel > .content-section { margin-top: 10px; }
 
@@ -2027,15 +2027,14 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         background: var(--paper);
         min-width: 0;
       }
-      .toolbar-result { margin: 0; flex: none; font-size: 12px; line-height: 1.25; font-weight: 600; color: var(--plum); white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 1; transition: opacity 180ms var(--ease-editorial), transform 180ms var(--ease-editorial); }
+      .toolbar-result { margin: 0; flex: none; font-size: 11px; line-height: 1.15; font-weight: 600; color: var(--plum); white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 1; transition: opacity 180ms var(--ease-editorial), transform 180ms var(--ease-editorial); }
       .toolbar-result.is-pulse {
         opacity: 0.4;
         transform: translateY(3px);
       }
       .tender-pills, .events-pills {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
         width: 100%;
         min-width: 0;
@@ -2079,8 +2078,8 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       .tender-filter-row, .events-filter-row { display: grid; grid-template-columns: 1fr; gap: 8px; min-width: 0; }
       .tender-filter-row .select-cell, .events-filter-row .select-cell,
       .tender-filter-row .search-row, .events-filter-row .search-row { 
-        min-height: 48px; 
-        height: 48px;
+        min-height: 40px; 
+        height: 40px;
         border: 1.5px solid var(--plum);
         position: relative;
       }
