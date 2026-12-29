@@ -279,7 +279,7 @@ const tenderArchivedAll = eventsData
   .map((ev, idx) => { const w = windowOf(ev); return { ev, idx, start: w.start, cut: w.cut }; })
   .filter((x) => x.ev.category === 'Tenders' && x.ev.status === 'archived')
   .sort((a, b) => (b.cut || b.start || '').localeCompare(a.cut || a.start || '') || a.idx - b.idx);
-const tenderUpcomingPreview = tenderUpcomingAll.slice(0, 8);
+const tenderUpcomingPreview = tenderUpcomingAll.slice(0, 3);
 const tenderUpcomingCount = tenderUpcomingAll.length;
 const tenderClosingCount = tenderClosingAll.length;
 const tenderArchivedCount = tenderArchivedAll.length;
@@ -293,7 +293,7 @@ const nonTenderAll = eventsData
     if (aLive !== bLive) return aLive - bLive;
     return (a.cut || '9999-99-99').localeCompare(b.cut || '9999-99-99') || a.idx - b.idx;
   });
-const nonTenderPreview = nonTenderAll.slice(0, 8);
+const nonTenderPreview = nonTenderAll.slice(0, 3);
 const nonTenderCount = nonTenderAll.length;
 
 
@@ -306,7 +306,7 @@ const initialExploreAll = eventsData
   .map((ev, idx) => ({ ev, idx, w: windowOf(ev) }))
   .filter((x) => x.w.start.slice(0, 7) === initialMonthPrefix)
   .sort((a, b) => compareExplore(a, b, buildTodayIst));
-const initialExplore = initialExploreAll.slice(0, 6);
+const initialExplore = initialExploreAll.slice(0, 3);
 const initialMonthDateCounts = {};
 const initialMonthDistrictCounts = { '': 0 };
 for (const x of initialExploreAll) {
@@ -572,7 +572,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
                 </div>
               </div>
               <div class="event-grid" id="tenderList">
-                {tenderUpcomingPreview.map((x) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: false })} />)}
+                {tenderUpcomingPreview.map((x, i) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: i === 0 })} />)}
               </div>
               <div class="empty-state" id="tenderEmpty" hidden>
                 <p data-i18n="tenderEmptyText">No tenders match these filters.</p>
@@ -611,7 +611,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
                 </div>
               </div>
               <div class="event-grid" id="eventsList">
-                {nonTenderPreview.map((x) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: false })} />)}
+                {nonTenderPreview.map((x, i) => <Fragment set:html={renderEventCell(x.ev, x.idx, { air: i === 0 })} />)}
               </div>
               <div class="empty-state" id="eventsEmpty" hidden>
                 <p data-i18n="eventsEmptyText">No events match these filters.</p>
@@ -1897,7 +1897,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       .numbers-grid { background: var(--plum); }
       .numbers-grid .number-cell { position: relative; min-height: 54px; padding: 8px 12px; }
       .numbers-grid .number-cell--primary {
-        background: linear-gradient(90deg, rgba(245, 112, 90, 0.28), rgba(245, 112, 90, 0.08));
+        background: var(--plum);
         box-shadow: inset 4px 0 0 var(--coral);
       }
       .numbers-grid .number { font-size: clamp(22px, 5.5vw, 30px); line-height: 1.05; }
@@ -2023,7 +2023,11 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       .tender-pill-count { font-variant-numeric: tabular-nums; opacity: 0.85; }
       .tender-filter-row, .events-filter-row { display: grid; grid-template-columns: 1fr; gap: 8px; min-width: 0; }
       .tender-filter-row .select-cell, .events-filter-row .select-cell,
-      .tender-filter-row .search-row, .events-filter-row .search-row { min-height: 40px; height: 40px; }
+      .tender-filter-row .search-row, .events-filter-row .search-row { 
+        min-height: 40px; 
+        height: 40px;
+        border: 1.5px solid var(--plum);
+      }
       .tender-filter-row .select-cell select, .events-filter-row .select-cell select,
       .tender-filter-row .search-row input, .events-filter-row .search-row input {
         min-height: 40px;
@@ -2031,6 +2035,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         padding-top: 4px;
         padding-bottom: 4px;
         font-size: 14px;
+        border: 0;
       }
       .tender-filter-row .select-cell select, .events-filter-row .select-cell select { padding-left: 10px; padding-right: 32px; }
       .tender-filter-row .search-row input, .events-filter-row .search-row input { padding-left: 38px; padding-right: 10px; }
@@ -2662,7 +2667,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           month: Number(DATA.initialCalendarMonth) || todayParts[1] || (new Date().getMonth() + 1),
         };
         var exploreState = { category: 'all', district: '', query: '', selectedDate: '', page: 1 };
-        var PAGE_SIZE = 6;
+        var PAGE_SIZE = 3;
         var currentModalIdx = -1;
         var lastFocus = null;
         var transcriptOpen = false;
@@ -2892,7 +2897,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           var pillBtns = document.querySelectorAll('[data-tender-mode]');
           if (!tenderList || !tabsNav) return;
 
-          var TENDER_PAGE_SIZE = 8;
+          var TENDER_PAGE_SIZE = 3;
           var tenderState = { mode: 'open', district: '', query: '', page: 1 };
 
           function isTa() {
@@ -2964,8 +2969,8 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           function renderTenderHub() {
             var list = filteredTenders();
             var shown = list.slice(0, tenderState.page * TENDER_PAGE_SIZE);
-            tenderList.innerHTML = shown.map(function (idx) {
-              return renderEventCell(DATA.events[idx], idx, false);
+            tenderList.innerHTML = shown.map(function (idx, i) {
+              return renderEventCell(DATA.events[idx], idx, { air: i === 0 });
             }).join('');
             tenderList.hidden = list.length === 0;
             if (tenderEmpty) tenderEmpty.hidden = list.length !== 0;
@@ -3112,7 +3117,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           var catBtns = document.querySelectorAll('[data-events-cat]');
           if (!eventsList) return;
 
-          var EVENTS_PAGE_SIZE = 8;
+          var EVENTS_PAGE_SIZE = 3;
           var eventsState = { category: 'all', district: '', query: '', page: 1 };
           var nonTender = DATA.nonTenderIndices;
           if (!nonTender || !nonTender.length) {
@@ -3210,8 +3215,8 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             }
             var list = filteredEvents();
             var shown = list.slice(0, eventsState.page * EVENTS_PAGE_SIZE);
-            eventsList.innerHTML = shown.map(function (idx) {
-              return renderEventCell(DATA.events[idx], idx, false);
+            eventsList.innerHTML = shown.map(function (idx, i) {
+              return renderEventCell(DATA.events[idx], idx, { air: i === 0 });
             }).join('');
             eventsList.hidden = list.length === 0;
             if (eventsEmpty) eventsEmpty.hidden = list.length !== 0;
