@@ -1,1 +1,8 @@
-{"name":"tn-msme-calendar","compatibility_date":"2026-12-14","assets":{"directory":"./dist"}}
+{
+  "name": "tn-msme-calendar",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist",
+  },
+  "previews": {},
+}
