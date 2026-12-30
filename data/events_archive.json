@@ -63,16 +63,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "The inaugural TN BEAT EXPO featuring 420 stalls and 800 products manufactured by Adi Dravidar and Tribal entrepreneurs across various sectors.",
-    "demand_signal": "Strong initial demand for a dedicated platform for SC/ST manufactured products.",
-    "source_name": "TAHDCO",
+    "summary": "The inaugural TN BEAT EXPO held at Chennai Trade Centre featuring 420 stalls and showcasing over 800 products manufactured by Adi Dravidar and Tribal entrepreneurs.",
+    "demand_signal": "Market connection and enterprise visibility for SC/ST product manufacturers.",
+    "source_name": "TAHDCO Events",
     "source_url": "https://tahdco.com/events/tn-beat-expo-2024/",
     "flow": {
-      "what": "Exhibition for SC/ST entrepreneurs featuring diverse industrial products.",
-      "when_where": "2024-01-26 to 2024-01-27 at Chennai Trade Centre, Nandambakkam.",
-      "who": "SC/ST entrepreneurs and government organizations.",
-      "cost_entry": "Not specified.",
-      "how_to_apply": "Participated via TAHDCO registration."
+      "what": "TN BEAT EXPO 2024 Trade Exhibition",
+      "when_where": "2024-01-26 to 2024-01-27 at Chennai Trade Centre, Nandambakkam, Chennai",
+      "who": "SC/ST manufacturers, suppliers, and industrial buyers",
+      "cost_entry": "Free entry",
+      "how_to_apply": "Registered through TAHDCO portal"
     }
   },
   {
@@ -101,16 +101,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "Vendor Development Programme (VDP) organized in Chennai to showcase MSME manufacturing capabilities.",
-    "demand_signal": "High",
+    "summary": "Vendor Development Programme organized by FaMeTN to bridge information gaps between MSMEs and buyers.",
+    "demand_signal": "Creating indigenisation and procurement opportunities for local enterprise vendors.",
     "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/VDPChennaiJuly2024",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "Chennai on 30th July 2024",
-      "who": "MSMEs",
+      "when_where": "2024-07-30 at Chennai",
+      "who": "Registered MSMEs in Tamil Nadu",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit source URL for details"
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -196,16 +196,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "archived",
-    "summary": "Vendor Development Programme (VDP) conducted in Coimbatore to bridge information gaps between MSMEs and buyers.",
-    "demand_signal": "High",
+    "summary": "Vendor Development Programme conducted in Coimbatore for local manufacturing enterprises.",
+    "demand_signal": "Connecting regional manufacturers with large scale corporate and PSU buyers.",
     "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/VDPCoimbatoreNov2024",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "Coimbatore on 12th November 2024",
-      "who": "MSMEs",
+      "when_where": "2024-11-12 at Coimbatore",
+      "who": "Industrial MSMEs in Coimbatore cluster",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit source URL for details"
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -272,16 +272,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "Vendor Development Programme (VDP) organized by FaMeTN in Chennai to connect micro and small enterprises with large buyers.",
-    "demand_signal": "High",
+    "summary": "Vendor Development Programme held by FaMeTN under the RAMP scheme to improve buyer-seller linkages.",
+    "demand_signal": "Increased access for MSMEs to public procurement processes.",
     "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/VDPChennaiNov2024",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "Chennai on 19th November 2024",
-      "who": "MSMEs",
+      "when_where": "2024-11-19 at Chennai",
+      "who": "Micro and Small Enterprises",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit source URL for details"
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -346,18 +346,18 @@
     "event_date": "2024-12-02",
     "district": "Chennai",
     "town": "Chennai",
-    "category": "Marketing",
+    "category": "Govt Schemes & Subsidies",
     "status": "archived",
-    "summary": "A landmark literary and art conclave celebrating the heritage of Adi Dravidar and Tribal communities with exhibitions and creative showcases.",
-    "demand_signal": "High community engagement with 15,000+ visitors.",
-    "source_name": "TAHDCO",
+    "summary": "Adi Dravidar & Tribal Literary and Art Conclave held at Chennai Trade Centre showcasing traditional arts, history, literature, and photography of SC/ST communities.",
+    "demand_signal": "Market and public exposure for SC/ST artisans, authors, and traditional craft businesses.",
+    "source_name": "TAHDCO Events",
     "source_url": "https://tahdco.com/events/aadhi-kalaikol-2024/",
     "flow": {
-      "what": "Literary and Art Conclave and Exhibition.",
-      "when_where": "2024-12-02 at Chennai Trade Centre, Nandambakkam.",
-      "who": "Adi Dravidar and Tribal communities and the general public.",
-      "cost_entry": "Not specified.",
-      "how_to_apply": "Open exhibition and conclave."
+      "what": "Aadhi Kalaikol Literary and Art Conclave",
+      "when_where": "2024-12-02 at Chennai Trade Centre, Nandambakkam, Chennai",
+      "who": "SC/ST artists, writers, artisans, and general public",
+      "cost_entry": "Free entry",
+      "how_to_apply": "Attend event directly or contact TAHDCO"
     }
   },
   {
@@ -557,16 +557,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "A large-scale expo for SC/ST entrepreneurs featuring 517 stalls, B2B/B2C opportunities, and a two-day conference with industry experts.",
-    "demand_signal": "High demand for market access, evidenced by 36,000+ visitors and 517 stalls.",
-    "source_name": "TAHDCO",
+    "summary": "TAHDCO organized TN BEAT EXPO 2025 at Chennai Trade Centre featuring 517 stalls, B2B/B2C networking, bank stalls, and PSU vendor opportunities for SC/ST entrepreneurs.",
+    "demand_signal": "Exhibition space and financial linkage demand for SC/ST business owners and startups.",
+    "source_name": "TAHDCO Events",
     "source_url": "https://tahdco.com/events/tn-beat-expo-2025/",
     "flow": {
-      "what": "Expo and conference for SC/ST entrepreneurs.",
-      "when_where": "2025-01-25 to 2025-01-26 at Chennai Trade Centre, Nandambakkam.",
-      "who": "SC/ST entrepreneurs, students, and experts.",
-      "cost_entry": "Not specified.",
-      "how_to_apply": "Visit or register through TAHDCO."
+      "what": "TN BEAT EXPO 2025 Exhibition & Entrepreneurship Conference",
+      "when_where": "2025-01-25 to 2025-01-26 at Chennai Trade Centre, Nandambakkam, Chennai",
+      "who": "SC/ST entrepreneurs, startups, banks, and public visitors",
+      "cost_entry": "Free admission",
+      "how_to_apply": "Register via TAHDCO portal"
     }
   },
   {
@@ -595,16 +595,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "archived",
-    "summary": "Vendor Development Programme (VDP) successfully conducted in Coimbatore to support MSME market access.",
-    "demand_signal": "High",
+    "summary": "Vendor Development Programme organized under RAMP initiative in Coimbatore for industrial networking.",
+    "demand_signal": "Market linkage and PSU vendor creation for Western TN industrial cluster.",
     "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/VDPCoimbatoreJan2025",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "Coimbatore on 31st January 2025",
-      "who": "MSMEs",
+      "when_where": "2025-01-31 at Coimbatore",
+      "who": "Engineering and manufacturing MSMEs",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit source URL for details"
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -709,16 +709,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "Vendor Development Programme (VDP) with private sector buyers like Foxconn, Sanmina, and Syrma SGS.",
-    "demand_signal": "High",
+    "summary": "Vendor Development Programme connecting MSMEs with private electronics and auto majors including Foxconn, SANMINA, SYRMA SGS, KOSTAL, ROOTS, and Motherson.",
+    "demand_signal": "Supply chain integration into major electronics EMS and automotive component manufacturers.",
     "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/VDPChennaiJune2025",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "Chennai on 13th June 2025",
-      "who": "MSMEs and buyers like Foxconn, SANMINA, SYRMA SGS, KOSTAL, ROOTS, Motherson",
+      "when_where": "2025-06-13 at Chennai",
+      "who": "Electronics and automotive component MSME suppliers",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit source URL for details"
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -1127,16 +1127,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "Vendor Development Programme (VDP) with oil and gas PSUs like IOCL, BPCL, HPCL, and CPCL.",
-    "demand_signal": "High",
+    "summary": "Vendor Development Programme matching MSMEs with IOCL, BPCL, HPCL, and CPCL.",
+    "demand_signal": "Vendor onboarding for oil, gas, and refining PSUs.",
     "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/VDPChennaiSep2025",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "Chennai on 17th September 2025",
-      "who": "MSMEs and buyers like IOCL, BPCL, HPCL, CPCL",
+      "when_where": "2025-09-17 at Chennai",
+      "who": "MSMEs producing industrial goods, safety gear, and mechanical spares",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit source URL for details"
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -1203,16 +1203,16 @@
     "town": "Chennai",
     "category": "Govt Schemes & Subsidies",
     "status": "archived",
-    "summary": "A three-day residential workshop for SC/ST youth to explore opportunities in arts and culture through training and practical learning.",
-    "demand_signal": "Significant interest in cultural entrepreneurship and skill development for youth.",
-    "source_name": "TAHDCO",
+    "summary": "A three-day residential workshop organized by TAHDCO at Chennai Trade Centre from Sept 22 to 24, 2025, providing training sessions and career orientation in arts and culture for SC/ST youth.",
+    "demand_signal": "SC/ST youth requirement for skill development in creative industries, heritage, and arts sector.",
+    "source_name": "TAHDCO Events",
     "source_url": "https://tahdco.com/events/aadhi-kalaikol-pattarai-2025/",
     "flow": {
-      "what": "Three-day residential workshop on arts and culture.",
-      "when_where": "2025-09-22 to 2025-09-24 at Chennai Trade Centre, Nandambakkam.",
-      "who": "SC/ST students and youth.",
-      "cost_entry": "Residential workshop (Government funded).",
-      "how_to_apply": "Organized by TAHDCO for eligible SC/ST youth."
+      "what": "Three-day residential workshop on arts, culture, and career opportunities",
+      "when_where": "2025-09-22 to 2025-09-24 at Chennai Trade Centre, Nandambakkam, Chennai",
+      "who": "SC/ST students and youth",
+      "cost_entry": "Fully funded residential workshop",
+      "how_to_apply": "Register through the TAHDCO portal"
     }
   },
   {
@@ -1393,16 +1393,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "Vendor Development Programme (VDP) with buyers like SAIL, HVF, AVNL, MTC, and TANGEDCO.",
-    "demand_signal": "High",
+    "summary": "Vendor Development Programme organized by FaMeTN with SAIL, HVF, AVNL, MTC, and TANGEDCO.",
+    "demand_signal": "Procurement requirement from defense heavy vehicles, steel, and power generation entities.",
     "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/vdp-chennai-october",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "Chennai on 16th October 2025",
-      "who": "MSMEs and buyers like SAIL, HVF, AVNL, MTC, TANGEDCO",
+      "when_where": "2025-10-16 at Chennai",
+      "who": "MSMEs in manufacturing, engineering, and steel fabrication",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit source URL for details"
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -1507,16 +1507,16 @@
     "town": "Madurai",
     "category": "Startup",
     "status": "archived",
-    "summary": "Training session organized by MABIF focusing on FoSTaC certification and food safety regulations for agri-food businesses.",
-    "demand_signal": "Demand for FSSAI regulatory compliance and quality assurance training.",
+    "summary": "NABARD MABIF conducts a specialized training session under the FoSTaC programme to guide food processing ventures on safety regulations.",
+    "demand_signal": "Requirement for certified food safety knowledge among food processing startups and MSMEs.",
     "source_name": "NABARD MABIF Madurai",
     "source_url": "https://www.mabif.com/events/unlocking-knowledge-with-mabifs-fostac-training-programme/",
     "flow": {
       "what": "FoSTaC Training Programme",
       "when_where": "13th November 2025, 10:00 AM – 02:00 PM at NABARD MABIF, Agricultural College & Research Institute, TNAU Campus, Madurai",
-      "who": "Food processors, handlers, and agri-entrepreneurs",
+      "who": "Food entrepreneurs, MSMEs, and agribusinesses",
       "cost_entry": "Rs. 1200/-",
-      "how_to_apply": "Apply through the MABIF portal event registration form."
+      "how_to_apply": "Register online via MABIF's event registration page."
     }
   },
   {
@@ -1545,16 +1545,16 @@
     "town": "Madurai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "Vendor Development Programme (VDP) connecting MSMEs with ISRO, Ordnance Factory, and VOC Port Trust.",
-    "demand_signal": "High",
+    "summary": "Vendor Development Programme bridging MSMEs with ISRO, Ordnance Factory, KKNPT, NLC TPL, and VOC Port Trust.",
+    "demand_signal": "High-value vendor opportunities in space tech, defense, and power sectors for southern TN enterprises.",
     "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/cdp-chennai-november-2025",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "Madurai on 23rd November 2025",
-      "who": "MSMEs and buyers like ISRO, Ordnance Factory, KKNPT, NLC TPL, VOC Port Trust",
+      "when_where": "2025-11-23 at Madurai",
+      "who": "MSMEs in southern districts of Tamil Nadu",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit source URL for details"
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -1678,16 +1678,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "Vendor Development Programme (VDP) for MSMEs to engage with BHAVINI, ICF, AAI, CMRL, and MES.",
-    "demand_signal": "High",
+    "summary": "Vendor Development Programme connecting MSMEs with BHAVINI, ICF, AAI, CMRL, and MES.",
+    "demand_signal": "Opportunities to supply transport, airport, metro rail, and defense infrastructure sectors.",
     "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/vdp-chennai-december-2025",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "Chennai on 23rd December 2025",
-      "who": "MSMEs and buyers like BHAVINI, ICF, AAI, CMRL, MES",
+      "when_where": "2025-12-23 at Chennai",
+      "who": "MSMEs in transport, rail, aviation, and engineering domains",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit source URL for details"
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -1755,15 +1755,15 @@
     "category": "Marketing",
     "status": "archived",
     "summary": "The Reverse Buyer Seller Meet (RBSM) was successfully organized on 11th & 12th January 2026 in Chennai.",
-    "demand_signal": "High demand for export market access and large-scale buyer interactions.",
+    "demand_signal": "Buyer seller networking.",
     "source_name": "FaMeTN",
     "source_url": "https://www.fametn.com/events/rbsm-chennai-jan",
     "flow": {
-      "what": "Reverse Buyer Seller Meet (RBSM)",
+      "what": "Reverse Buyer Seller Meet",
       "when_where": "11-12 January 2026 in Chennai",
-      "who": "Export-oriented MSMEs and global buyers",
-      "cost_entry": "Free",
-      "how_to_apply": "Register online through FaMeTN"
+      "who": "MSMEs and buyers",
+      "cost_entry": "Free / Check website",
+      "how_to_apply": "Visit FaMeTN website"
     }
   },
   {
@@ -1792,16 +1792,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "archived",
-    "summary": "A two-day Exhibition and Vendor Development Programme for SC/ST entrepreneurs featuring 450 stalls and connecting them with PSUs and banks.",
-    "demand_signal": "Massive demand for B2B networking, with over 30,000 visitors and 450 stalls recorded.",
-    "source_name": "TAHDCO",
+    "summary": "TN BEAT EXPO 2026 is a two-day Exhibition and Vendor Development Programme organized by TAHDCO at CODISSIA Trade Fair Complex, Coimbatore, featuring 450 stalls connecting SC/ST entrepreneurs with PSUs, banks, and B2B buyers.",
+    "demand_signal": "SC/ST enterprise demand for PSU vendor registration, bank finance, and B2B/B2C market access.",
+    "source_name": "TAHDCO Events",
     "source_url": "https://tahdco.com/events/tn-beat-expo-2026/",
     "flow": {
-      "what": "Exhibition and Vendor Development Programme for SC/ST entrepreneurs.",
-      "when_where": "2026-01-25 to 2026-01-26 at CODISSIA Trade Fair Complex, Coimbatore.",
-      "who": "SC/ST entrepreneurs, PSUs, and Banks.",
-      "cost_entry": "Not specified.",
-      "how_to_apply": "Participate as an exhibitor or visitor via TAHDCO coordination."
+      "what": "TN BEAT EXPO 2026 Exhibition & Vendor Development Programme",
+      "when_where": "2026-01-25 to 2026-01-26 at CODISSIA Trade Fair Complex, Coimbatore",
+      "who": "SC/ST entrepreneurs, MSMEs, PSUs, banks, and buyers",
+      "cost_entry": "Free entry for visitors / Stall allocation via TAHDCO",
+      "how_to_apply": "Register stall or attend via TAHDCO portal"
     }
   },
   {
@@ -1830,16 +1830,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "Vendor Development Programme featuring TNPL, TNLDC, IRCON, Chennai Port Authority, Bharath Dynamic Limited, and IGCAR.",
-    "demand_signal": "Vendor registration and supply chain integration.",
-    "source_name": "FaMeTN",
+    "summary": "Vendor Development Programme facilitating MSME vendor linkages with TNPL, TNLDC, IRCON, Chennai Port Authority, BDL, and IGCAR.",
+    "demand_signal": "Direct access to procurement processes of railways, paper mills, defense, and nuclear research facilities.",
+    "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/VDPChennaiFeb2026",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "13 February 2026 in Chennai",
-      "who": "MSMEs and government enterprises",
+      "when_where": "2026-02-13 at Chennai",
+      "who": "MSMEs looking to supply state and central PSUs",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit FaMeTN portal."
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -1926,15 +1926,15 @@
     "category": "Marketing",
     "status": "archived",
     "summary": "The 5th edition of the RBSM under the RAMP initiative was held at the Thamukam Convention Centre in Madurai.",
-    "demand_signal": "Buyer-seller interactions and export promotion.",
-    "source_name": "FaMeTN Events",
+    "demand_signal": "Buyer-seller connections.",
+    "source_name": "FaMeTN",
     "source_url": "https://www.fametn.com/events/RBSMMaduari2026",
     "flow": {
-      "what": "Reverse Buyer-Seller Meet (RBSM)",
+      "what": "Reverse Buyer Seller Meet",
       "when_where": "17-18 February 2026 at Thamukam Convention Centre, Madurai",
-      "who": "MSME manufacturers and institutional buyers",
-      "cost_entry": "Free / Refer to organizer",
-      "how_to_apply": "Visit https://www.fametn.com/events/RBSMMaduari2026"
+      "who": "MSMEs and institutional buyers",
+      "cost_entry": "Free / Check website",
+      "how_to_apply": "Visit FaMeTN website"
     }
   },
   {
@@ -1963,16 +1963,16 @@
     "town": "Madurai",
     "category": "Startup",
     "status": "archived",
-    "summary": "NABARD MABIF is hosting a one-day training program on Food Safety Training and Certification (FoSTaC) for food entrepreneurs and business operators.",
-    "demand_signal": "Demand for capacity building and food safety standard compliance in agri-business.",
+    "summary": "A full-day FoSTaC training programme by NABARD MABIF aimed at enhancing food safety awareness and standards compliance for food sector businesses.",
+    "demand_signal": "Need for formal food safety qualification and compliance among agri-food business operators in Madurai region.",
     "source_name": "NABARD MABIF Madurai",
     "source_url": "https://www.mabif.com/events/unlocking-knowledge-with-nabard-mabifs-fostac-training-programme/",
     "flow": {
       "what": "FoSTaC Training Programme",
-      "when_where": "07th March 2026, 09:00 AM – 05:00 PM at NABARD MABIF, Agricultural College & Research Institute, TNAU Campus, Madurai",
-      "who": "Food processing startups, FPOs, and food business operators",
-      "cost_entry": "Not explicitly stated in event snippet",
-      "how_to_apply": "Register online via the official MABIF event link."
+      "when_where": "07th March 2026, 09:00 AM – 05:00 PM at NABARD MABIF, Agricultural College & Research Institute, Madurai",
+      "who": "Agri-food entrepreneurs, MSMEs, and food handlers",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Register through the event link on MABIF's portal."
     }
   },
   {
@@ -1982,16 +1982,16 @@
     "town": "Chennai",
     "category": "Govt Schemes & Subsidies",
     "status": "archived",
-    "summary": "A fully funded AI and Cloud computing training program for SC/ST youth with placement support provided by the Government of Tamil Nadu.",
-    "demand_signal": "High demand for cloud computing and AI skills with guaranteed placement support.",
-    "source_name": "TAHDCO",
+    "summary": "Fully funded by the Government of Tamil Nadu for SC/ST youth, this AWS re/start program in Chennai offers training in AI, cloud computing, and digital skills along with job placement support.",
+    "demand_signal": "High demand for free government-sponsored tech training in cloud computing and AI for SC/ST youth.",
+    "source_name": "TAHDCO Events",
     "source_url": "https://tahdco.com/events/aws-re-start-ai-programmer-program/",
     "flow": {
-      "what": "Training in AI, Cloud computing and digital skills.",
-      "when_where": "Starts 2026-03-11 at Chennai.",
-      "who": "SC/ST youth.",
-      "cost_entry": "Fully funded by GOVT. of Tamil Nadu.",
-      "how_to_apply": "Apply through the TAHDCO portal."
+      "what": "AWS re/start AI Programmer training with placement support",
+      "when_where": "2026-03-11 in Chennai",
+      "who": "SC/ST youth of Tamil Nadu",
+      "cost_entry": "Fully funded by Government of Tamil Nadu",
+      "how_to_apply": "Apply through the TAHDCO portal event link"
     }
   },
   {
@@ -2001,16 +2001,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "archived",
-    "summary": "A workshop covering SEO, Social Media Marketing, and E-Commerce strategies with certification upon completion.",
-    "demand_signal": "Strong interest in digital transformation and online sales strategies for entrepreneurs.",
-    "source_name": "TAHDCO",
+    "summary": "A workshop organized by TAHDCO on Digital Marketing & E-Commerce in Coimbatore starting March 18, 2026, teaching SEO, social media marketing, and e-commerce strategies with certification upon completion.",
+    "demand_signal": "Demand among small businesses and youth for digital sales channels, SEO, and social media marketing skills.",
+    "source_name": "TAHDCO Events",
     "source_url": "https://tahdco.com/events/digital-marketing-e-commerce-workshop/",
     "flow": {
-      "what": "Workshop on SEO, Social Media Marketing and E-Commerce strategies.",
-      "when_where": "Starts 2026-03-18 at Coimbatore.",
-      "who": "Aspiring entrepreneurs and marketing professionals.",
-      "cost_entry": "Certificate provided on completion.",
-      "how_to_apply": "Register via the TAHDCO website."
+      "what": "Digital Marketing & E-Commerce Workshop with completion certificate",
+      "when_where": "2026-03-18 in Coimbatore",
+      "who": "SC/ST entrepreneurs, MSMEs, and youth",
+      "cost_entry": "Free / Govt-sponsored workshop",
+      "how_to_apply": "Register on the TAHDCO portal event page"
     }
   },
   {
@@ -2020,16 +2020,16 @@
     "town": "Madurai",
     "category": "Govt Schemes & Subsidies",
     "status": "archived",
-    "summary": "A hands-on training bootcamp focusing on Python, Data Analysis, and Machine Learning models, including job placement assistance.",
-    "demand_signal": "High demand for advanced technical skills and placement support among SC/ST youth.",
-    "source_name": "TAHDCO",
+    "summary": "TAHDCO is offering a hands-on Data Science & Machine Learning Bootcamp in Madurai starting March 25, 2026, covering Python, Data Analysis, and ML models along with job placement assistance.",
+    "demand_signal": "Demand for technical skill development and placement opportunities in AI and machine learning for SC/ST youth.",
+    "source_name": "TAHDCO Events",
     "source_url": "https://tahdco.com/events/data-science-machine-learning-bootcamp/",
     "flow": {
-      "what": "Hands-on training in Python, Data Analysis and ML models.",
-      "when_where": "Starts 2026-03-25 at Madurai.",
-      "who": "SC/ST youth and job seekers.",
-      "cost_entry": "Not specified (likely government-funded).",
-      "how_to_apply": "Apply through the TAHDCO event portal link."
+      "what": "Data Science & Machine Learning Bootcamp with job placement support",
+      "when_where": "2026-03-25 in Madurai",
+      "who": "SC/ST candidates and job seekers interested in data science",
+      "cost_entry": "Free / Government-sponsored training",
+      "how_to_apply": "Apply online via the TAHDCO portal event link"
     }
   },
   {
@@ -2134,16 +2134,16 @@
     "town": "Hosur",
     "category": "Marketing",
     "status": "archived",
-    "summary": "India Horti Expo 2026 organized by United Trade Fairs India Private Limited focuses on industries such as Agri Exhibition, Building Expo, Automobile Expo, Engineering Trade Show, and Interior and Exterior Expo.",
-    "demand_signal": "High demand for exhibitors, sponsors, and visitors looking for world-class agricultural and industrial technology events.",
+    "summary": "India Horti Expo 2026 focuses on the agricultural sector, covering exhibitions, trade shows, seminars, and conferences on agri exhibitions, building expos, automobile expos, engineering trade shows, and interior and exterior expos.",
+    "demand_signal": "High demand for agricultural technology, machinery, and networking among growers, suppliers, and industry professionals.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/152036/india-horti-expo.html",
     "flow": {
       "what": "India Horti Expo 2026",
       "when_where": "Fri, 19 Jun, 2026 - Sun, 21 Jun, 2026 at Hosur Exhibition Center, Hosur, India",
-      "who": "Exhibitors, sponsors, visitors, owners, dealers, distributors, manufacturers, exporters, importers, and traders",
-      "cost_entry": "Paid / Registration required",
-      "how_to_apply": "Visit the official TradeIndia link to view details and register."
+      "who": "Organized by United Trade Fairs India Private Limited (UTFI) for exhibitors, sponsors, visitors, owners, dealers, and manufacturers.",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Register via the official TradeIndia link or contact the event organizer."
     }
   },
   {
@@ -2154,15 +2154,15 @@
     "category": "Marketing",
     "status": "archived",
     "summary": "Vendor Development Programme connecting MSMEs with BEL, FACT, NIOT, and TANCEM.",
-    "demand_signal": "Market linkage for local manufacturing units.",
-    "source_name": "FaMeTN",
+    "demand_signal": "Procurement opportunities in electronics, ocean technology, chemicals, and cement manufacturing.",
+    "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/vdp-chennai-June-2026",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "30 June 2026 in Chennai",
-      "who": "MSMEs and PSUs",
+      "when_where": "2026-06-30 at GRT, Chennai",
+      "who": "MSMEs manufacturing industrial equipment and goods",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit FaMeTN website."
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -2210,16 +2210,16 @@
     "town": "Madurai",
     "category": "Startup",
     "status": "archived",
-    "summary": "NABARD MABIF is conducting a FoSTaC (Food Safety Training and Certification) programme to train food processing entrepreneurs and MSMEs on food safety standards and compliance.",
-    "demand_signal": "Demand for FSSAI compliance certification and food safety training for agri-food enterprises.",
+    "summary": "NABARD MABIF is organizing a Food Safety Training and Certification (FoSTaC) programme at the TNAU Campus in Madurai to help food entrepreneurs and MSMEs comply with food safety standards.",
+    "demand_signal": "High demand among food processing startups and agri-MSMEs for mandatory food safety training and FSSAI-aligned certification.",
     "source_name": "NABARD MABIF Madurai",
     "source_url": "https://www.mabif.com/events/unlocking-knowledge-with-mabifs-fostac-training-programme-2/",
     "flow": {
       "what": "FoSTaC Training Programme",
       "when_where": "04th July 2026, 10:00 AM – 02:00 PM at NABARD MABIF, Agricultural College & Research Institute, TNAU Campus, Madurai",
-      "who": "Agri-food business operators, MSMEs, and food startups",
+      "who": "Food processing startups, MSMEs, and food business operators",
       "cost_entry": "Rs. 1200/-",
-      "how_to_apply": "Register online via the event link on MABIF's portal."
+      "how_to_apply": "Register via the MABIF event page link."
     }
   },
   {
@@ -2343,16 +2343,16 @@
     "town": "Karur",
     "category": "Marketing",
     "status": "archived",
-    "summary": "The 6th edition of the Reverse Buyer Seller Meet (RBSM) under the RAMP initiative was successfully conducted on 30th & 31st July 2026 in Karur.",
-    "demand_signal": "Export and textile buyer connections needed in Karur.",
+    "summary": "The 6th edition of the RBSM under the RAMP initiative was successfully conducted on 30th & 31st July 2026.",
+    "demand_signal": "Reverse buyer seller meet for market access.",
     "source_name": "FaMeTN",
     "source_url": "https://www.fametn.com/events/rsbsm-karur",
     "flow": {
-      "what": "6th edition of RBSM under RAMP initiative",
+      "what": "Reverse Buyer Seller Meet (RBSM)",
       "when_where": "30-31 July 2026 in Karur",
-      "who": "Textile, home-textile MSMEs, and global buyers",
-      "cost_entry": "Free",
-      "how_to_apply": "Apply through FaMeTN RAMP portal"
+      "who": "MSME manufacturers and buyers",
+      "cost_entry": "Free / Check website",
+      "how_to_apply": "Visit FaMeTN website"
     }
   },
   {
@@ -2362,16 +2362,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "archived",
-    "summary": "The 12th Edition of the Vendor Development Programme (VDP) focused on engineering and manufacturing MSMEs in Coimbatore.",
-    "demand_signal": "Procurement opportunities with Powergrid, TANGEDCO, NLC, and SAIL.",
-    "source_name": "FaMeTN",
+    "summary": "The 12th Edition of Vendor Development Programme connecting MSMEs with Powergrid, TANGEDCO, NLC India, SAIL, and BEML.",
+    "demand_signal": "High demand for local MSME suppliers across power and heavy engineering PSUs.",
+    "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/vdp",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "20 August 2026 in Coimbatore",
-      "who": "Coimbatore MSMEs and large public sector buyers",
+      "when_where": "2026-08-20 at Coimbatore",
+      "who": "MSMEs in engineering, electrical, and industrial sectors",
       "cost_entry": "Not specified",
-      "how_to_apply": "Register via FaMeTN portal."
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -2476,16 +2476,16 @@
     "town": "Thoothukudi",
     "category": "Marketing",
     "status": "archived",
-    "summary": "The 13th Vendor Development Programme was conducted in Thoothukudi connecting local enterprises with major port and power entities.",
-    "demand_signal": "Local MSME vendor registration and procurement linkage.",
-    "source_name": "FaMeTN",
+    "summary": "The 13th Vendor Development Programme connecting MSMEs with VOC Port Authority, Kudankulam Nuclear Power Plant, NTPL, BHEL, and Zirconium Complex.",
+    "demand_signal": "Procurement and supply opportunities with major public sector undertakings in the Thoothukudi region.",
+    "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/vdp%20thoothukudi",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "18 September 2026 at SRM Hotel, Thoothukudi",
-      "who": "MSMEs and PSUs like VOC Port, KKNPP, NTPL",
+      "when_where": "2026-09-18 at SRM Hotel, Thoothukudi",
+      "who": "MSMEs interested in supplying to PSUs and port authorities",
       "cost_entry": "Not specified",
-      "how_to_apply": "Check FaMeTN events portal."
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -2569,18 +2569,18 @@
     "event_date": "2026-10-14",
     "district": "Madurai",
     "town": "Madurai",
-    "category": "Govt Schemes & Subsidies",
+    "category": "Marketing",
     "status": "archived",
-    "summary": "The Expo aimed to spread knowledge on Intellectual Property Rights (IPR) and showcase successful Geographical Indication (GI) registrations.",
-    "demand_signal": "Growing need for IPR awareness and GI registration protection among regional enterprises.",
+    "summary": "The Expo aimed to spread knowledge on IPR and showcase successful Geographical Indication (GI) registrations.",
+    "demand_signal": "Intellectual Property Rights awareness for MSMEs.",
     "source_name": "FaMeTN",
     "source_url": "https://www.fametn.com/events/iprexpo2026",
     "flow": {
       "what": "IPR Expo 2026",
       "when_where": "14 October 2026 at Thamukkam Convention Centre, Madurai",
-      "who": "MSMEs, artisans, and innovators",
-      "cost_entry": "Free",
-      "how_to_apply": "Visit FaMeTN website for participation details"
+      "who": "MSME entrepreneurs and innovators",
+      "cost_entry": "Free / Check website",
+      "how_to_apply": "Visit FaMeTN website"
     }
   },
   {
@@ -2629,15 +2629,15 @@
     "category": "Marketing",
     "status": "archived",
     "summary": "Madurai Book Fair 2026 scheduled to be held from 13.11.2026 to 23.11.2026, offering platforms for publishers, booksellers, and MSMEs in the literary and publishing sector.",
-    "demand_signal": "High demand for publishing, printing, and retail MSME stalls and public participation.",
+    "demand_signal": "Exhibition space and commercial engagement for publishers and local vendors.",
     "source_name": "Madurai NIC Portal",
     "source_url": "https://madurai.nic.in/ta/bookfair2026/",
     "flow": {
-      "what": "Madurai Book Fair 2026 exhibition and sales event",
-      "when_where": "13.11.2026 to 23.11.2026 at Madurai",
+      "what": "Madurai Book Fair 2026",
+      "when_where": "13.11.2026 to 23.11.2026 in Madurai",
       "who": "Publishers, booksellers, authors, and general public",
-      "cost_entry": "Free or nominal entry as per district administration guidelines",
-      "how_to_apply": "Visit the official Madurai district portal link for stall booking and event registration details."
+      "cost_entry": "Check official website for entry or stall booking fees",
+      "how_to_apply": "Visit https://madurai.nic.in/ta/bookfair2026/ for details."
     }
   },
   {
@@ -2715,16 +2715,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "The 14th Vendor Development Programme provided market access and networking opportunities for MSMEs.",
-    "demand_signal": "Bridging information gap between MSMEs and large procurement agencies.",
-    "source_name": "FaMeTN",
+    "summary": "The 14th Vendor Development Programme by FaMeTN connecting MSMEs with CPCL, HPCL, BDL, Ashok Leyland, and other major buyers.",
+    "demand_signal": "Connects MSMEs to major buyers like CPCL, HPCL, BDL, and Ashok Leyland for indigenisation and procurement.",
+    "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/vdpchennaion24nov",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "24 November 2026 at Hotel Grand by GRT, Chennai",
-      "who": "MSMEs and large industries",
+      "when_where": "2026-11-24 at Hotel Grand by GRT, Chennai",
+      "who": "Micro and Small Enterprises in manufacturing and supply",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit FaMeTN website."
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -2899,6 +2899,25 @@
       "who": "Tamil Nadu MSMEs, rural/taluk entrepreneurs, SHGs & contractors",
       "cost_entry": "Rural block-level MSME & citizen service camp",
       "how_to_apply": "Click 'Open Official Source' below to view circular, eligibility, or registration form."
+    }
+  },
+  {
+    "title": "BLOOD DONATION TENTATIVE CAMP SCHEDULE",
+    "event_date": "2026-12-01",
+    "district": "Krishnagiri",
+    "town": "Krishnagiri",
+    "category": "Govt Schemes & Subsidies",
+    "status": "archived",
+    "summary": "Tentative blood donation camp schedule organized in Krishnagiri district spanning from December 1, 2026 to March 31, 2027.",
+    "demand_signal": "High demand for community participation and health camp coordination",
+    "source_name": "Krishnagiri NIC Portal",
+    "source_url": "https://cdn.s3waas.gov.in/s37eacb532570ff6858afd2723755ff790/uploads/2026/12/17968839903873.pdf",
+    "flow": {
+      "what": "Blood Donation Tentative Camp Schedule",
+      "when_where": "Krishnagiri district, 2026-12-01 to 2027-03-31",
+      "who": "General Public / Donors",
+      "cost_entry": "Free",
+      "how_to_apply": "Check the schedule PDF online and visit the designated camp locations"
     }
   },
   {
@@ -3254,16 +3273,16 @@
     "town": "Salem",
     "category": "Govt Schemes & Subsidies",
     "status": "archived",
-    "summary": "Distribution of grass cutting equipment to livestock farmers in Salem district with a 50% government subsidy.",
-    "demand_signal": "High demand for agricultural and livestock mechanization support.",
-    "source_name": "Salem NIC Notices",
+    "summary": "Distribution of grass cutting equipment to livestock farmers at a 50% subsidy.",
+    "demand_signal": "High demand for livestock farmers seeking mechanized farming tools at reduced costs.",
+    "source_name": "Salem District Administration",
     "source_url": "https://salem.nic.in/provision-of-grass-cutting-equipment-to-livestock-farmers-at-50-subsidy-in-salem-district-10-12-2026/",
     "flow": {
       "what": "Grass Cutting Equipment at 50% Subsidy",
-      "when_where": "2026-12-10 in Salem District",
-      "who": "Livestock farmers in Salem",
-      "cost_entry": "50% subsidized cost for farmers",
-      "how_to_apply": "Apply through the respective animal husbandry department offices in Salem."
+      "when_where": "2026-12-10 at Salem",
+      "who": "Livestock farmers in Salem district",
+      "cost_entry": "50% subsidized cost",
+      "how_to_apply": "Eligible farmers can apply through the local animal husbandry department."
     }
   },
   {
@@ -12524,18 +12543,18 @@
     "event_date": "2026-12-19",
     "district": "Salem",
     "town": "Salem",
-    "category": "Marketing",
+    "category": "Govt Schemes & Subsidies",
     "status": "archived",
-    "summary": "TANSIDCO has announced the sale of commercial and industrial plots in Salem for business development.",
-    "demand_signal": "High",
-    "source_name": "Salem NIC",
+    "summary": "SIDCO announcement regarding the sale of commercial and industrial plots for MSMEs.",
+    "demand_signal": "High demand for MSMEs looking for industrial land and plots to set up manufacturing units.",
+    "source_name": "Salem District Administration",
     "source_url": "https://salem.nic.in/sidco-commercial-and-industrial-plots-sales-19-12-2026/",
     "flow": {
-      "what": "Sale of industrial and commercial plots",
-      "when_where": "SIDCO Industrial Estates in Salem",
-      "who": "MSMEs and Industrialists",
-      "cost_entry": "As per SIDCO plot rates",
-      "how_to_apply": "Apply through the SIDCO portal or the link provided in the notice."
+      "what": "Commercial and Industrial Plots Sales by SIDCO",
+      "when_where": "2026-12-19 at Salem",
+      "who": "MSMEs, industrialists, and business owners",
+      "cost_entry": "Plot purchase rates apply",
+      "how_to_apply": "Interested parties can apply or check details via the SIDCO / Salem district portal."
     }
   },
   {
@@ -14179,16 +14198,16 @@
     "town": "Salem",
     "category": "Govt Schemes & Subsidies",
     "status": "archived",
-    "summary": "The government is offering a 50% subsidy for the establishment of pig farms in Salem district to promote livestock entrepreneurship.",
-    "demand_signal": "Medium",
-    "source_name": "Salem NIC",
+    "summary": "Government scheme providing 50% subsidy for the establishment of pig farms in Salem district.",
+    "demand_signal": "High demand for agricultural and livestock farmers seeking financial subsidies.",
+    "source_name": "Salem District Administration",
     "source_url": "https://salem.nic.in/scheme-for-establishment-of-pig-farms-with-50-subsidy-22-12-2026/",
     "flow": {
-      "what": "50% subsidy for pig farm establishment",
-      "when_where": "Salem District",
-      "who": "Livestock farmers and entrepreneurs",
-      "cost_entry": "50% beneficiary contribution",
-      "how_to_apply": "Contact the Animal Husbandry department or follow the instructions in the notice link."
+      "what": "Pig Farm Establishment with 50% Subsidy",
+      "when_where": "2026-12-22 at Salem",
+      "who": "Farmers and entrepreneurs in Salem district",
+      "cost_entry": "Subsidized scheme",
+      "how_to_apply": "Applications can be submitted through the local animal husbandry or relevant district department office."
     }
   },
   {
@@ -14255,16 +14274,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "The 15th Vendor Development Programme connecting MSMEs with large industries and PSUs was conducted in Chennai.",
-    "demand_signal": "Connect MSMEs with large buyers and PSUs to showcase manufacturing capabilities.",
-    "source_name": "FaMeTN",
+    "summary": "The 15th Vendor Development Programme conducted by FaMeTN to connect MSMEs with large industries and PSUs.",
+    "demand_signal": "Opportunity for MSMEs to showcase manufacturing capabilities and secure procurement orders from major buyers.",
+    "source_name": "FaMeTN RAMP VDP",
     "source_url": "https://www.fametn.com/events/VDPChennaiDec2026",
     "flow": {
       "what": "Vendor Development Programme",
-      "when_where": "22 December 2026 at Hotel Accord, Chennai",
-      "who": "MSMEs and large buyers/PSUs",
+      "when_where": "2026-12-22 at Hotel Accord, Chennai",
+      "who": "MSMEs seeking procurement connections with PSUs and large corporates",
       "cost_entry": "Not specified",
-      "how_to_apply": "Visit FaMeTN RAMP portal for details."
+      "how_to_apply": "Register via the official FaMeTN portal event page"
     }
   },
   {
@@ -16305,22 +16324,22 @@
     }
   },
   {
-    "title": "Chamber Trade Fair 2026 (CTF 2026) Madurai",
+    "title": "Chamber Trade Fair 2026 (CTF 2026) - Madurai",
     "event_date": "2026-12-24",
     "district": "Madurai",
     "town": "Madurai",
     "category": "Marketing",
     "status": "archived",
-    "summary": "The Tamil Nadu Chamber of Commerce & Industry (TNCCI), in association with the Madurai Economic Chamber, is organizing Chamber Trade Fair 2026, a 5-day mega trade and shopping exhibition featuring over 100 air-conditioned stalls for manufacturers, retailers, and MSMEs across home appliances, textiles, electronics, handicrafts, and specialty foods.",
-    "demand_signal": "High demand for stall bookings from MSMEs, manufacturers, and retailers seeking to market products, build brand visibility, expand distribution networks, and directly connect with consumers.",
-    "source_name": "TN Chamber of Commerce and Industry",
+    "summary": "The Tamil Nadu Chamber of Commerce & Industry (TNCCI) in association with Madurai Economic Chamber is organizing CTF 2026, a 5-day mega trade and shopping exhibition featuring over 100 air-conditioned stalls, diverse product displays, and high visitor footfall.",
+    "demand_signal": "High demand for stall spaces by manufacturers, retailers, and MSMEs to showcase consumer goods, build B2B networks, and find regional distributors in Tamil Nadu.",
+    "source_name": "Tamil Nadu Chamber of Commerce and Industry",
     "source_url": "https://www.tnchamber.in/ctf-2026",
     "flow": {
-      "what": "Mega 5-day trade and shopping exhibition showcasing business innovations, consumer goods, appliances, fashion, electronics, and handicrafts.",
+      "what": "5-day mega trade & shopping exhibition covering household appliances, fashion, textiles, electronics, handicrafts, specialty foods, furniture, and fitness equipment.",
       "when_where": "December 24–28, 2026 at Tamukkam Convention Centre, Madurai.",
-      "who": "Open to manufacturers, dealers, entrepreneurs, retailers, and the general public. Organized by TNCCI & MEC.",
-      "cost_entry": "Free entry pass for visitors with bumper prizes; stall space fees apply for exhibitors.",
-      "how_to_apply": "Exhibitors can register and book stalls online at https://www.tnchamber.in/exhibitor."
+      "who": "Exhibitors (manufacturers, dealers, MSMEs, entrepreneurs) and general public visitors.",
+      "cost_entry": "Free entry for visitors; stall booking fees apply for exhibitors.",
+      "how_to_apply": "Exhibitors can book stalls online via https://www.tnchamber.in/exhibitor or contact TNCCI at contact@tnchamber.in / 0452-2626752."
     }
   },
   {
@@ -20931,16 +20950,16 @@
     "town": "Salem",
     "category": "Investment",
     "status": "archived",
-    "summary": "The Salem district administration has announced the Singapengal Investment Fund specifically for Women Self Help Groups (SHGs) to support their financial and entrepreneurial growth.",
-    "demand_signal": "High",
-    "source_name": "Salem NIC",
+    "summary": "Singapengal Investment Fund launched for Women Self Help Groups in Salem district.",
+    "demand_signal": "High demand for women entrepreneurs and SHGs seeking investment support.",
+    "source_name": "Salem District Administration",
     "source_url": "https://salem.nic.in/notice/singapengal-investment-fund-for-women-self-help-group-29-12-2026/",
     "flow": {
-      "what": "Investment fund for women SHGs",
-      "when_where": "Announced on 2026-12-29 in Salem",
-      "who": "Women Self Help Groups (SHGs)",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Interested SHGs should refer to the official notice link for application procedures."
+      "what": "Singapengal Investment Fund for Women Self Help Groups",
+      "when_where": "2026-12-29 at Salem",
+      "who": "Women Self Help Groups in Salem district",
+      "cost_entry": "Free",
+      "how_to_apply": "Eligible groups can apply through the respective district portal or department offices."
     }
   },
   {
@@ -20960,6 +20979,25 @@
       "who": "Aspiring entrepreneurs and students in Karur",
       "cost_entry": "Free to check details; loan terms apply",
       "how_to_apply": "Visit the official link or contact local district administrative offices for loan processing."
+    }
+  },
+  {
+    "title": "Online Applications Invited for Starting New ITIs, Renewal of Recognition and Introduction of New Trades for 2027–2028",
+    "event_date": "2026-12-29",
+    "district": "Coimbatore",
+    "town": "Coimbatore",
+    "category": "Govt Schemes & Subsidies",
+    "status": "archived",
+    "summary": "Online applications are invited for the academic year 2027–2028 to establish new Industrial Training Institutes (ITIs), renew recognition of existing ITIs, and introduce new trades or additional units.",
+    "demand_signal": "Demand for skill development infrastructure, industrial training establishment, and trade expansion.",
+    "source_name": "Coimbatore District Administration",
+    "source_url": "https://coimbatore.nic.in/online-applications-invited-for-starting-new-itis-renewal-of-recognition-and-introduction-of-new-trades-for-the-academic-year-2027-2028-last-date-28-02-2027/",
+    "flow": {
+      "what": "Application process for starting new ITIs, renewing recognition, and introducing new trades or additional units.",
+      "when_where": "Published on 2026-12-29 with last date to apply on 2027-02-28; Online via www.skilltraining.tn.gov.in.",
+      "who": "Interested educational institutions, trusts, and organizations seeking ITI recognition or expansion.",
+      "cost_entry": "Online application details available on portal.",
+      "how_to_apply": "Apply through the official portal www.skilltraining.tn.gov.in before the deadline of 28.02.2027."
     }
   },
   {
@@ -22139,18 +22177,18 @@
     "event_date": "2026-12-30",
     "district": "Nagapattinam",
     "town": "Esanoor",
-    "category": "Marketing",
+    "category": "Govt Schemes & Subsidies",
     "status": "upcoming",
-    "summary": "Micro Job Fair hosted at Arifa polytechnic clg-esanoor by Arifa institute of technology.",
-    "demand_signal": "High demand for local employment opportunities matching job seekers with private employers.",
+    "summary": "Nagapattinam District Employment Office is hosting a Micro Job Fair at Arifa Polytechnic College in Esanoor on December 30, 2026.",
+    "demand_signal": "Local private companies and MSMEs recruiting candidates across various roles.",
     "source_name": "TN DEO District Job Melas",
     "source_url": "https://www.tnprivatejobs.tn.gov.in/candidate/Home/ca_jobfairlist_single/272612180042",
     "flow": {
       "what": "Micro Job Fair",
-      "when_where": "30/12/2026 from 09:00 AM to 03:00 PM at Arifa polytechnic clg-esanoor, Nagapattinam",
-      "who": "Job seekers and private employers",
+      "when_where": "2026-12-30 (09:00 AM to 03:00 PM) at Arifa Polytechnic College, Esanoor, Nagapattinam",
+      "who": "Job seekers and private sector employers",
       "cost_entry": "Free",
-      "how_to_apply": "Register and apply via the online portal link"
+      "how_to_apply": "Attend directly at the venue or register on the TN Private Jobs portal."
     }
   },
   {
@@ -24586,6 +24624,63 @@
     }
   },
   {
+    "title": "Live Auction Sale of Bus Stand Shop No. 57 (Lot No - 57.0 #58573229)",
+    "event_date": "2026-12-30",
+    "district": "Statewide (All TN)",
+    "town": "Statewide (All TN)",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live government e-auction for commercial allotment and sale of Bus Stand Shop No. 57 in Tamil Nadu.",
+    "demand_signal": "Demand for commercial retail spaces and shop leasing in public transport hubs.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573229/d0cfc34555549c0e7368106b6f815ddd",
+    "flow": {
+      "what": "Auction sale of commercial space at Bus Stand Shop No. 57.",
+      "when_where": "Closing on December 30, 2026, in Tamil Nadu.",
+      "who": "Retail shopkeepers, micro-enterprises, and commercial vendors.",
+      "cost_entry": "Refer to tender document.",
+      "how_to_apply": "Register and bid online via the TenderDetail auction portal."
+    }
+  },
+  {
+    "title": "Live Auction Sale of Bus Stand Shop No. 1 (Lot No - 1.0 #58573462)",
+    "event_date": "2026-12-30",
+    "district": "Statewide (All TN)",
+    "town": "Statewide (All TN)",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Commercial property e-auction tender for allotment of Bus Stand Shop No. 1 under Tamil Nadu government department assets.",
+    "demand_signal": "Demand for commercial shop premises at public bus stands.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58573462/cc56dc49232e28e89a3d2dcdbf977bea",
+    "flow": {
+      "what": "Auction sale of commercial space at Bus Stand Shop No. 1.",
+      "when_where": "Closing on December 30, 2026, in Tamil Nadu.",
+      "who": "Local business owners and retail operators.",
+      "cost_entry": "Refer to tender document.",
+      "how_to_apply": "Submit bids online via the TenderDetail e-procurement link."
+    }
+  },
+  {
+    "title": "Live Auction Sale of Daily Market No. 41 (Lot No - 41.0 #58572433)",
+    "event_date": "2026-12-30",
+    "district": "Statewide (All TN)",
+    "town": "Statewide (All TN)",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Auction sale of commercial daily market property space No. 41 managed by government departments in Tamil Nadu.",
+    "demand_signal": "Demand for daily market shop allotments and commercial stalls.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58572433/a44c5487e5c7ed50025c17e414b1750d",
+    "flow": {
+      "what": "Live property auction for Daily Market space No. 41.",
+      "when_where": "Closing on December 30, 2026, in Tamil Nadu.",
+      "who": "Daily market vendors, vegetable/grocery traders, and MSMEs.",
+      "cost_entry": "Refer to tender document.",
+      "how_to_apply": "Participate in the online bid submission via TenderDetail."
+    }
+  },
+  {
     "id": "8857daaca972",
     "title": "CONSTRUCTION OF NEW TOILET FOR VETERINARY DISPENSARY AT RAMANATHAPURAM OF COIMBATORE ",
     "category": "Tenders",
@@ -25378,22 +25473,22 @@
     }
   },
   {
-    "title": "Tirupathur micro Job Fair - 31.12.2026",
+    "title": "Tirupathur Micro Job Fair - 31.12.2026",
     "event_date": "2026-12-31",
     "district": "Tirupattur",
     "town": "Tirupattur",
-    "category": "Marketing",
+    "category": "Govt Schemes & Subsidies",
     "status": "upcoming",
-    "summary": "Tirupathur District Employment and Career Guidance Centre is organizing a micro job fair at the Collectorate C Block premises to fulfill regional private employer requirements.",
-    "demand_signal": "Hiring drive by local enterprises and small businesses in Tirupattur district.",
+    "summary": "District Employment and Career Guidance Centre is conducting a Micro Job Fair at the Collectorate Campus in Tirupattur on December 31, 2026.",
+    "demand_signal": "Private employers in Tirupattur looking to hire local workforce.",
     "source_name": "TN DEO District Job Melas",
     "source_url": "https://www.tnprivatejobs.tn.gov.in/candidate/Home/ca_jobfairlist_single/372612230053",
     "flow": {
-      "what": "Micro Job Fair for private sector jobs.",
-      "when_where": "2026-12-31, 09:00 AM to 03:00 PM at District Employment and Career Guidance Centre, Ground Floor, C Block, Collectorate, Tirupattur.",
-      "who": "Job seekers and registered private employers in Tirupattur district.",
-      "cost_entry": "Free entry",
-      "how_to_apply": "Candidates can apply via TN Private Jobs portal or walk in with necessary identity proofs and qualification documents."
+      "what": "Micro Job Fair",
+      "when_where": "2026-12-31 (09:00 AM to 03:00 PM) at District Employment and Career Guidance Centre, Ground Floor, C Block, Collectorate, Tirupattur",
+      "who": "Job seekers and private employers in Tirupattur district",
+      "cost_entry": "Free",
+      "how_to_apply": "Visit the venue or apply via TN Private Jobs portal."
     }
   },
   {
@@ -25479,16 +25574,16 @@
     "town": "Pappireddipatti",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Special repairs to painting in Taluk Office at Pappireddipatti in Dharmapuri District.",
-    "demand_signal": "High",
+    "summary": "Tender for special repair works including painting at the Taluk Office in Pappireddipatti.",
+    "demand_signal": "Small-scale renovation and painting contract.",
     "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59060126/506b74f5f1b69c59778bd24eacbc8664",
     "flow": {
-      "what": "Painting and repair work",
-      "when_where": "Closes Dec 31, 2026, at Pappireddipatti Taluk Office",
-      "who": "Government Departments",
-      "cost_entry": "₹ 6.29 Lakh",
-      "how_to_apply": "Participate online through e-Procurement website"
+      "what": "Painting and special repairs",
+      "when_where": "Taluk Office, Pappireddipatti, Dharmapuri",
+      "who": "Housing Urban and Rular Development",
+      "cost_entry": "6.29 Lakh",
+      "how_to_apply": "Online submission of technical bids and BOQ"
     }
   },
   {
@@ -25606,22 +25701,22 @@
     }
   },
   {
-    "title": "Auction Sale of Fire Affected Salvage - Building Materials",
+    "title": "Auction Sale of Fire Affected Salvage Building Materials",
     "event_date": "2026-12-31",
     "district": "Tiruppur",
     "town": "Tiruppur",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Auction for fire-affected salvage including building materials, purlins, trusses, and roofing sheets (Iron and Steel).",
-    "demand_signal": "Medium",
+    "summary": "Government department live auction sale for fire-affected salvage items including building materials, purlins, trusses, and roofing sheets.",
+    "demand_signal": "Scrap metal, iron, steel, and salvage materials purchasing opportunity.",
     "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59127388/e09896c59d32686a9496473526b06c40",
     "flow": {
-      "what": "Auction of metal salvage (Iron and Steel)",
-      "when_where": "Closes on 2026-12-31 in Tiruppur",
-      "who": "Government Departments",
-      "cost_entry": "Refer Document",
-      "how_to_apply": "Register and participate in the auction through the provided source link."
+      "what": "Auction sale of salvage building materials and structural steel",
+      "when_where": "Bidding closes on Dec 31, 2026, Tiruppur",
+      "who": "Scrap dealers and recycling enterprises",
+      "cost_entry": "Refer to official auction document",
+      "how_to_apply": "Register and place auction bids online via tender portal"
     }
   },
   {
@@ -25660,6 +25755,82 @@
       "who": "Government Departments",
       "cost_entry": "Refer Document",
       "how_to_apply": "Participate online through the e-Procurement/auction platform."
+    }
+  },
+  {
+    "title": "Bids Are invited for Monthly Basis Cab Taxi Hiring Services - Muv; 1500 Km X 320 Hours; Local 24*7",
+    "event_date": "2026-12-31",
+    "district": "Salem",
+    "town": "Salem",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Bids Are invited for Monthly Basis Cab Taxi Hiring Services - Muv; 1500 Km X 320 Hours; Local 24*7 valued at ₹ 4.40 Lakh.",
+    "demand_signal": "Cab and taxi hiring services requirement for government departments.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59174926/ea7eee42c5e3be7e78d02db975e5629e",
+    "flow": {
+      "what": "Monthly Basis Cab Taxi Hiring Services",
+      "when_where": "Salem, closing on Dec 31, 2026",
+      "who": "Government Departments",
+      "cost_entry": "₹ 4.40 Lakh",
+      "how_to_apply": "Participate via GeM portal"
+    }
+  },
+  {
+    "title": "Tender For Supply Of Construction Materials For Rural Building Works In All Village Panchayats Of Yercaud Panchayat Union",
+    "event_date": "2026-12-31",
+    "district": "Salem",
+    "town": "Yercaud",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Tender For Supply Of Construction Materials For Rural Building Works In All Village Panchayats Of Yercaud Panchayat Union.",
+    "demand_signal": "Supply of construction materials for rural development works.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59047693/2cf01acdcbeab9ddf01383ee0d6c5ded",
+    "flow": {
+      "what": "Supply Of Construction Materials For Rural Building Works",
+      "when_where": "Yercaud Panchayat Union, closing on Dec 31, 2026",
+      "who": "Local Bodies",
+      "cost_entry": "Refer Document",
+      "how_to_apply": "Participate online through e-Procurement website"
+    }
+  },
+  {
+    "title": "Special Repairs To Doors, Windows And Painting In Ghss At Kandhagoundanoor",
+    "event_date": "2026-12-31",
+    "district": "Dharmapuri",
+    "town": "Kandhagoundanoor",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Tender for special repairs including doors, windows, and painting at GHSS Kandhagoundanoor.",
+    "demand_signal": "Maintenance and repair services for educational buildings.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59062134/61ed50127ba37ebb95eb8b3338de4cd4",
+    "flow": {
+      "what": "Repairs and painting",
+      "when_where": "GHSS Kandhagoundanoor, Dharmapuri",
+      "who": "Housing Urban and Rular Development",
+      "cost_entry": "86,093",
+      "how_to_apply": "Submit online via the e-Procurement portal"
+    }
+  },
+  {
+    "title": "Providing Ramp Arrangements In Ghss At Thonganoor",
+    "event_date": "2026-12-31",
+    "district": "Dharmapuri",
+    "town": "Thonganoor",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Tender for providing ramp arrangements at the Government Higher Secondary School (GHSS) in Thonganoor.",
+    "demand_signal": "Accessibility infrastructure construction.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59060232/132532a5960aa859403115903ce25886",
+    "flow": {
+      "what": "Ramp construction",
+      "when_where": "GHSS Thonganoor, Dharmapuri",
+      "who": "Housing Urban and Rular Development",
+      "cost_entry": "Refer Document",
+      "how_to_apply": "Online submission via the tender portal"
     }
   },
   {
@@ -26430,6 +26601,25 @@
       "who": "Boards / Undertakings / PSU",
       "cost_entry": "Refer Document",
       "how_to_apply": "Participate online through e-Procurement website."
+    }
+  },
+  {
+    "title": "Tender for Supply of Fixed and Moving Contact for 22Kv AB Switch",
+    "event_date": "2027-01-01",
+    "district": "Tiruppur",
+    "town": "Tiruppur",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Tender published for the supply of fixed and moving contacts for 22Kv AB switches in Tiruppur circle.",
+    "demand_signal": "Supply of electrical components and high-voltage switch gear spare parts.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59162303/91b35a1e220ea5782e8e1a6e5bf18a8f",
+    "flow": {
+      "what": "Procurement of electrical contact components for 22Kv AB switches",
+      "when_where": "Bidding closes on Jan 01, 2027, Tiruppur",
+      "who": "Electrical equipment suppliers and manufacturers",
+      "cost_entry": "Refer to tender document for pricing details (Exemptions available)",
+      "how_to_apply": "Participate online through the state e-procurement portal"
     }
   },
   {
@@ -28302,16 +28492,16 @@
     "town": "Rayakottai",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Construction of new Veterinary Dispensary building at Rayakottai in Krishnagiri District.",
-    "demand_signal": "High",
+    "summary": "Construction of a new veterinary dispensary building in Rayakottai, Krishnagiri district.",
+    "demand_signal": "Building construction contract for MSME civil contractors.",
     "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59089430/b10170a0b3619705484749782ac829b3",
     "flow": {
-      "what": "Construction of veterinary building",
-      "when_where": "Closes Jan 04, 2027, at Rayakottai",
-      "who": "Government Departments",
-      "cost_entry": "₹ 64.06 Lakh",
-      "how_to_apply": "Participate online through e-Procurement website"
+      "what": "Construction of Veterinary Dispensary",
+      "when_where": "Rayakottai, Krishnagiri",
+      "who": "Housing Urban and Rular Development",
+      "cost_entry": "64.06 Lakh",
+      "how_to_apply": "Submit tender documents online via the official portal"
     }
   },
   {
@@ -28321,16 +28511,16 @@
     "town": "Kadathur",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Construction of new Veterinary Dispensary building at Kadathur in Dharmapuri District.",
-    "demand_signal": "High",
+    "summary": "Tender for the construction of a new veterinary dispensary building at Kadathur.",
+    "demand_signal": "Public works construction opportunity.",
     "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59089436/4ac22075dfdada910e74e94e4dc27811",
     "flow": {
-      "what": "Construction of veterinary building",
-      "when_where": "Closes Jan 04, 2027, at Kadathur",
-      "who": "Government Departments",
-      "cost_entry": "₹ 64.06 Lakh",
-      "how_to_apply": "Participate online through e-Procurement website"
+      "what": "Construction of Veterinary Dispensary",
+      "when_where": "Kadathur, Dharmapuri",
+      "who": "Housing Urban and Rular Development",
+      "cost_entry": "64.06 Lakh",
+      "how_to_apply": "Online application through e-Procurement"
     }
   },
   {
@@ -28356,18 +28546,18 @@
     "title": "Auction For Contract Of Vehicle Parking Stand For Two & Four Wheelers At Jiyapuram Halt Railway Station",
     "event_date": "2027-01-04",
     "district": "Salem",
-    "town": "Salem",
+    "town": "Jiyapuram",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Live Auction For Contract Of Vehicle Parking Stand For Two & Four Wheelers At Jiyapuram Halt Railway Station For An Area Of 400 Sq.Mts",
-    "demand_signal": "Ref. Document",
+    "summary": "Live Auction For Contract Of Vehicle Parking Stand For Two & Four Wheelers At Jiyapuram Halt Railway Station For An Area Of 400 Sq.Mts.",
+    "demand_signal": "Contract opportunity for vehicle parking stand management at railway station.",
     "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59140946/7d137554425bcafa812715908bd35c49",
     "flow": {
-      "what": "Vehicle Parking Stand Contract",
-      "when_where": "Jiyapuram Halt Railway Station, closing on 2027-01-04",
-      "who": "Railways",
-      "cost_entry": "Ref. Document",
+      "what": "Contract Of Vehicle Parking Stand For Two & Four Wheelers",
+      "when_where": "Jiyapuram Halt Railway Station, closing on Jan 04, 2027",
+      "who": "Government Departments / Railways",
+      "cost_entry": "Refer Document",
       "how_to_apply": "Participate online through e-Procurement website"
     }
   },
@@ -28391,21 +28581,21 @@
     }
   },
   {
-    "title": "Supply of HYDRAULIC TRACK JACK",
+    "title": "Supply Of HYDRAULIC TRACK JACK",
     "event_date": "2027-01-04",
     "district": "Salem",
     "town": "Salem",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Live Supply Of Supply of HYDRAULIC TRACK JACK => Limited",
-    "demand_signal": "Ref. Document",
+    "summary": "Live Supply Of HYDRAULIC TRACK JACK (Limited tender).",
+    "demand_signal": "Procurement of hydraulic track jacks for railway maintenance.",
     "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59224618/7d09083e73eb6bcbe90d3fa749314e67",
     "flow": {
-      "what": "Supply of HYDRAULIC TRACK JACK",
-      "when_where": "Salem, closing on 2027-01-04",
-      "who": "Railways",
-      "cost_entry": "Ref. Document",
+      "what": "Supply Of HYDRAULIC TRACK JACK",
+      "when_where": "Salem, closing on Jan 04, 2027",
+      "who": "Government Departments",
+      "cost_entry": "Refer Document",
       "how_to_apply": "Participate online through e-Procurement website"
     }
   },
@@ -28539,6 +28729,25 @@
       "when_where": "MTPS-II, closing on 2027-01-04",
       "who": "Power / Boards / Undertakings / PSU",
       "cost_entry": "Ref. Document",
+      "how_to_apply": "Participate online through e-Procurement website"
+    }
+  },
+  {
+    "title": "Tender For Mtps-Ii (1X600mw)-Es Circle-Tgm&Ca Division-Attending To General Cleaning And Daily Maintenance Work",
+    "event_date": "2027-01-04",
+    "district": "Salem",
+    "town": "Mettur",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Tender For MTPS-II general cleaning and daily maintenance work including minor repairing works of condensate system, feed water system, etc.",
+    "demand_signal": "Maintenance and cleaning services requirement for thermal power station.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59184683/05af8a0309c1d98dd359d464fa0c9865",
+    "flow": {
+      "what": "General Cleaning And Daily Maintenance Work",
+      "when_where": "MTPS-II, closing on Jan 04, 2027",
+      "who": "Boards / Undertakings / PSU",
+      "cost_entry": "Refer Document",
       "how_to_apply": "Participate online through e-Procurement website"
     }
   },
@@ -29332,22 +29541,22 @@
     }
   },
   {
-    "title": "Maintaining The State Highways, Major District Road And Others District Road In Pennagaram (H) C M Sub-Division Jurisdiction For The Year Of 2026-2027",
+    "title": "Maintaining The State Highways, Major District Road And Others District Road In Pennagaram (H) C M Sub-Division",
     "event_date": "2027-01-05",
     "district": "Dharmapuri",
     "town": "Pennagaram",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Live tender for maintaining state highways, major district roads and other district roads in Pennagaram C M Sub-Division jurisdiction.",
-    "demand_signal": "₹ 4.22 Lakh",
+    "summary": "Live tender for maintaining state highways, major district roads, and other district roads in the Pennagaram jurisdiction for the year 2026-2027.",
+    "demand_signal": "Infrastructure maintenance contract for civil engineering MSMEs.",
     "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59112275/759ac127406a54f813c6476f01e53ae0",
     "flow": {
-      "what": "Road maintenance work",
-      "when_where": "Pennagaram Sub Division, Dharmapuri District",
-      "who": "Government Departments",
-      "cost_entry": "₹ 4.22 Lakh",
-      "how_to_apply": "Participate online through e-Procurement website for Dharmapuri District tenders."
+      "what": "Road maintenance services",
+      "when_where": "Pennagaram Sub-Division, Dharmapuri",
+      "who": "Road Transport and Highways Department",
+      "cost_entry": "4.22 Lakh",
+      "how_to_apply": "Apply online through the e-Procurement website"
     }
   },
   {
@@ -29946,35 +30155,73 @@
     "town": "Srivilliputhur",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Branding and design work (departmental logo, jan sewa connect, po name, acp for dwar including lettering, feature wall) as per SPA design manual for Srivilliputhur SO under Virudhunagar division.",
-    "demand_signal": "Value: 8.99 Lac",
+    "summary": "Ministry of Post and Telecommunications invites tenders for branding and design work including departmental logo, Jan Sewa Connect, PO name, and feature wall as per SPA design manual for Srivilliputhur SO under Virudhunagar division, valued at 8.99 Lac.",
+    "demand_signal": "Demand for specialized branding, design, and signage contractors.",
     "source_name": "TamilNadu-Tenders.co.in",
     "source_url": "https://www.tamilnadu-tenders.co.in/tenders-detail/2612294162040/",
     "flow": {
       "what": "Branding and design work as per SPA design manual",
-      "when_where": "Srivilliputhur SO, Virudhunagar Division, deadline 05 Jan 2027",
+      "when_where": "Srivilliputhur, Virudhunagar district. Deadline: 05 Jan 2027",
       "who": "Ministry Of Post And Telecommunications",
-      "cost_entry": "8.99 Lac",
-      "how_to_apply": "Download tender details and apply via TamilNadu-Tenders portal"
+      "cost_entry": "Value: 8.99 Lac",
+      "how_to_apply": "Download tender document from TamilNadu-Tenders.co.in portal and submit before deadline."
     }
   },
   {
-    "title": "Repairs to expansion joints and Kurinji IQ terrace at Circle Office, Chennai",
+    "title": "Repairs to expansion joints and Kurinji IQ terrace at circle office, Chennai",
     "event_date": "2027-01-05",
     "district": "Chennai",
     "town": "Chennai",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Repairs to expansion joints and Kurinji IQ terrace at circle office, Chennai.",
-    "demand_signal": "Value: 10.46 Lac",
+    "summary": "Ministry of Post and Telecommunications invites tenders for repairs to expansion joints and Kurinji IQ terrace at circle office, Chennai, valued at 10.46 Lac.",
+    "demand_signal": "Demand for building maintenance and civil repair contractors.",
     "source_name": "TamilNadu-Tenders.co.in",
     "source_url": "https://www.tamilnadu-tenders.co.in/tenders-detail/2612294161550/",
     "flow": {
-      "what": "Repairs to expansion joints and Kurinji IQ terrace",
-      "when_where": "Circle Office, Chennai, deadline 05 Jan 2027",
+      "what": "Repairs to expansion joints and terrace",
+      "when_where": "Chennai. Deadline: 05 Jan 2027",
       "who": "Ministry Of Post And Telecommunications",
-      "cost_entry": "10.46 Lac",
-      "how_to_apply": "Download tender details and apply via TamilNadu-Tenders portal"
+      "cost_entry": "Value: 10.46 Lac",
+      "how_to_apply": "Download tender document from TamilNadu-Tenders.co.in portal and submit before deadline."
+    }
+  },
+  {
+    "title": "Tender For Mtps-I-Bm-Unit Iii-Id Fan 3A - Replacement Of Voith Coupling With Spare Coupling And Overhauling",
+    "event_date": "2027-01-05",
+    "district": "Salem",
+    "town": "Mettur",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Tender For MTPS-I-BM-Unit III-ID Fan 3A - Replacement Of Voith Coupling With Spare Coupling And Overhauling Of Released Worn Out Voith Coupling Related Works.",
+    "demand_signal": "Industrial machinery overhauling and replacement services for power plant.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59195432/da696eba8099eb092121a2540a800266",
+    "flow": {
+      "what": "Replacement Of Voith Coupling And Overhauling",
+      "when_where": "MTPS-I, Mettur, closing on Jan 05, 2027",
+      "who": "Boards / Undertakings / PSU",
+      "cost_entry": "Refer Document",
+      "how_to_apply": "Participate online through e-Procurement website"
+    }
+  },
+  {
+    "title": "Provision of rainwater harvesting for srivilliputhur PO under Virudhunager division",
+    "event_date": "2027-01-05",
+    "district": "Virudhunagar",
+    "town": "Srivilliputhur",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Ministry of Post and Telecommunications invites tenders for the provision of rainwater harvesting for Srivilliputhur PO under Virudhunagar division, valued at 2.83 Lac.",
+    "demand_signal": "High demand for civil construction and rainwater harvesting contractors.",
+    "source_name": "TamilNadu-Tenders.co.in",
+    "source_url": "https://www.tamilnadu-tenders.co.in/tenders-detail/2612294162380/",
+    "flow": {
+      "what": "Provision of rainwater harvesting",
+      "when_where": "Srivilliputhur, Virudhunagar district. Deadline: 05 Jan 2027",
+      "who": "Ministry Of Post And Telecommunications",
+      "cost_entry": "Value: 2.83 Lac",
+      "how_to_apply": "Download tender document from TamilNadu-Tenders.co.in portal and submit before deadline."
     }
   },
   {
@@ -30662,22 +30909,22 @@
     }
   },
   {
-    "title": "Construction Of Toilet Block To The GTR Primary School At Pattukonampatti",
+    "title": "Construction Of Toilet Block To The Gtr Primary School At Pattukonampatti",
     "event_date": "2027-01-06",
     "district": "Dharmapuri",
     "town": "Pattukonampatti",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Construction of toilet block to the GTR Primary School at Pattukonampatti in Dharmapuri District.",
-    "demand_signal": "High",
+    "summary": "Construction of a toilet block for the GTR Primary School at Pattukonampatti.",
+    "demand_signal": "Small-scale civil construction for school infrastructure.",
     "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58876867/a8c3ac9fa204350c0d77581853240f49",
     "flow": {
-      "what": "Construction of toilet block",
-      "when_where": "Closes Jan 06, 2027, at Pattukonampatti",
+      "what": "Toilet block construction",
+      "when_where": "Pattukonampatti, Dharmapuri",
       "who": "Boards / Undertakings / PSU",
-      "cost_entry": "₹ 9.24 Lakh",
-      "how_to_apply": "Participate online through e-Procurement website"
+      "cost_entry": "9.24 Lakh",
+      "how_to_apply": "Online application with BOQ and technical bid"
     }
   },
   {
@@ -30982,6 +31229,101 @@
       "who": "Bharat Heavy Electricals Limited",
       "cost_entry": "Refer Document",
       "how_to_apply": "Download tender details and apply via TamilNadu-Tenders portal"
+    }
+  },
+  {
+    "title": "Tender For Supply And Commissioning Of 2 Nos. Of Biometric Time Attendance Machines With Wi-Fi For Sankagiri Municipality",
+    "event_date": "2027-01-06",
+    "district": "Salem",
+    "town": "Sankagiri",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Tender For Supply And Commissioning Of 2 Nos. Of Biometric Time Attendance Machines With Wi-Fi (Face Id And Fingerprint) For Sankagiri Municipality Solid Waste Management Purposes valued at ₹ 50,000.",
+    "demand_signal": "Procurement of biometric attendance machines for municipal solid waste management.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59184615/46bf6963615793a1ceea3713c06e5abc",
+    "flow": {
+      "what": "Supply And Commissioning Of 2 Nos. Of Biometric Time Attendance Machines",
+      "when_where": "Sankagiri Municipality, closing on Jan 06, 2027",
+      "who": "Local Bodies / Sankagiri Municipality",
+      "cost_entry": "₹ 50,000",
+      "how_to_apply": "Participate online through e-Procurement website"
+    }
+  },
+  {
+    "title": "Tender For Construction Of Toilet Block To Gtr Middle School At Thazhvallam (Kalrayan Hills)",
+    "event_date": "2027-01-06",
+    "district": "Salem",
+    "town": "Kalrayan Hills",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Tender For Construction Of Toilet Block To Gtr Middle School At Thazhvallam (Kalrayan Hills) In Salem District valued at ₹ 9.40 Lakh.",
+    "demand_signal": "School infrastructure construction works in Salem district hill areas.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58869921/c539ebf8390f4ac051b87aea95e98c96",
+    "flow": {
+      "what": "Construction Of Toilet Block To Gtr Middle School",
+      "when_where": "Thazhvallam, Kalrayan Hills, Salem District, closing on Jan 06, 2027",
+      "who": "Boards / Undertakings / PSU",
+      "cost_entry": "₹ 9.40 Lakh",
+      "how_to_apply": "Participate online through e-Procurement website"
+    }
+  },
+  {
+    "title": "Tender for Construction Of Toilet Block To Gtr Primary School At Nagalur (Kalrayan Hills)",
+    "event_date": "2027-01-06",
+    "district": "Salem",
+    "town": "Kalrayan Hills",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Tender for Construction Of Toilet Block To Gtr Primary School At Nagalur (Kalrayan Hills) In Salem District valued at ₹ 9.41 Lakh.",
+    "demand_signal": "School sanitary infrastructure construction works.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58877673/e794a47fdc1fe8308f5bc0f3d89c19bd",
+    "flow": {
+      "what": "Construction Of Toilet Block To Gtr Primary School",
+      "when_where": "Nagalur, Kalrayan Hills, Salem District, closing on Jan 06, 2027",
+      "who": "Boards / Undertakings / PSU",
+      "cost_entry": "₹ 9.41 Lakh",
+      "how_to_apply": "Participate online through e-Procurement website"
+    }
+  },
+  {
+    "title": "Tender for Teak Wood Entrance Door Fabrication for Arulmigu Vishweswar Swamy Temple, Nallur",
+    "event_date": "2027-01-06",
+    "district": "Tiruppur",
+    "town": "Nallur",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Tender for crafting and providing an Ambal Sannithi entrance temple door using teak wood frame with decorative 8 Pathumai statues in Nallur.",
+    "demand_signal": "Specialized teak wood carpentry and traditional decorative woodwork valued at ₹5.11 Lakh.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59145677/f7b92a9d332535739016ebe30f6dd66c",
+    "flow": {
+      "what": "Teak wood door fabrication and decorative carving work",
+      "when_where": "Bidding closes on Jan 06, 2027, Nallur, Tiruppur",
+      "who": "Woodwork artisans, specialized temple contractors, and MSMEs",
+      "cost_entry": "Estimated value ₹5.11 Lakh",
+      "how_to_apply": "Submit technical and price bids online"
+    }
+  },
+  {
+    "title": "Annual rate contract for fabrication and supply of pressure part items for Mahagenco Koradi project",
+    "event_date": "2027-01-06",
+    "district": "Tiruchirappalli",
+    "town": "Tiruchirappalli",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Bharat Heavy Electricals Limited invites tender enquiry for finalizing an annual rate contract for fabrication and supply of pressure part items (water wall panels, coils, loose tube bends, headers) for Mahagenco Koradi project with BHEL material.",
+    "demand_signal": "High demand for heavy fabrication and manufacturing MSMEs.",
+    "source_name": "TamilNadu-Tenders.co.in",
+    "source_url": "https://www.tamilnadu-tenders.co.in/tenders-detail/2612294159460/",
+    "flow": {
+      "what": "Fabrication and supply of pressure part items",
+      "when_where": "Tiruchirappalli. Deadline: 06 Jan 2027",
+      "who": "Bharat Heavy Electricals Limited",
+      "cost_entry": "Refer Document",
+      "how_to_apply": "Download tender document from TamilNadu-Tenders.co.in portal and submit before deadline."
     }
   },
   {
@@ -31745,22 +32087,22 @@
     }
   },
   {
-    "title": "Supply of 63 Amps. 5 pin Industrial Plug, 415 Volt",
+    "title": "Supply Of 63 Amps. 5 pin Industrial Plug, 415 Volt",
     "event_date": "2027-01-07",
     "district": "Salem",
     "town": "Salem",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Supply of 63 Amps. 5 pin Industrial Plug, 415 Volt for railways.",
-    "demand_signal": "Electrical hardware and industrial plug procurement.",
-    "source_name": "TenderDetail Salem",
+    "summary": "Live Supply of 63 Amps. 5 pin Industrial Plug, 415 Volt for railways.",
+    "demand_signal": "Procurement of electrical industrial plugs for railway operations.",
+    "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59206871/0a5e717f4944b807a8347838f9b91359",
     "flow": {
       "what": "Supply of 63 Amps. 5 pin Industrial Plug, 415 Volt",
-      "when_where": "Railways, closing on 2027-01-07",
+      "when_where": "Salem, closing on Jan 07, 2027",
       "who": "Government Departments",
-      "cost_entry": "Ref. Document",
-      "how_to_apply": "Participate online through e-Procurement website."
+      "cost_entry": "Refer Document",
+      "how_to_apply": "Participate online through e-Procurement website"
     }
   },
   {
@@ -31954,6 +32296,63 @@
     }
   },
   {
+    "title": "Tender For Mettur Edc - Civil - Providing False Ceiling And Allied Civil Works To The Superintending Engineers Chamber",
+    "event_date": "2027-01-07",
+    "district": "Salem",
+    "town": "Mettur",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Tender For Mettur Edc - Civil - Providing False Ceiling And Allied Civil Works To The Superintending Engineers Chamber At The Central Office, Mettur Edc valued at ₹ 4.42 Lakh.",
+    "demand_signal": "Civil works and false ceiling installation for electricity distribution circle office.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59225301/714dffd055bd4c02277c57c94ad2db8c",
+    "flow": {
+      "what": "Providing False Ceiling And Allied Civil Works",
+      "when_where": "Central Office, Mettur EDC, closing on Jan 07, 2027",
+      "who": "Boards / Undertakings / PSU",
+      "cost_entry": "₹ 4.42 Lakh",
+      "how_to_apply": "Participate online through e-Procurement website"
+    }
+  },
+  {
+    "title": "Tender for Construction of Anganwadi Building in Chinnakkampalayam Town Panchayat",
+    "event_date": "2027-01-07",
+    "district": "Tiruppur",
+    "town": "Chinnakkampalayam",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Construction tender floated for building an Anganwadi (ICDS Center) at Ward No 15 Kallivalasu in Chinnakkampalayam Town Panchayat.",
+    "demand_signal": "Building construction work, concrete work, and masonry work valued at ₹22.00 Lakh.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59162575/96a3cb764b5a0670a0d675ca58f3b99a",
+    "flow": {
+      "what": "Construction of ICDS Anganwadi center building",
+      "when_where": "Bidding closes on Jan 07, 2027, Chinnakkampalayam, Tiruppur",
+      "who": "Registered civil contractors",
+      "cost_entry": "Estimated value ₹22.00 Lakh (Exemptions available)",
+      "how_to_apply": "Apply online via e-Procurement portal"
+    }
+  },
+  {
+    "title": "Tender for Construction of Retaining Wall on Poolankinar - Dhali Road",
+    "event_date": "2027-01-07",
+    "district": "Tiruppur",
+    "town": "Poolankinar",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Government department tender for constructing retaining walls along specified chainages on the Poolankinar - Dhali Road.",
+    "demand_signal": "Road infrastructure and masonry retaining wall construction valued at ₹9.90 Lakh.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59168744/14a749a0045c5e4afbbabfc720ccd628",
+    "flow": {
+      "what": "Retaining wall construction work for road safety",
+      "when_where": "Bidding closes on Jan 07, 2027, Poolankinar - Dhali Road, Tiruppur",
+      "who": "Highway contractors and civil builders",
+      "cost_entry": "Estimated value ₹9.90 Lakh",
+      "how_to_apply": "Submit bids online via state government e-procurement platform"
+    }
+  },
+  {
     "title": "Holiday Expo-Coimbatore 2027",
     "event_date": "2027-01-08",
     "district": "Coimbatore",
@@ -31961,15 +32360,15 @@
     "category": "Marketing",
     "status": "upcoming",
     "summary": "Holiday Expo-Coimbatore 2027 focusing on travel, hospitality, and food service sectors.",
-    "demand_signal": "Exhibitor list and booth opportunities available for travel and hospitality businesses.",
+    "demand_signal": "Exhibitor list and booth details available for travel and hospitality businesses.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/holiday-expo-coimbatore-2027",
     "flow": {
       "what": "Holiday Expo-Coimbatore 2027",
-      "when_where": "8-9 Jan 2027, Coimbatore",
-      "who": "Travel, hospitality & food service enterprises",
-      "cost_entry": "Check website for details",
-      "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/holiday-expo-coimbatore-2027"
+      "when_where": "8-9 Jan 2027 at Coimbatore",
+      "who": "Travel, hospitality & food service businesses",
+      "cost_entry": "Check website for registration details",
+      "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/holiday-expo-coimbatore-2027 to get the exhibitor list"
     }
   },
   {
@@ -31979,16 +32378,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "An international trade fair and summit designed for professionals and stakeholders to discover industry developments, products, and business solutions.",
-    "demand_signal": "High - International level event with 706 viewers.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "Global Expo & Knowledge Summit 2027 is an international trade fair and summit designed for professionals, businesses, and industry stakeholders to discover developments, products, services, and business solutions.",
+    "demand_signal": "High demand for business networking, knowledge sharing, and international industry partnerships in Coimbatore.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/global-expo-knowledge-summit-2027",
     "flow": {
-      "what": "Trade fair and knowledge summit",
-      "when_where": "January 08-10, 2027 at CODISSIA Trade Fair Centre, Coimbatore",
-      "who": "Professionals, businesses, and industry stakeholders",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Organized by Jubilant Coimbatore Foundation; visit the source URL for registration details."
+      "what": "International trade fair and knowledge summit for various industry developments and business solutions.",
+      "when_where": "08 January 2027 to 10 January 2027 at CODISSIA Trade Fair Centre, Coimbatore.",
+      "who": "Professionals, businesses, MSMEs, and industry stakeholders; organized by Jubilant Coimbatore Foundation.",
+      "cost_entry": "Refer to official website for entry fees and registration details.",
+      "how_to_apply": "Visit the event page or venue to register as an exhibitor or visitor."
     }
   },
   {
@@ -32042,22 +32441,22 @@
     }
   },
   {
-    "title": "Maintaining The State Highways, Major District Roads & Other District Roads In Highways, C&M, Pennagaram Section In Pennagaram Sub Division For The Year Of 2026-2027",
+    "title": "Maintaining The State Highways, Major District Roads & Other District Roads In Highways, C&M, Pennagaram Section",
     "event_date": "2027-01-08",
     "district": "Dharmapuri",
     "town": "Pennagaram",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Live tender for maintaining state highways and major district roads in Pennagaram section.",
-    "demand_signal": "₹ 4.22 Lakh",
+    "summary": "Tender for maintenance of various road categories in the Pennagaram section for the fiscal year 2026-2027.",
+    "demand_signal": "Civil works opportunity for local contractors.",
     "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59225294/13ef46b2d3fb9d31d48e25c1cf45952c",
     "flow": {
-      "what": "Road maintenance and repair work",
-      "when_where": "Pennagaram Section, Dharmapuri District",
-      "who": "Government Departments",
-      "cost_entry": "₹ 4.22 Lakh",
-      "how_to_apply": "Participate online through e-Procurement website."
+      "what": "Road maintenance and repair",
+      "when_where": "Pennagaram Section, Dharmapuri",
+      "who": "Road Transport and Highways Department",
+      "cost_entry": "4.22 Lakh",
+      "how_to_apply": "Apply online via the e-Procurement portal"
     }
   },
   {
@@ -32464,18 +32863,18 @@
     "event_date": "2027-01-08",
     "district": "Perambalur",
     "town": "Perambalur",
-    "category": "Marketing",
+    "category": "Govt Schemes & Subsidies",
     "status": "upcoming",
-    "summary": "Micro job fair organized by District Employment and Career Guidance Centre, Perambalur.",
-    "demand_signal": "Local employment matching services for Perambalur youth.",
+    "summary": "District Employment and Career Guidance Centre Perambalur is holding a Micro Job Fair on January 8, 2027.",
+    "demand_signal": "Staff recruitment requirements for local business establishments and private firms in Perambalur.",
     "source_name": "TN DEO District Job Melas",
     "source_url": "https://www.tnprivatejobs.tn.gov.in/candidate/Home/ca_jobfairlist_single/32612290041",
     "flow": {
       "what": "Micro Job Fair",
-      "when_where": "08/01/2027, 10:00 AM to 02:00 PM at District Employment and Career Guidance Centre - Perambalur (Opposite to District Library)",
-      "who": "Job seekers and employers",
+      "when_where": "2027-01-08 (10:00 AM to 02:00 PM) at District Employment and Career Guidance Centre, Opposite to District Library, Perambalur",
+      "who": "Unemployed youth and private employers",
       "cost_entry": "Free",
-      "how_to_apply": "Apply online through the portal."
+      "how_to_apply": "Walk-in to the venue on the event date or pre-register via the portal."
     }
   },
   {
@@ -32609,6 +33008,177 @@
       "who": "Local Bodies",
       "cost_entry": "₹ 96.00 Lakh",
       "how_to_apply": "Participate online through the e-Procurement website."
+    }
+  },
+  {
+    "title": "TIRUPPUR MICRO JOBFAIR 08.01.2027",
+    "event_date": "2027-01-08",
+    "district": "Tiruppur",
+    "town": "Tiruppur",
+    "category": "Govt Schemes & Subsidies",
+    "status": "upcoming",
+    "summary": "Tiruppur District Employment Office is organizing a small-scale private sector Micro Job Fair on January 8, 2027.",
+    "demand_signal": "Hiring demand for private sector enterprises and industrial units in Tiruppur.",
+    "source_name": "TN DEO District Job Melas",
+    "source_url": "https://www.tnprivatejobs.tn.gov.in/candidate/Home/ca_jobfairlist_single/252612280056",
+    "flow": {
+      "what": "Micro Job Fair",
+      "when_where": "2027-01-08 (10:00 AM to 02:00 PM) at Room No. 439, 4th Floor, District Employment Office, Collectorate Campus, Near LRG College for Women, Palladam Road, Tiruppur",
+      "who": "Job candidates and private employers",
+      "cost_entry": "Free",
+      "how_to_apply": "Attend in person at the venue or register online through the portal."
+    }
+  },
+  {
+    "title": "Tenkasi MicroJob Fair - 08 January 2027",
+    "event_date": "2027-01-08",
+    "district": "Tenkasi",
+    "town": "Tenkasi",
+    "category": "Govt Schemes & Subsidies",
+    "status": "upcoming",
+    "summary": "District Employment and Career Guidance Centre Tenkasi is organizing a Micro Job Fair at Kuthukkalvalasai on January 8, 2027.",
+    "demand_signal": "Private sector companies hiring talent in Tenkasi district.",
+    "source_name": "TN DEO District Job Melas",
+    "source_url": "https://www.tnprivatejobs.tn.gov.in/candidate/Home/ca_jobfairlist_single/382612290046",
+    "flow": {
+      "what": "Micro Job Fair",
+      "when_where": "2027-01-08 (09:00 AM to 03:00 PM) at District Employment and Career Guidance Centre, Kuthukkalvalasai, Near Ebenesar Tiles Showroom, Tenkasi",
+      "who": "Job seekers and private businesses",
+      "cost_entry": "Free",
+      "how_to_apply": "Register on the TN Private Jobs portal or visit the venue directly."
+    }
+  },
+  {
+    "title": "TRICHY MICRO JOB FAIR - JANUARY 2027",
+    "event_date": "2027-01-08",
+    "district": "Tiruchirappalli",
+    "town": "Tiruchirappalli",
+    "category": "Govt Schemes & Subsidies",
+    "status": "upcoming",
+    "summary": "District Employment and Career Guidance Centre Tiruchirappalli is hosting a Micro Job Fair on January 8, 2027.",
+    "demand_signal": "Immediate recruitment needs for private sector firms in Trichy.",
+    "source_name": "TN DEO District Job Melas",
+    "source_url": "https://www.tnprivatejobs.tn.gov.in/candidate/Home/ca_jobfairlist_single/132612300042",
+    "flow": {
+      "what": "Micro Job Fair",
+      "when_where": "2027-01-08 (09:00 AM to 02:00 PM) at District Employment and Career Guidance Centre, Bharathidasan Salai Road, Near Cantonment, Tiruchirappalli",
+      "who": "Job seekers and regional employers",
+      "cost_entry": "Free",
+      "how_to_apply": "Contact the District Employment Office or attend directly at the venue."
+    }
+  },
+  {
+    "title": "Tender for Supply Of Tonner For Xerox Machine And Computer Pinters In Salem City Municipal Corporation",
+    "event_date": "2027-01-08",
+    "district": "Salem",
+    "town": "Salem",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Tender for Supply Of Tonner For Xerox Machine And Computer Pinters In Salem City Municipal Corporation valued at ₹ 4.41 Lakh.",
+    "demand_signal": "Procurement of printer and xerox tonners by Salem City Municipal Corporation.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59162462/6af415ded7be7ac7d1f2746762886ea4",
+    "flow": {
+      "what": "Supply Of Tonner For Xerox Machine And Computer Pinters",
+      "when_where": "Salem City Municipal Corporation, closing on Jan 08, 2027",
+      "who": "Salem City Municipal Corporation",
+      "cost_entry": "₹ 4.41 Lakh",
+      "how_to_apply": "Participate online through e-Procurement website for Salem tenders"
+    }
+  },
+  {
+    "title": "Tender for Authorisation To Run A Bar Attached With Liquor Retail Vending Shop Of Tasmac In Salem District",
+    "event_date": "2027-01-08",
+    "district": "Salem",
+    "town": "Salem",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Tender for Authorisation To Run A Bar Attached With Liquor Retail Vending Shop Of Tasmac In Salem District valued at ₹ 110.51 Crore.",
+    "demand_signal": "Commercial bar operation license contract opportunity in Salem.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/58914100/71ed00baa49e7c1f8bef29988c70ee99",
+    "flow": {
+      "what": "Authorisation To Run A Bar Attached With Liquor Retail Vending Shop",
+      "when_where": "Salem District, closing on Jan 08, 2027",
+      "who": "Boards / Undertakings / PSU (TASMAC)",
+      "cost_entry": "₹ 110.51 Crore",
+      "how_to_apply": "Participate online through e-Procurement website"
+    }
+  },
+  {
+    "title": "Tender For Renewal Of bituminous Surface At Trichy Main Road To Nallur Bus Stop To Veeriampalayam Road In Namakkal",
+    "event_date": "2027-01-08",
+    "district": "Namakkal",
+    "town": "Namakkal",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Live Tender For Package-I Renewal Of bituminous Surface At Trichy Main Road To Nallur Bus Stop To Veeriampalayam Road in Namakkal City Municipal Limit valued at ₹ 1.49 Crore.",
+    "demand_signal": "Road laying and infrastructure development work in Namakkal.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59184736/1d05094aed8d41434a65957fe3ba7f1b",
+    "flow": {
+      "what": "Renewal Of bituminous Surface",
+      "when_where": "Namakkal City Municipal Limit, closing on Jan 08, 2027",
+      "who": "Local Bodies",
+      "cost_entry": "₹ 1.49 Crore",
+      "how_to_apply": "Participate online through e-Procurement website"
+    }
+  },
+  {
+    "title": "Tender for Providing Interlocking Paver Block at Ice Kadai Street in Palladam Municipality",
+    "event_date": "2027-01-08",
+    "district": "Tiruppur",
+    "town": "Palladam",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Palladam Municipality has invited tenders for providing interlocking paver blocks at Ice Kadai Street in Ward No:05.",
+    "demand_signal": "Civil construction and paver block laying work with an estimated value of ₹10.00 Lakh.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59167071/d2225ac2ee9c008b2376e9ef98dbcb71",
+    "flow": {
+      "what": "Civic infrastructure tender for paver block laying",
+      "when_where": "Bidding closes on Jan 08, 2027, Palladam Municipality, Tiruppur District",
+      "who": "Civil contractors and MSMEs registered in local body works",
+      "cost_entry": "Estimated project cost ₹10.00 Lakh",
+      "how_to_apply": "Submit online bid via the e-Procurement portal referenced on TenderDetail"
+    }
+  },
+  {
+    "title": "Tender for Development of Park in Dharapuram Municipality",
+    "event_date": "2027-01-08",
+    "district": "Tiruppur",
+    "town": "Dharapuram",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Dharapuram Municipality has released a tender for park construction at RTJ Avenue in Ward No:7.",
+    "demand_signal": "Landscaping, civil works, and park development worth ₹23.00 Lakh.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59162378/0877ae3b466e86516f9dd418282406e2",
+    "flow": {
+      "what": "Public park development project",
+      "when_where": "Bidding closes on Jan 08, 2027, Dharapuram Municipality, Tiruppur",
+      "who": "Civil and landscaping contractors",
+      "cost_entry": "Estimated value ₹23.00 Lakh",
+      "how_to_apply": "Download tender BOQ and apply online via e-procurement website"
+    }
+  },
+  {
+    "title": "Tender for Installation of 15W LED Street Lights in Palladam Municipality",
+    "event_date": "2027-01-08",
+    "district": "Tiruppur",
+    "town": "Palladam",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Palladam Municipality requires supply and fixing of 15W LED street lights across multiple residential colonies in Wards 03, 07, and 18.",
+    "demand_signal": "Electrical installation and supply of LED street lighting worth ₹2.50 Lakh.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59174518/95ffacee91a93b80888b948910778655",
+    "flow": {
+      "what": "Fixing and supply of 15W LED street lights",
+      "when_where": "Bidding closes on Jan 08, 2027, Palladam Municipality, Tiruppur",
+      "who": "Electrical vendors and lighting contractors",
+      "cost_entry": "Estimated value ₹2.50 Lakh",
+      "how_to_apply": "Submit tender documents and BOQ online"
     }
   },
   {
@@ -33577,16 +34147,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "An international trade show and networking platform designed to unite global brands and emerging enterprises.",
-    "demand_signal": "Demand for business services, franchise opportunities, and brand expansion networking.",
+    "summary": "Business & Franchise Expo 2027 is a premier international trade show and networking platform designed to unite established global brands and emerging businesses.",
+    "demand_signal": "Networking platform for business expansion, franchising, and enterprise growth.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/158212/business-franchise-expo.html",
     "flow": {
-      "what": "International business and franchise networking expo.",
-      "when_where": "January 09-10, 2027, at Chennai Trade Centre, Nandambakkam.",
-      "who": "Global brands, emerging enterprises, and entrepreneurs.",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Register via the TradeIndia event form."
+      "what": "Business & Franchise Expo 2027",
+      "when_where": "Sat, 09 Jan, 2027 - Sun, 10 Jan, 2027 at Chennai Trade Centre - Nandambakkam, Chennai, India",
+      "who": "Global brands, emerging businesses, entrepreneurs, and investors",
+      "cost_entry": "Refer to website",
+      "how_to_apply": "Register via TradeIndia event page"
     }
   },
   {
@@ -33613,18 +34183,18 @@
     "event_date": "2027-01-09",
     "district": "Pudukkottai",
     "town": "Illuppur",
-    "category": "Marketing",
+    "category": "Govt Schemes & Subsidies",
     "status": "upcoming",
-    "summary": "Pudukkottai District Administration and Employment Department are hosting a Mega Job Fair at Mother Teresa College of Engineering and Technology to match trained youth with recruiters.",
-    "demand_signal": "Large-scale hiring demand from technical and non-technical industries for graduates, diploma holders, and skilled personnel in Pudukkottai.",
+    "summary": "A large-scale Mega Job Fair is being conducted at Mother Teresa College of Engineering and Technology, Illuppur, Pudukkottai on January 9, 2027.",
+    "demand_signal": "Mass recruitment drive by multiple private companies and MSMEs for educated candidates in Pudukkottai.",
     "source_name": "TN DEO District Job Melas",
     "source_url": "https://www.tnprivatejobs.tn.gov.in/candidate/Home/ca_jobfairlist_single/262612220045",
     "flow": {
-      "what": "Mega Job Fair connecting job seekers with major private sector employers.",
-      "when_where": "2027-01-09, 08:00 AM to 03:00 PM at Mother Teresa College of Engineering and Technology, Illuppur, Pudukkottai.",
-      "who": "Job seekers (graduates, ITI, diploma, school pass-outs) and private companies.",
-      "cost_entry": "Free entry",
-      "how_to_apply": "Register online on the portal or walk in directly to the campus venue with copies of resume and educational documents."
+      "what": "Mega Job Fair",
+      "when_where": "2027-01-09 (08:00 AM to 03:00 PM) at Mother Teresa College of Engineering and Technology, Illuppur, Pudukkottai",
+      "who": "Job seekers and corporate/MSME employers",
+      "cost_entry": "Free",
+      "how_to_apply": "Participate directly at the campus venue or register via the portal."
     }
   },
   {
@@ -34239,6 +34809,25 @@
     }
   },
   {
+    "title": "World Tamil Diaspora Day 2027 & NRT Expo",
+    "event_date": "2027-01-11",
+    "district": "Chennai",
+    "town": "Nandambakkam",
+    "category": "Marketing",
+    "status": "upcoming",
+    "summary": "The Tamil Nadu Government is hosting World Tamil Diaspora Day 2027 featuring 200+ exhibition stalls, business networking sessions, cultural events, and welfare program displays aimed at non-resident Tamils and global businesses.",
+    "demand_signal": "High interest in stall bookings and brand promotion with 4,500+ attendees expected from over 70 countries.",
+    "source_name": "Commissionerate of Rehabilitation & Welfare of Non-Resident Tamils",
+    "source_url": "https://nrtamils.tn.gov.in/nrtday/stall",
+    "flow": {
+      "what": "Exhibition stalls, global Tamil networking, discussion sessions, and government welfare initiative displays.",
+      "when_where": "Jan 11–12, 2027, 09:00 AM to 06:00 PM IST at Chennai Trade Center, Nandambakkam, Chennai.",
+      "who": "Non-Resident Tamils (NRTs), global business owners, Tamil organizations, artisans, and entrepreneurs.",
+      "cost_entry": "Stall booking fee applicable for exhibitors; registration mandatory.",
+      "how_to_apply": "Book stalls online via https://nrtamils.tn.gov.in/nrtday/stall or contact +91 94860 85885 for queries."
+    }
+  },
+  {
     "id": "ec19f54ad643",
     "title": "Construction of Academic Block and Womens Hostel Block for College of Nursing in Tiru",
     "category": "Tenders",
@@ -34408,16 +34997,16 @@
     "town": "Ambattur",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Reconditioning of bowl hub top and lower portions by Tamil Nadu Electricity Board.",
-    "demand_signal": "Value: Refer Document",
+    "summary": "Tamil Nadu Electricity Board invites tenders for the reconditioning of bowl hub top and lower portions.",
+    "demand_signal": "Demand for heavy engineering and power plant equipment reconditioning services.",
     "source_name": "TamilNadu-Tenders.co.in",
     "source_url": "https://www.tamilnadu-tenders.co.in/tenders-detail/2612294161490/",
     "flow": {
       "what": "Reconditioning of bowl hub top and lower portions",
-      "when_where": "Ambattur, deadline 13 Jan 2027",
+      "when_where": "Ambattur, Thiruvallur district. Deadline: 13 Jan 2027",
       "who": "Tamil Nadu Electricity Board",
       "cost_entry": "Refer Document",
-      "how_to_apply": "Download tender details and apply via TamilNadu-Tenders portal"
+      "how_to_apply": "Download tender document from TamilNadu-Tenders.co.in portal and submit before deadline."
     }
   },
   {
@@ -34437,6 +35026,44 @@
       "who": "MSME owners, B2B buyers, exhibitors & founders",
       "cost_entry": "Check registration link",
       "how_to_apply": "Open event page to register or book stall."
+    }
+  },
+  {
+    "title": "Construction Of 5000 Lpd Capacity Bmc Building At Vellolai",
+    "event_date": "2027-01-14",
+    "district": "Dharmapuri",
+    "town": "Vellolai",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Construction of a 5000 Liters Per Day (LPD) capacity Bulk Milk Cooler (BMC) building at Vellolai.",
+    "demand_signal": "Specialized dairy infrastructure construction.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59348847/f35aa0f07ce39b0e3c7a6111dd3172f6",
+    "flow": {
+      "what": "BMC Building Construction",
+      "when_where": "Vellolai, Dharmapuri",
+      "who": "Dairy Department",
+      "cost_entry": "Refer Document",
+      "how_to_apply": "Apply online via the tender portal"
+    }
+  },
+  {
+    "title": "Construction Of 5000 Lpd Capacity Bmc Building At H.Echambadi",
+    "event_date": "2027-01-14",
+    "district": "Dharmapuri",
+    "town": "H.Echambadi",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Tender for the construction of a 5000 LPD capacity Bulk Milk Cooler building at H.Echambadi.",
+    "demand_signal": "Dairy sector infrastructure development.",
+    "source_name": "TenderDetail",
+    "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59348927/d4d5ecbc6a27dd28980c6c0c12785b8e",
+    "flow": {
+      "what": "BMC Building Construction",
+      "when_where": "H.Echambadi, Dharmapuri",
+      "who": "Dairy Department",
+      "cost_entry": "Refer Document",
+      "how_to_apply": "Online submission via e-Procurement"
     }
   },
   {
@@ -34657,16 +35284,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A B2B sourcing trade exhibition focused on fashion, textiles, and garment manufacturing.",
-    "demand_signal": "Moderate - 252 viewers.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "ADVAIT 9.0 is a B2B sourcing trade exhibition focused on fashion, textiles, and garment manufacturing.",
+    "demand_signal": "Strong B2B sourcing demand for apparel manufacturers, textile units, and garment buyers.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/advait-90-south-india-mega-apparel-trade-fair-2027",
     "flow": {
-      "what": "B2B apparel sourcing trade fair",
-      "when_where": "January 19-21, 2027 at R.K Convention Centre, Chennai",
-      "who": "Apparel manufacturers, textile businesses, and B2B buyers",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Organized by AMI - Apparel Manufacturers of India; visit the source URL for details."
+      "what": "B2B sourcing trade exhibition for fashion and textiles.",
+      "when_where": "19 January 2027 to 21 January 2027 at R.K Convention Centre, Chennai.",
+      "who": "Garment manufacturers, textile suppliers, fashion retailers, and B2B buyers; organized by Apparel Manufacturers of India (AMI).",
+      "cost_entry": "Refer to official organizer listing for visitor/exhibitor entry details.",
+      "how_to_apply": "Register via AMI or through the event details portal."
     }
   },
   {
@@ -34943,6 +35570,25 @@
     }
   },
   {
+    "title": "Formation of new road earthen to BT road at SRV School main road and crosses in Narasingapuram municipality",
+    "event_date": "2027-01-20",
+    "district": "Salem",
+    "town": "Attur",
+    "category": "Tenders",
+    "status": "upcoming",
+    "summary": "Municipal Administration And Water Supply Department invites tenders for the formation of a new road from earthen to BT road at SRV School main road and cross roads in Narasingapuram municipality, valued at 35.00 Lac.",
+    "demand_signal": "Demand for road construction and civil contractors.",
+    "source_name": "TamilNadu-Tenders.co.in",
+    "source_url": "https://www.tamilnadu-tenders.co.in/tenders-detail/2612294159400/",
+    "flow": {
+      "what": "Formation of new road earthen to BT road",
+      "when_where": "Narasingapuram, Attur, Salem district. Deadline: 20 Jan 2027",
+      "who": "Municipal Administration And Water Supply Department",
+      "cost_entry": "Value: 35.00 Lac",
+      "how_to_apply": "Download tender document from TamilNadu-Tenders.co.in portal and submit before deadline."
+    }
+  },
+  {
     "title": "India Poultry Show",
     "event_date": "2027-01-21",
     "district": "Coimbatore",
@@ -34968,16 +35614,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A B2B industrial engineering exhibition and trade fair directory event held at the Chennai Trade Centre.",
-    "demand_signal": "Free entry",
+    "summary": "A B2B industrial engineering exhibition and trade fair providing a platform for industrial engineering MSMEs.",
+    "demand_signal": "High demand for industrial engineering and manufacturing networking in Chennai.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/soumex-2027",
     "flow": {
       "what": "Industrial Engineering exhibition",
       "when_where": "21 to 23 Jan 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "MSMEs in Industrial Engineering and related sectors",
+      "who": "Industrial engineering firms and MSMEs",
       "cost_entry": "Free entry",
-      "how_to_apply": "Register via the official website link or visit the venue during event dates"
+      "how_to_apply": "Register via the official exhibition link or visit the venue during event dates."
     }
   },
   {
@@ -35150,16 +35796,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A national-level trade fair for sourcing and manufacturing supply chains, supporting networking and business connections for MSMEs.",
-    "demand_signal": "High - 636 viewers.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "National-level trade fair connecting MSMEs and industry stakeholders in subcontracting, manufacturing, and supply chain management.",
+    "demand_signal": "High demand for industrial subcontracting, engineering services, and supply chain partnerships among MSMEs.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/soumex-2027-sourcing-manufacturing-supply-chain-exhibition-4th-edition",
     "flow": {
-      "what": "Sourcing and manufacturing supply chain exhibition",
-      "when_where": "January 21-23, 2027 at Chennai Trade Centre, Hall 2 & 3",
-      "who": "Small and tiny industries, sourcing professionals, and manufacturers",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Organized by TANSTIA (Tamil Nadu Small And Tiny Industries Association); visit the source URL for details."
+      "what": "National sourcing and manufacturing supply chain trade fair.",
+      "when_where": "21 January 2027 to 23 January 2027 at Chennai Trade Centre, Hall 2 & 3, Chennai.",
+      "who": "Manufacturing MSMEs, suppliers, subcontracting units, and buyers; organized by TANSTIA.",
+      "cost_entry": "Check TANSTIA / Global Trade Fairs entry details.",
+      "how_to_apply": "Apply or register via TANSTIA or the event website."
     }
   },
   {
@@ -35207,16 +35853,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A standard exhibition for the poultry industry featuring a one-day poultry conference and international associations.",
-    "demand_signal": "High - 813 viewers.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "Standard exhibition for the poultry industry accompanied by a one-day poultry conference aimed at business growth and technology adoption.",
+    "demand_signal": "Increased requirement for poultry farm equipment, feed processing technology, and livestock solutions.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/india-poultry-show-2027",
     "flow": {
-      "what": "Poultry industry exhibition and conference",
-      "when_where": "January 22-24, 2027 at Codissia Trade Fairs Complex, Coimbatore",
-      "who": "Poultry industry professionals and businesses",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Organized by Prompt Trade Fairs India Pvt Ltd; visit the source URL for details."
+      "what": "Exhibition and one-day conference for the poultry industry.",
+      "when_where": "22 January 2027 to 24 January 2027 at CODISSIA Trade Fair Complex (Hall-B), Coimbatore.",
+      "who": "Poultry farmers, livestock MSMEs, feed manufacturers, and equipment providers; organized by Prompt Trade Fairs India Pvt Ltd.",
+      "cost_entry": "Refer to official portal for details.",
+      "how_to_apply": "Register online via Prompt Trade Fairs or visit the venue."
     }
   },
   {
@@ -35226,14 +35872,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "The Jewellery Expo 2027 focusing on textile, fashion & lifestyle.",
-    "demand_signal": "Exhibitor list available for jewellery and lifestyle brands.",
+    "summary": "The Jewellery Expo 2027 showcasing textile, fashion & lifestyle products at CODISSIA.",
+    "demand_signal": "Exhibitor lists and booth bookings for jewelry and lifestyle brands.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/the-jewellery-expo-2027",
     "flow": {
       "what": "The Jewellery Expo 2027",
-      "when_where": "22-24 Jan 2027, Coimbatore",
-      "who": "Textile, fashion & lifestyle businesses",
+      "when_where": "22-24 Jan 2027 at CODISSIA, Coimbatore",
+      "who": "Jewellery, textile, fashion & lifestyle businesses",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/the-jewellery-expo-2027"
     }
@@ -35245,16 +35891,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "South India's largest and most influential livestock expo focusing on industry networking and engagement.",
-    "demand_signal": "Low - 117 viewers.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "Annual livestock exhibition showcasing animal husbandry solutions, feed technology, and veterinary innovations.",
+    "demand_signal": "Demand for livestock health, feed management, and farm automation in South India.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/india-livestock-show-ils-2027",
     "flow": {
-      "what": "Livestock industry exhibition",
-      "when_where": "January 22-24, 2027 at Codissia Trade Fair Complex, Coimbatore",
-      "who": "Livestock farmers and industry professionals",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Organized by Prompt Trade Fairs (India) Pvt. Ltd.; visit the source URL for details."
+      "what": "South India's prominent livestock trade expo.",
+      "when_where": "22 January 2027 to 24 January 2027 at CODISSIA Trade Fair Complex, Coimbatore.",
+      "who": "Livestock breeders, dairy/poultry farmers, feed units, and veterinary suppliers; organized by Prompt Trade Fairs (India) Pvt. Ltd.",
+      "cost_entry": "Check organizer website for fee details.",
+      "how_to_apply": "Register via Prompt Trade Fairs portal."
     }
   },
   {
@@ -35295,16 +35941,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "The India Livestock Show is an annual event focusing on innovation, sustainability, and development in the livestock sector in South India.",
-    "demand_signal": "High demand for agricultural and livestock innovations and equipment.",
+    "summary": "The India Livestock Show is an annual event focusing on innovation, sustainability, and agricultural/livestock sectors in South India.",
+    "demand_signal": "High demand for agricultural, livestock, and pharmaceutical innovations.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/156203/india-livestock-show.html",
     "flow": {
-      "what": "Livestock and Agriculture Expo",
+      "what": "Livestock and agriculture trade show",
       "when_where": "22nd - 24th January 2027 at Codissia Trade Fair Complex, Coimbatore",
-      "who": "Farmers, agriculture businesses, and livestock industry stakeholders",
-      "cost_entry": "Free entry / Check website for details",
-      "how_to_apply": "Visit the tradeindia link to participate"
+      "who": "Livestock farmers, agricultural enterprises, and pharma providers",
+      "cost_entry": "Free entry / Registration required",
+      "how_to_apply": "Visit the official TradeIndia link to register or exhibit"
     }
   },
   {
@@ -35314,16 +35960,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "The Jewellery Expo is India's flagship jewellery exhibition and sale for manufacturers, dealers, and retailers.",
-    "demand_signal": "High demand for jewelry, gemstones, and allied business services.",
+    "summary": "The Jewellery Expo is a major jewelry exhibition and sale platform created for jewelry manufacturers, dealers, and retailers.",
+    "demand_signal": "High demand for gemstone and jewelry manufacturing partnerships and retail sales.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/148532/the-jewellery-expo.html",
     "flow": {
-      "what": "Jewellery Exhibition and Sale",
-      "when_where": "22nd - 24th January 2027 at Merlis Hotel Coimbatore",
-      "who": "Jewellery manufacturers, dealers, and retailers",
-      "cost_entry": "Free entry / Check website for details",
-      "how_to_apply": "Register via the tradeindia link"
+      "what": "Jewelry exhibition and sale",
+      "when_where": "22nd - 24th January 2027 at Merlis Hotel Coimbatore, Coimbatore",
+      "who": "Jewelry manufacturers, dealers, and retailers",
+      "cost_entry": "Free entry / Registration required",
+      "how_to_apply": "Visit the official TradeIndia link to register or exhibit"
     }
   },
   {
@@ -35333,16 +35979,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A national-level trade fair for the dairy industry to discover new technologies and business solutions.",
-    "demand_signal": "Moderate - 533 viewers.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "National-level dairy industry expo presenting processing equipment, dairy products, cold chain solutions, and business technologies.",
+    "demand_signal": "Demand for dairy processing technology, milk collection systems, and cold storage setup in Tamil Nadu.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/india-dairy-show-2027",
     "flow": {
-      "what": "Dairy industry trade fair",
-      "when_where": "January 22-24, 2027 at CODISSIA Trade Fair Complex, Coimbatore",
-      "who": "Dairy industry professionals and stakeholders",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Organized by Prompt Trade Fairs India Pvt. Ltd.; visit the source URL for details."
+      "what": "National trade fair for dairy sector products, services, and technologies.",
+      "when_where": "22 January 2027 to 24 January 2027 at CODISSIA Trade Fair Complex, Coimbatore.",
+      "who": "Dairy entrepreneurs, processing units, equipment suppliers, and farmers; organized by Prompt Trade Fairs India Pvt. Ltd.",
+      "cost_entry": "Refer to organizer details.",
+      "how_to_apply": "Register via Prompt Trade Fairs website or on-site."
     }
   },
   {
@@ -35352,14 +35998,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "India Poultry Show 2027 focusing on retail, marketing & business services.",
-    "demand_signal": "Exhibitor registration and lead lists available.",
+    "summary": "India Poultry Show 2027 focusing on retail, marketing, and business services at CODISSIA.",
+    "demand_signal": "Business networking and exhibitor lists available for poultry industry.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/india-poultry-show-ips-2027",
     "flow": {
       "what": "India Poultry Show (IPS) 2027",
-      "when_where": "22-24 Jan 2027, Coimbatore",
-      "who": "Retail, marketing & business services",
+      "when_where": "22-24 Jan 2027 at CODISSIA, Coimbatore",
+      "who": "Retail, marketing & business services providers",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/india-poultry-show-ips-2027"
     }
@@ -35390,16 +36036,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "Furniture & Home Products Expo 2027 is a premier three-day trade exhibition showcasing furniture, home appliances, and electronics.",
-    "demand_signal": "High demand for home products, furniture, and consumer electronics.",
+    "summary": "Furniture & Home Products Expo 2027 is a premier trade exhibition featuring furniture, home appliances, electronics, and electrical supplies.",
+    "demand_signal": "High demand for home products, furnishings, and consumer electronics.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/158306/furniture-home-products-expo.html",
     "flow": {
-      "what": "Furniture and Home Products Trade Exhibition",
+      "what": "Trade exhibition for furniture and home products",
       "when_where": "22nd - 24th January 2027 at Codissia Trade Fair Complex, Coimbatore",
-      "who": "Furniture manufacturers, dealers, and home product buyers",
-      "cost_entry": "Free entry / Check website for details",
-      "how_to_apply": "Register via the tradeindia link"
+      "who": "Furniture manufacturers, home appliance dealers, and buyers",
+      "cost_entry": "Free entry / Registration required",
+      "how_to_apply": "Visit the official TradeIndia link to register or exhibit"
     }
   },
   {
@@ -35886,16 +36532,16 @@
     "town": "Aravakurichi",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Construction of temporary toll plaza at Thennilai (km.91.600) in Coimbatore Karur section of NH-81 in the state of Tamil Nadu 3rd call.",
-    "demand_signal": "Value: 6.76 Crore",
+    "summary": "National Highways Authority of India invites tenders for the construction of a temporary toll plaza at Thennilai (km.91.600) in Coimbatore Karur section of NH-81 in Tamil Nadu (3rd call), valued at 6.76 Crore.",
+    "demand_signal": "High value infrastructure construction contract.",
     "source_name": "TamilNadu-Tenders.co.in",
     "source_url": "https://www.tamilnadu-tenders.co.in/tenders-detail/2612294161510/",
     "flow": {
       "what": "Construction of temporary toll plaza",
-      "when_where": "Thennilai, Coimbatore Karur section of NH-81, deadline 28 Jan 2027",
+      "when_where": "Aravakurichi/Thennilai, Karur district. Deadline: 28 Jan 2027",
       "who": "National Highways Authority Of India",
-      "cost_entry": "6.76 Crore",
-      "how_to_apply": "Download tender details and apply via TamilNadu-Tenders portal"
+      "cost_entry": "Value: 6.76 Crore",
+      "how_to_apply": "Download tender document from TamilNadu-Tenders.co.in portal and submit before deadline."
     }
   },
   {
@@ -36090,14 +36736,14 @@
     "category": "Investment",
     "status": "upcoming",
     "summary": "Franchise & Investment Conclave 2027 brings together a curated showcase of growth-ready Indian and international franchise brands across multiple investment levels, business formats, and asset structures.",
-    "demand_signal": "High demand for exploring franchise and investment opportunities among aspiring entrepreneurs and investors.",
+    "demand_signal": "High demand for franchise investment opportunities and brand expansion partnerships in Tamil Nadu.",
     "source_name": "Franchise India",
     "source_url": "https://www.franchiseindia.in/franchise-investment-conclave-chennai/",
     "flow": {
-      "what": "Franchise & Investment Conclave showcasing various franchise brands and investment opportunities.",
-      "when_where": "31st January 2027, 10am – 6pm at Leela Hotel, Chennai",
+      "what": "Franchise & Investment Conclave 2027",
+      "when_where": "31st January 2027 | 10am – 6pm at Leela Hotel, Chennai",
       "who": "Aspiring entrepreneurs, business enthusiasts, and investors",
-      "cost_entry": "Free registration/Paid (visit website to confirm)",
+      "cost_entry": "Paid / Registration required",
       "how_to_apply": "Register online via the Franchise India website link."
     }
   },
@@ -36156,6 +36802,25 @@
       "who": "Tamil Nadu State Transport Corporation Limited",
       "cost_entry": "Refer Document",
       "how_to_apply": "Download tender details and apply via TamilNadu-Tenders portal"
+    }
+  },
+  {
+    "title": "Display of advertisement on exterior and rear panel of buses",
+    "event_date": "2027-02-01",
+    "district": "Coimbatore",
+    "town": "Coimbatore",
+    "category": "Marketing",
+    "status": "upcoming",
+    "summary": "Tamil Nadu State Transport Corporation Limited invites tenders for the display of advertisements on the exterior left and right side of the bus body and rear panel on buses in designated areas.",
+    "demand_signal": "Opportunity for advertising agencies and brands.",
+    "source_name": "TamilNadu-Tenders.co.in",
+    "source_url": "https://www.tamilnadu-tenders.co.in/tenders-detail/2612294160960/",
+    "flow": {
+      "what": "Display of advertisement on bus bodies",
+      "when_where": "Coimbatore. Deadline: 01 Feb 2027",
+      "who": "Tamil Nadu State Transport Corporation Limited",
+      "cost_entry": "Refer Document",
+      "how_to_apply": "Download tender document from TamilNadu-Tenders.co.in portal and submit before deadline."
     }
   },
   {
@@ -36314,16 +36979,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "An industry exhibition focused on clean energy technologies, solar power, and energy storage solutions.",
-    "demand_signal": "Moderate - 528 viewers.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "Industry exhibition focusing on clean energy transition, solar power, energy storage, power electronics, and grid efficiency solutions.",
+    "demand_signal": "High demand for solar installations, battery storage, and energy efficiency systems across industrial units.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/renewable-energy-expo-2027-2",
     "flow": {
-      "what": "Renewable energy technology exhibition",
-      "when_where": "February 11-13, 2027 in Chennai",
-      "who": "Energy companies, technology providers, and investors",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Visit the source URL for registration and participation details."
+      "what": "Exhibition showcasing renewable and clean energy solutions.",
+      "when_where": "11 February 2027 to 13 February 2027 in Chennai.",
+      "who": "Renewable energy providers, solar EPCs, project developers, MSMEs, and investors.",
+      "cost_entry": "Refer to official website for visitor entry.",
+      "how_to_apply": "Register via the event portal online."
     }
   },
   {
@@ -36333,16 +36998,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A premier B2B exhibition focusing on the Power & Energy industry, specifically renewable energy solutions.",
-    "demand_signal": "High industry relevance for green energy transition",
+    "summary": "A trade exhibition focusing on the power and renewable energy industry sectors.",
+    "demand_signal": "Strong interest in sustainable energy solutions and power infrastructure.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/renewable-energy-expo-chennai-2027",
     "flow": {
       "what": "Power & Energy exhibition",
       "when_where": "11 to 13 Feb 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "MSMEs in the renewable energy and power sectors",
-      "cost_entry": "Check website for registration details",
-      "how_to_apply": "Register through the provided exhibition link"
+      "who": "Renewable energy companies and power sector MSMEs",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Visit the source URL for registration details."
     }
   },
   {
@@ -36676,16 +37341,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A sourcing and business networking exhibition connecting Indian manufacturers and exporters with international buyers.",
-    "demand_signal": "High - 674 viewers.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "Sourcing and business networking exhibition connecting Indian manufacturers and exporters with international buyers across multiple industry sectors.",
+    "demand_signal": "Export-oriented sourcing demand for manufactured goods, private label manufacturing, and international trade.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/source-india-2027-16th-edition-1",
     "flow": {
-      "what": "Export and sourcing networking exhibition",
-      "when_where": "February 17-19, 2027 in Chennai",
-      "who": "Indian manufacturers, exporters, and international buyers",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Visit the source URL to register as an exhibitor or buyer."
+      "what": "16th edition of foreign trade, sourcing, and import-export networking exhibition.",
+      "when_where": "17 February 2027 to 19 February 2027 in Chennai.",
+      "who": "Indian export MSMEs, foreign buyers, importers, and sourcing delegates.",
+      "cost_entry": "Check event listing for registration details.",
+      "how_to_apply": "Apply through the organizer website or Global Trade Fairs portal."
     }
   },
   {
@@ -36695,16 +37360,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A specialized B2B trade show for the Electrical & Electronics industry.",
-    "demand_signal": "Key sourcing event for electronics manufacturing",
+    "summary": "An exhibition dedicated to the electrical and electronics industry, showcasing components and technology.",
+    "demand_signal": "High demand for electronics manufacturing and sourcing in the Tamil Nadu region.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/source-india-2027",
     "flow": {
-      "what": "Electrical & Electronics trade show",
+      "what": "Electrical & Electronics exhibition",
       "when_where": "17 to 19 Feb 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "Electrical and electronics manufacturers and suppliers",
-      "cost_entry": "Check website for registration details",
-      "how_to_apply": "Register through the provided exhibition link"
+      "who": "Electronics manufacturers, suppliers, and MSMEs",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Register through the provided source link."
     }
   },
   {
@@ -36714,16 +37379,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "An international building and construction trade fair showcasing materials, equipment, and machinery.",
-    "demand_signal": "Moderate - 468 viewers.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "International building and construction trade fair showcasing construction machinery, raw materials, architectural solutions, and engineering technology.",
+    "demand_signal": "Growing demand for advanced building machinery, sustainable construction material, and structural technologies.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/build-intec-2027-1",
     "flow": {
-      "what": "Building and construction trade fair",
-      "when_where": "February 19-22, 2027 at CODISSIA, Coimbatore",
-      "who": "Architects, builders, contractors, and manufacturers",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Organized by CODISSIA; visit the source URL for details."
+      "what": "International trade fair for building, infrastructure, and construction materials.",
+      "when_where": "19 February 2027 to 22 February 2027 at CODISSIA Trade Fair Complex, Coimbatore.",
+      "who": "Builders, architects, contractors, building material MSMEs; organized by CODISSIA.",
+      "cost_entry": "Refer to CODISSIA event portal.",
+      "how_to_apply": "Register on CODISSIA or Global Trade Fairs portal."
     }
   },
   {
@@ -36733,16 +37398,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "The 20th edition of the agriculture exhibition and trade fair focusing on farming technologies.",
-    "demand_signal": "Low - 153 viewers.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "20th edition of agricultural technology and farming trade fair focusing on agritech machinery, irrigation, fertilizers, and modern farming techniques.",
+    "demand_signal": "Demand for modern farm mechanization, micro-irrigation tools, and agritech startup innovations.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/united-agritech-2027",
     "flow": {
-      "what": "Agriculture and farming exhibition",
-      "when_where": "February 19-21, 2027 at EVP Trade & Convention Centre, Chennai",
-      "who": "Farmers and agriculture industry stakeholders",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Organized by United Trade Fairs India Pvt Ltd; visit the source URL for details."
+      "what": "Agricultural technology exhibition and trade fair.",
+      "when_where": "19 February 2027 to 21 February 2027 at EVP Trade & Convention Centre, Chennai.",
+      "who": "Farmers, agritech startups, equipment manufacturers, and agri-businesses; organized by United Trade Fairs India Pvt Ltd.",
+      "cost_entry": "Refer to organizer listing.",
+      "how_to_apply": "Register online via United Trade Fairs or visit venue during event dates."
     }
   },
   {
@@ -36771,16 +37436,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "Fashionista Coimbatore 2027 is a growing fashion, lifestyle, health, beauty, and jewelry exhibition.",
-    "demand_signal": "High demand for apparel, fashion, health, beauty, and gemstones.",
+    "summary": "Fashionista Coimbatore 2027 is a fast-growing fashion, lifestyle, health, beauty, and jewelry exhibition.",
+    "demand_signal": "High demand for apparel, lifestyle brands, health, beauty, and designer jewelry.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/158288/fashionista-coimbatore.html",
     "flow": {
-      "what": "Fashion and Lifestyle Exhibition",
-      "when_where": "20th - 21st February 2027 at Vivanta in Coimbatore",
-      "who": "Fashion designers, boutique owners, lifestyle brands, and buyers",
-      "cost_entry": "Free entry / Check website for details",
-      "how_to_apply": "Register via the tradeindia link"
+      "what": "Fashion and lifestyle exhibition",
+      "when_where": "20th - 21st February 2027 at Hotel Vivanta By Taj - Vivanta Coimbatore, Coimbatore",
+      "who": "Fashion designers, lifestyle brands, retailers, and consumers",
+      "cost_entry": "Free entry / Registration required",
+      "how_to_apply": "Visit the official TradeIndia link to register or exhibit"
     }
   },
   {
@@ -36825,16 +37490,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "An industrial engineering exhibition focused on water treatment and management technologies.",
-    "demand_signal": "Rated 4.9/5 by previous participants",
+    "summary": "Industrial engineering exhibition focused on water treatment, management, and technology.",
+    "demand_signal": "Critical demand for water management solutions and industrial engineering services.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/water-expo-chennai-2027",
     "flow": {
-      "what": "Water technology and industrial engineering expo",
+      "what": "Water technology and industrial engineering exhibition",
       "when_where": "25 to 27 Feb 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "MSMEs in water treatment, plumbing, and industrial engineering",
-      "cost_entry": "Check website for registration details",
-      "how_to_apply": "Register through the provided exhibition link"
+      "who": "Water treatment firms and engineering MSMEs",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Access the source URL for exhibitor and visitor registration."
     }
   },
   {
@@ -36844,16 +37509,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A leading platform promoting environmental sustainability, green technologies, and responsible business practices.",
-    "demand_signal": "Growing demand for green technologies, pollution control, and sustainable packaging solutions.",
+    "summary": "India Sustainability Expo 2027 is a leading industry platform dedicated to promoting environmental sustainability, green technologies and responsible business practices.",
+    "demand_signal": "Exhibition focused on green technologies and environmental sustainability solutions.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/157584/india-sustainability-expo.html",
     "flow": {
-      "what": "Exhibition for environmental sustainability and green technologies.",
-      "when_where": "February 25-27, 2027, at Chennai Trade Centre, Chennai.",
-      "who": "Businesses, manufacturers, and technology providers focused on sustainability.",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Register through the official trade show portal."
+      "what": "India Sustainability Expo 2027",
+      "when_where": "Thu, 25 Feb, 2027 - Sat, 27 Feb, 2027 at Chennai Trade Centre, Chennai, India",
+      "who": "Businesses, manufacturers, and technology providers in environmental sustainability",
+      "cost_entry": "Refer to website",
+      "how_to_apply": "Register via TradeIndia event page"
     }
   },
   {
@@ -36882,16 +37547,16 @@
     "town": "Tiruppur",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A specialized exhibition for the textile processing industry focusing on dyes, pigments, and processing technologies.",
-    "demand_signal": "Targeted - Specialized industry event.",
-    "source_name": "Global Trade Fairs TN",
+    "summary": "Specialized B2B exhibition for the textile processing industry focused on dyes, pigments, processing chemicals, and wet processing technology.",
+    "demand_signal": "Requirement for sustainable eco-dyes, textile processing chemicals, and effluent treatment solutions in Tiruppur textile cluster.",
+    "source_name": "Global Trade Fairs",
     "source_url": "https://www.globaltradefairs.com/tradefairs/event-details/color-world-expo-2027",
     "flow": {
-      "what": "Textile processing and dyes exhibition",
-      "when_where": "February 25-27, 2027 in Tiruppur",
-      "who": "Textile processing professionals and dye manufacturers",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Visit the source URL for registration details."
+      "what": "Textile dyes, pigments, and chemical processing trade exhibition.",
+      "when_where": "25 February 2027 to 27 February 2027 in Tiruppur.",
+      "who": "Textile processors, dyeing unit owners, garment exporters, chemical manufacturers, and MSMEs.",
+      "cost_entry": "Refer to official web listing.",
+      "how_to_apply": "Register via Global Trade Fairs or event registration counter."
     }
   },
   {
@@ -36950,14 +37615,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "Renewable Energy Expo 2027 held at CODISSIA focusing on energy, power & environment.",
-    "demand_signal": "Exhibitor details available for clean energy and environmental businesses.",
+    "summary": "Renewable Energy Expo 2027 focusing on energy, power & environment at CODISSIA.",
+    "demand_signal": "Exhibitor lists for green energy and power sector enterprises.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/renewable-energy-expo-2027",
     "flow": {
       "what": "Renewable Energy Expo 2027",
-      "when_where": "26-28 Feb 2027, CODISSIA, Coimbatore",
-      "who": "Energy, power & environment enterprises",
+      "when_where": "26-28 Feb 2027 at CODISSIA, Coimbatore",
+      "who": "Energy, power & environment businesses",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/renewable-energy-expo-2027"
     }
@@ -36969,16 +37634,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "The Travel & Tourism Fair (TTF) is a major B2B networking event for the travel industry.",
-    "demand_signal": "Leading travel trade show in the region",
+    "summary": "The Travel & Tourism Fair (TTF) is a major trade show for the travel and tourism industry.",
+    "demand_signal": "Significant interest from the travel, tourism, and hospitality sectors.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/ttf-chennai-2027",
     "flow": {
-      "what": "Travel & Tourism Fair",
+      "what": "Travel & Tourism trade fair",
       "when_where": "26 to 28 Feb 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "Travel agents, tour operators, and hospitality MSMEs",
-      "cost_entry": "Check website for registration details",
-      "how_to_apply": "Register through the provided exhibition link"
+      "who": "Travel agencies, tour operators, and tourism MSMEs",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Register via the TTF Chennai event page."
     }
   },
   {
@@ -37045,16 +37710,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A B2B exhibition dedicated to the building and construction industry with a focus on steel structures.",
-    "demand_signal": "Rated 4.8/5 by previous participants",
+    "summary": "Exhibition focusing on building and construction with a specific emphasis on steel structures.",
+    "demand_signal": "High demand for construction materials and structural engineering solutions.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/steel-construction-expo-chennai-2027",
     "flow": {
       "what": "Building & Construction exhibition",
       "when_where": "4 to 6 Mar 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "Construction firms, steel manufacturers, and architects",
-      "cost_entry": "Check website for registration details",
-      "how_to_apply": "Register through the provided exhibition link"
+      "who": "Construction companies and steel industry MSMEs",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Visit the source URL for participation details."
     }
   },
   {
@@ -37064,16 +37729,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "An exhibition showcasing heavy machinery and cranes for the building and construction sector.",
-    "demand_signal": "Rated 4.8/5 by previous participants",
+    "summary": "Specialized exhibition for cranes and heavy lifting equipment used in building and construction.",
+    "demand_signal": "Demand for heavy machinery and infrastructure development tools.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/crane-expo-chennai-2027",
     "flow": {
-      "what": "Heavy machinery and crane expo",
+      "what": "Heavy machinery and construction equipment exhibition",
       "when_where": "4 to 6 Mar 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "Construction equipment manufacturers and infrastructure MSMEs",
-      "cost_entry": "Check website for registration details",
-      "how_to_apply": "Register through the provided exhibition link"
+      "who": "Equipment manufacturers and construction MSMEs",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Register through the event link on TheExpoCo."
     }
   },
   {
@@ -37083,16 +37748,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A specialized expo for the metals and mining industry focusing on steel procurement.",
-    "demand_signal": "Targeted sourcing event for industrial buyers",
+    "summary": "A trade event focused on metals, mining, and the procurement of steel for industrial use.",
+    "demand_signal": "Strong procurement signal for the metals and mining supply chain.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/steel-procurement-expo-chennai-2027",
     "flow": {
-      "what": "Metals & Mining procurement expo",
+      "what": "Metals & Mining procurement exhibition",
       "when_where": "4 to 6 Mar 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "Steel suppliers, mining companies, and industrial procurement officers",
-      "cost_entry": "Check website for registration details",
-      "how_to_apply": "Register through the provided exhibition link"
+      "who": "Steel suppliers, procurement officers, and mining MSMEs",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Visit the source URL for registration."
     }
   },
   {
@@ -37276,16 +37941,16 @@
     "town": "Statewide (All TN)",
     "category": "Tenders",
     "status": "upcoming",
-    "summary": "Live tender issued for the supply of raw materials including sugar, refined sunflower oil, wheat items, rava, rice, milk, curd, tea dust, coffee powder, groceries, and vegetables for BHEL canteens in Tamil Nadu.",
-    "demand_signal": "Procurement opportunity for food suppliers, grocery wholesalers, and dairy vendors.",
-    "source_name": "TenderDetail TN Hub",
+    "summary": "Live tender for the supply of various grocery raw materials including sugar, sunflower oil, wheat items, rava, wheat flour, rice, milk, curd, tea dust, and vegetables to BHEL canteens in Tamil Nadu.",
+    "demand_signal": "Demand for grocery suppliers, agricultural food producers, and dairy vendors.",
+    "source_name": "TenderDetail",
     "source_url": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/55000846/8aa15dc3e9ef90c03d1e83ec2387a129",
     "flow": {
-      "what": "Tender for supplying food raw materials and groceries to BHEL canteens.",
-      "when_where": "Closing on Apr 06, 2027; Online submission for Tamil Nadu location.",
-      "who": "Suppliers of groceries, dairy products, agricultural produce, and food grains.",
-      "cost_entry": "Refer to tender document",
-      "how_to_apply": "View notice details and submit bids online through the tender portal before 2027-04-06."
+      "what": "Supply of raw food ingredients and grocery items to BHEL canteens.",
+      "when_where": "Closing on April 6, 2027, in Tamil Nadu.",
+      "who": "Food material suppliers, wholesalers, and agricultural trading MSMEs.",
+      "cost_entry": "Refer to tender document.",
+      "how_to_apply": "Access bid documents and submit tenders through the TenderDetail notice link."
     }
   },
   {
@@ -37421,16 +38086,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "An international B2B exhibition dedicated to the rubber industry, bringing together manufacturers and global buyers.",
-    "demand_signal": "High demand for rubber products, rubber chemicals, and processing machinery.",
+    "summary": "5th Asia Rubber Expo & Rubbertech India 2027 is a leading international B2B exhibition dedicated to the rubber industry, bringing together manufacturers, suppliers, and global buyers.",
+    "demand_signal": "B2B sourcing platform for the rubber and rubber products manufacturing industry.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/152884/5th-asia-rubber-expo-rubbertech-india.html",
     "flow": {
-      "what": "International B2B exhibition for the rubber and rubbertech industry.",
-      "when_where": "April 16-18, 2027, at Chennai Trade Centre, Chennai.",
-      "who": "Rubber manufacturers, suppliers, and global buyers.",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Apply for a stall or visitor pass via the TradeIndia event link."
+      "what": "5th Asia Rubber Expo & Rubbertech India 2027",
+      "when_where": "Fri, 16 Apr, 2027 - Sun, 18 Apr, 2027 at Chennai Trade Centre, Chennai, India",
+      "who": "Manufacturers, suppliers, technology providers, and global buyers in the rubber industry",
+      "cost_entry": "Refer to website",
+      "how_to_apply": "Register via TradeIndia event page"
     }
   },
   {
@@ -37440,16 +38105,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "An international B2B exhibition for the rubber and industrial engineering sectors.",
-    "demand_signal": "Rated 4.6/5 by previous participants",
+    "summary": "An industrial engineering exhibition showcasing the latest in rubber manufacturing and technology.",
+    "demand_signal": "Growth in rubber manufacturing and industrial engineering applications.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/asia-rubber-expo-2027",
     "flow": {
-      "what": "Rubber industry exhibition",
+      "what": "Rubber industry and industrial engineering exhibition",
       "when_where": "16 to 18 Apr 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "Rubber product manufacturers and industrial engineering MSMEs",
-      "cost_entry": "Check website for registration details",
-      "how_to_apply": "Register through the provided exhibition link"
+      "who": "Rubber manufacturers and engineering MSMEs",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Register via the Asia Rubber Expo link."
     }
   },
   {
@@ -37528,16 +38193,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A B2B event focused on automotive testing, evaluation, and quality engineering.",
-    "demand_signal": "Rated 4.6/5 by previous participants",
+    "summary": "Exhibition focused on automotive testing, quality control, and automotive engineering.",
+    "demand_signal": "High demand from Chennai's automotive manufacturing hub for testing solutions.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/automotive-testing-show-2027",
     "flow": {
-      "what": "Auto & Automotive testing show",
+      "what": "Auto & Automotive testing exhibition",
       "when_where": "20 to 22 Apr 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "Automotive component manufacturers and testing service providers",
-      "cost_entry": "Check website for registration details",
-      "how_to_apply": "Register through the provided exhibition link"
+      "who": "Automotive component manufacturers and testing MSMEs",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Visit the source URL for details."
     }
   },
   {
@@ -37547,16 +38212,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A significant B2B exhibition for the renewable energy and power sector in South India.",
-    "demand_signal": "Rated 4.8/5 by previous participants",
+    "summary": "A major exhibition for the power and renewable energy sector in South India.",
+    "demand_signal": "Strong focus on renewable energy expansion and green technology.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/renewx-2027",
     "flow": {
       "what": "Power & Energy exhibition",
       "when_where": "22 to 24 Apr 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "Renewable energy MSMEs and sustainability consultants",
-      "cost_entry": "Check website for registration details",
-      "how_to_apply": "Register through the provided exhibition link"
+      "who": "Renewable energy MSMEs and technology providers",
+      "cost_entry": "Not specified",
+      "how_to_apply": "Register through the RenewX event page."
     }
   },
   {
@@ -37566,16 +38231,16 @@
     "town": "Nandambakkam",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A B2B exhibition focusing on roofing and fencing solutions for the building and construction industry.",
-    "demand_signal": "Free entry",
+    "summary": "A building and construction exhibition specifically for roofing and fencing products.",
+    "demand_signal": "Steady demand for construction finishing materials and security fencing.",
     "source_name": "Chennai Trade Centre (TheExpoCo)",
     "source_url": "https://www.theexpoco.com/chennai/roofence-exhibition-2027",
     "flow": {
       "what": "Building & Construction exhibition",
       "when_where": "7 to 9 May 2027 at Chennai Trade Centre, Nandambakkam",
-      "who": "Construction MSMEs and building material suppliers",
+      "who": "Roofing and fencing manufacturers and MSMEs",
       "cost_entry": "Free entry",
-      "how_to_apply": "Register via the official website link or visit the venue during event dates"
+      "how_to_apply": "Register via the source URL or at the venue."
     }
   },
   {
@@ -37604,16 +38269,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "SUBCON 2027 features subcontracting and manufacturing solutions for the automobile, machinery, and industrial supplies sectors.",
-    "demand_signal": "High demand for industrial subcontracting, manufacturing machinery, and auto components.",
+    "summary": "SUBCON 2027 is a subcontracting and manufacturing solutions trade show focusing on automobile, machinery, and industrial supplies.",
+    "demand_signal": "High demand for industrial subcontracting, manufacturing partnerships, and auto components.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/137021/subcon.html",
     "flow": {
-      "what": "Subcontracting and Manufacturing Solutions Trade Show",
+      "what": "Subcontracting and manufacturing solutions trade show",
       "when_where": "12th - 14th May 2027 at CODISSIA TRADE FAIR Centre, Coimbatore",
-      "who": "Automobile manufacturers, industrial suppliers, and machinery vendors",
-      "cost_entry": "Free entry / Check website for details",
-      "how_to_apply": "Register via the tradeindia link"
+      "who": "Automobile manufacturers, industrial suppliers, and machining firms",
+      "cost_entry": "Free entry / Registration required",
+      "how_to_apply": "Visit the official TradeIndia link to register or exhibit"
     }
   },
   {
@@ -37642,16 +38307,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "The 9th edition of the outsourcing fair SUBCON 2027 serves as an ideal platform for vendor development, connecting buyers, manufacturers, PSUs, large and medium enterprises, and potential MSME vendors.",
-    "demand_signal": "High demand for vendor development, outsourcing partnerships, and networking between large industries and MSME manufacturers.",
+    "summary": "The 9th edition of the outsourcing fair SUBCON 2027 serves as an ideal platform for vendor development, connecting large and medium enterprises and PSUs with potential manufacturers and MSME vendors.",
+    "demand_signal": "High demand for vendor development, outsourcing partnerships, and networking between large manufacturers and MSMEs.",
     "source_name": "CODISSIA Subcon",
     "source_url": "https://subcon.codissia.com/index.html",
     "flow": {
-      "what": "SUBCON 2027 9th Edition Outsourcing Fair",
-      "when_where": "12th - 14th May 2027 at CODISSIA Trade Fair Complex, Coimbatore",
-      "who": "Buyers, manufacturers, PSUs, large industries, and MSMEs",
-      "cost_entry": "Stall bookings and registration required (refer to website for details)",
-      "how_to_apply": "Register via the official website at https://subcon.codissia.com/index.html or contact +91 88705 60333"
+      "what": "9th edition of the outsourcing fair SUBCON 2027 to connect buyers and manufacturers.",
+      "when_where": "12th - 14th May 2027 at CODISSIA Trade Fair Complex, Coimbatore.",
+      "who": "MSMEs, large industries, PSUs, and potential vendors.",
+      "cost_entry": "Stall bookings and visitor registration available via official enquiry form.",
+      "how_to_apply": "Submit stall booking or enquiry via the official website https://subcon.codissia.com/index.html or contact +91 88705 60333."
     }
   },
   {
@@ -37892,22 +38557,22 @@
     }
   },
   {
-    "title": "The Architect & Interior Expo 2027 (Chennai)",
+    "title": "The Architect & Interior Expo 2027 ( Chennai )",
     "event_date": "2027-06-03",
     "district": "Chennai",
     "town": "Chennai",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A premier architecture and interior design exhibition showcasing furniture, hardware, and security solutions.",
-    "demand_signal": "Demand for furniture, brass hardware, and security/protection components in the construction sector.",
+    "summary": "The Architect & Interior Expo 2027 is a leading Architecture and Interior Design Exhibition in Chennai scheduled at Hall No. 1, Chennai Trade Centre.",
+    "demand_signal": "Showcase platform for architecture, interior design, furniture, and hardware components.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/156552/the-architect-interior-expo-chennai.html",
     "flow": {
-      "what": "Architecture and interior design trade show.",
-      "when_where": "June 03-06, 2027, at Hall No. 1, Chennai Trade Centre, Nandambakkam.",
-      "who": "Architects, interior designers, and furniture manufacturers.",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Register via the 'Visit' button on the event page."
+      "what": "The Architect & Interior Expo 2027",
+      "when_where": "Thu, 03 Jun, 2027 - Sun, 06 Jun, 2027 at Chennai Trade Centre, Nandambakkam, Chennai, India",
+      "who": "Architects, interior designers, furniture manufacturers, and component suppliers",
+      "cost_entry": "Refer to website",
+      "how_to_apply": "Register via TradeIndia event page"
     }
   },
   {
@@ -37985,14 +38650,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "WAREMAT 2027 held at CODISSIA focusing on automotive, transport & logistics.",
-    "demand_signal": "Exhibitor list available for warehousing and logistics operators.",
+    "summary": "WAREMAT 2027 exhibition focusing on automotive, transport & logistics at CODISSIA.",
+    "demand_signal": "Exhibitor lists for warehousing and logistics solution providers.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/waremat-2027",
     "flow": {
       "what": "WAREMAT 2027",
-      "when_where": "10-12 Jun 2027, CODISSIA, Coimbatore",
-      "who": "Automotive, transport & logistics enterprises",
+      "when_where": "10-12 Jun 2027 at CODISSIA, Coimbatore",
+      "who": "Automotive, transport & logistics companies",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/waremat-2027"
     }
@@ -38004,14 +38669,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "Topack Total Packaging Expo held at CODISSIA focusing on packaging, printing & paper.",
-    "demand_signal": "Exhibitor list available for packaging and printing businesses.",
+    "summary": "Topack Total Packaging Expo 2027 focusing on packaging, printing & paper at CODISSIA.",
+    "demand_signal": "Exhibitor lists for packaging machinery and materials suppliers.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/topack-2027",
     "flow": {
       "what": "Topack - Total Packaging Expo 2027",
-      "when_where": "10-12 Jun 2027, CODISSIA, Coimbatore",
-      "who": "Packaging, printing & paper enterprises",
+      "when_where": "10-12 Jun 2027 at CODISSIA, Coimbatore",
+      "who": "Packaging, printing & paper industry",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/topack-2027"
     }
@@ -38042,14 +38707,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "AUTOROBOT exhibition held at CODISSIA focusing on technology, IT & telecom.",
-    "demand_signal": "Exhibitor list available for automation and robotics suppliers.",
+    "summary": "AUTOROBOT exhibition focusing on automation & robotics technology at CODISSIA.",
+    "demand_signal": "Exhibitor lists for industrial automation and IT/telecom sector.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/autorobot-automation-and-robotics-coimbatore-2027",
     "flow": {
       "what": "AUTOROBOT - Automation & Robotics Coimbatore 2027",
-      "when_where": "10-12 Jun 2027, CODISSIA, Coimbatore",
-      "who": "Technology, IT & telecom enterprises",
+      "when_where": "10-12 Jun 2027 at CODISSIA, Coimbatore",
+      "who": "Technology, IT & telecom, automation providers",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/autorobot-automation-and-robotics-coimbatore-2027"
     }
@@ -38195,16 +38860,16 @@
     "town": "Chennai",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "The 6th Edition of CII Surface & Coating Expo is India's largest exhibition dedicated to surface engineering, coatings, finishing, and corrosion protection.",
-    "demand_signal": "High demand for surface engineering, finishing technologies, and environmental engineering solutions in the manufacturing sector.",
+    "summary": "The 6th Edition of CII Surface & Coating Expo 2027 is India's largest and exclusive exhibition dedicated to surface engineering, surface preparation, coatings, finishing, corrosion protection and environmental engineering technologies.",
+    "demand_signal": "Exhibition dedicated to surface engineering, coatings, and corrosion protection for industry networking and sourcing.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/152134/surface-coating-expo.html",
     "flow": {
-      "what": "India's largest exhibition for surface engineering and coatings.",
-      "when_where": "June 17-19, 2027, at Chennai Trade Centre, Chennai.",
-      "who": "Organized by CII for manufacturers, technology providers, and industry professionals.",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Register as an exhibitor or visitor via the provided link."
+      "what": "Surface & Coating Expo 2027",
+      "when_where": "Thu, 17 Jun, 2027 - Sat, 19 Jun, 2027 at Chennai Trade Centre, Chennai, India",
+      "who": "Manufacturers, suppliers, and industry professionals in surface engineering and coatings",
+      "cost_entry": "Refer to organizer website",
+      "how_to_apply": "Visit https://forms.mycii.in/form/08342a6d-3415-48fb-8d45-67c9e7848c99 to register or exhibit"
     }
   },
   {
@@ -38325,13 +38990,13 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "Food Confluence 2027 held at CODISSIA focusing on food, beverage & agriculture.",
-    "demand_signal": "Exhibitor details available for food and beverage industry professionals.",
+    "summary": "Food Confluence 2027 exhibition focusing on food, beverage & agriculture at CODISSIA.",
+    "demand_signal": "Exhibitor list for food processing and agricultural businesses.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/food-confluence-coimbatore-2027",
     "flow": {
       "what": "Food Confluence 2027",
-      "when_where": "30 Jun - 2 Jul 2027, CODISSIA, Coimbatore",
+      "when_where": "30 Jun - 2 Jul 2027 at CODISSIA, Coimbatore",
       "who": "Food, beverage & agriculture enterprises",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/food-confluence-coimbatore-2027"
@@ -38456,14 +39121,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "India Food Pack Expo held at CODISSIA focusing on packaging, printing & paper.",
-    "demand_signal": "Exhibitor directory available for food packaging sector.",
+    "summary": "India Food Pack Expo 2027 focusing on packaging, printing & paper at CODISSIA.",
+    "demand_signal": "Exhibitor details for food packaging industry suppliers.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/india-food-pack-expo-2027",
     "flow": {
       "what": "India Food Pack Expo 2027",
-      "when_where": "28-30 Jul 2027, CODISSIA, Coimbatore",
-      "who": "Packaging, printing & paper enterprises",
+      "when_where": "28-30 Jul 2027 at CODISSIA, Coimbatore",
+      "who": "Packaging, printing & paper industry",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/india-food-pack-expo-2027"
     }
@@ -38475,14 +39140,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "Food & Drink Processing Expo held at CODISSIA focusing on food, beverage & agriculture.",
-    "demand_signal": "Exhibitor list available for food processing enterprises.",
+    "summary": "Food & Drink Processing Expo Coimbatore 2027 at CODISSIA.",
+    "demand_signal": "Exhibitor database for food and drink machinery manufacturers.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/food-and-drink-processing-expo-coimbatore-2027",
     "flow": {
       "what": "Food & Drink Processing Expo Coimbatore 2027",
-      "when_where": "28-30 Jul 2027, CODISSIA, Coimbatore",
-      "who": "Food, beverage & agriculture enterprises",
+      "when_where": "28-30 Jul 2027 at CODISSIA, Coimbatore",
+      "who": "Food and drink processing businesses",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/food-and-drink-processing-expo-coimbatore-2027"
     }
@@ -38494,13 +39159,13 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "Garment Technology Expo held at CODISSIA focusing on textile, fashion & lifestyle.",
-    "demand_signal": "Exhibitor list available for textile and garment machinery providers.",
+    "summary": "GTE Garment Technology Expo Coimbatore 2027 focusing on textile, fashion & lifestyle at CODISSIA.",
+    "demand_signal": "Exhibitor lists for garment machinery and textile technology.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/gte-garment-technology-expo-coimbatore-2027",
     "flow": {
       "what": "GTE - Garment Technology Expo - Coimbatore 2027",
-      "when_where": "5-7 Aug 2027, CODISSIA, Coimbatore",
+      "when_where": "5-7 Aug 2027 at CODISSIA, Coimbatore",
       "who": "Textile, fashion & lifestyle enterprises",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/gte-garment-technology-expo-coimbatore-2027"
@@ -38532,14 +39197,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "ACE REFLECT exhibition held at CODISSIA focusing on construction, building & interiors.",
-    "demand_signal": "Exhibitor list available for architectural and building products.",
+    "summary": "ACE REFLECT Coimbatore 2027 focusing on construction, building & interiors at CODISSIA.",
+    "demand_signal": "Exhibitor lists for architectural products and building materials.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/ace-reflect-coimbatore-2027",
     "flow": {
       "what": "ACE REFLECT - Coimbatore 2027",
-      "when_where": "20-21 Aug 2027, CODISSIA, Coimbatore",
-      "who": "Construction, building & interiors enterprises",
+      "when_where": "20-21 Aug 2027 at CODISSIA, Coimbatore",
+      "who": "Construction, building & interiors businesses",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/ace-reflect-coimbatore-2027"
     }
@@ -38582,14 +39247,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "Agri INTEX Phase 2 held at CODISSIA focusing on food, beverage & agriculture.",
-    "demand_signal": "Exhibitor list available for agricultural technology and farming enterprises.",
+    "summary": "Agri INTEX Phase 2 2027 focusing on food, beverage & agriculture at CODISSIA.",
+    "demand_signal": "Exhibitor list for agricultural technology and farming equipment.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/agri-intex-phase-2-2027",
     "flow": {
       "what": "Agri INTEX Phase 2 2027",
-      "when_where": "26-30 Aug 2027, CODISSIA, Coimbatore",
-      "who": "Food, beverage & agriculture enterprises",
+      "when_where": "26-30 Aug 2027 at CODISSIA, Coimbatore",
+      "who": "Food, beverage & agriculture businesses",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/agri-intex-phase-2-2027"
     }
@@ -38681,16 +39346,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "The Architect & Interior Expo 2027 is a dedicated Architecture and Interior Design Exhibition showcasing the latest products in furniture, brass hardware, and security.",
-    "demand_signal": "High demand for architecture, interior design, furniture, and security solutions.",
+    "summary": "The Architect & Interior Expo 2027 is a dedicated Architecture and Interior Design Exhibition showcasing the latest products in furniture, brass hardware, and security protection.",
+    "demand_signal": "High demand for architecture, interior design, furniture, and building hardware manufacturers and suppliers.",
     "source_name": "TradeIndia",
     "source_url": "https://www.tradeindia.com/tradeshows/154628/the-architect-interior-expo-coimbatore.html",
     "flow": {
       "what": "Architecture and Interior Design Exhibition",
       "when_where": "03rd - 05th September 2027 at Hall No. E, CODISSIA, Coimbatore",
-      "who": "Architects, interior designers, industry professionals, and manufacturers",
-      "cost_entry": "Free entry / Check website for details",
-      "how_to_apply": "Visit the official website to register or exhibit"
+      "who": "Architects, interior designers, project developers, and industry professionals",
+      "cost_entry": "Free entry / Registration required",
+      "how_to_apply": "Visit the official TradeIndia link to register or exhibit"
     }
   },
   {
@@ -38700,14 +39365,14 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "The Architect & Interior Expo held at CODISSIA focusing on construction, building & interiors.",
-    "demand_signal": "Exhibitor directory available for architects and interior designers.",
+    "summary": "The Architect & Interior Expo Coimbatore 2027 focusing on construction, building & interiors at CODISSIA.",
+    "demand_signal": "Exhibitor list for architects, interior designers, and material suppliers.",
     "source_name": "Leadline Coimbatore Tradeshows",
     "source_url": "https://www.leadline.in/exhibitor-list/the-architect-and-interior-expo-coimbatore-2027",
     "flow": {
       "what": "The Architect & Interior Expo (Coimbatore) 2027",
-      "when_where": "3-5 Sep 2027, CODISSIA, Coimbatore",
-      "who": "Construction, building & interiors enterprises",
+      "when_where": "3-5 Sep 2027 at CODISSIA, Coimbatore",
+      "who": "Construction, building & interiors professionals",
       "cost_entry": "Check website for details",
       "how_to_apply": "Visit https://www.leadline.in/exhibitor-list/the-architect-and-interior-expo-coimbatore-2027"
     }
@@ -38788,16 +39453,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "A premier international industrial trade fair focusing on machinery and manufacturing.",
-    "demand_signal": "High: Flagship event for manufacturing MSMEs in South India.",
+    "summary": "A premier industrial trade fair showcasing machinery, manufacturing technologies, and engineering solutions.",
+    "demand_signal": "High",
     "source_name": "Leadline CODISSIA Coimbatore",
     "source_url": "https://www.leadline.in/exhibitor-list/intec-2028",
     "flow": {
-      "what": "Industrial machinery and manufacturing trade fair",
+      "what": "INTEC 2028",
       "when_where": "1–5 Jun 2028 at CODISSIA Trade Fair Complex, Coimbatore",
-      "who": "Machinery and manufacturing MSMEs",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Access the exhibitor list or contact CODISSIA for registration details"
+      "who": "MSMEs in machinery and manufacturing sectors",
+      "cost_entry": "Contact organizer for stall booking and entry details",
+      "how_to_apply": "Access the exhibitor list and registration via the source URL"
     }
   },
   {
@@ -38807,16 +39472,16 @@
     "town": "Coimbatore",
     "category": "Marketing",
     "status": "upcoming",
-    "summary": "An exhibition focused on raw materials for the manufacturing and machinery sectors.",
-    "demand_signal": "High: Critical for MSMEs looking for raw material suppliers and industrial inputs.",
+    "summary": "An exhibition focused on raw materials for the machinery and manufacturing sectors.",
+    "demand_signal": "Medium",
     "source_name": "Leadline CODISSIA Coimbatore",
     "source_url": "https://www.leadline.in/exhibitor-list/raw-mat-india-2028",
     "flow": {
-      "what": "Industrial raw materials exhibition",
+      "what": "Raw Mat India 2028",
       "when_where": "10–12 Sep 2028 at CODISSIA Trade Fair Complex, Coimbatore",
-      "who": "Machinery and manufacturing MSMEs",
-      "cost_entry": "Not specified",
-      "how_to_apply": "Access the exhibitor list or contact CODISSIA for registration details"
+      "who": "MSMEs in machinery and manufacturing sectors",
+      "cost_entry": "Contact organizer for stall booking and entry details",
+      "how_to_apply": "Access the exhibitor list and registration via the source URL"
     }
   },
   {
