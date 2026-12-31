@@ -395,6 +395,9 @@ function renderEventCell(ev, idx, opts = {}) {
   const status = statusKey(w.start, w.cut, buildTodayIst);
   const ext = audioExtById[ev.audio_id];
   const left = daysUntil(w.cut, buildTodayIst);
+  const metaDate = w.start && w.cut && w.cut !== w.start
+    ? `${formatDateLong(w.start)} – ${formatDateLong(w.cut)}`
+    : formatDateLong(w.start);
   let closingFlag = '';
   if (w.start && left !== null && left >= 0 && left <= 7) {
     closingFlag = `<span class="flag flag--closing">${left === 0 ? 'Closes today' : `Closing in ${left} ${left === 1 ? 'day' : 'days'}`}</span>`;
@@ -409,7 +412,7 @@ function renderEventCell(ev, idx, opts = {}) {
     <div class="event-body">
       <div class="event-head">
         <div class="event-head-left">
-          <p class="event-meta"><span data-event-date>${esc(formatDateLong(w.start))}</span></p>
+          <p class="event-meta"><span data-event-date>${esc(metaDate)}</span></p>
           ${closingFlag}
         </div>
         <div class="event-head-right">
@@ -456,7 +459,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Porul Radar</title>
     <meta name="description" content="Tamil Nadu events, tenders, schemes and notices, arranged by date and district." />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFFFFF'/%3E%3Cpath d='M53.3 26.3 A22 22 0 1 1 37.7 10.7' fill='none' stroke='%233F172D' stroke-width='8'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%233F172D'/%3E%3C/svg%3E" />
@@ -651,7 +654,6 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
                 <div class="district-select-cell">
                   <div class="control-label-row">
                     <label class="control-label" for="districtSelect" data-i18n="selectDistrictLabel">Select district</label>
-                    <span class="swipe-cue" data-i18n="swipeCue" aria-hidden="true">Swipe →</span>
                   </div>
                   <div class="select-cell">
                     <select id="districtSelect" aria-label="District filter" data-i18n-aria="selectDistrictLabel">
@@ -674,6 +676,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
                       </button>
                     ))}
                   </div>
+                  <span class="swipe-cue" data-i18n="swipeCue" aria-hidden="true">Swipe →</span>
                 </div>
               </div>
               <div class="explore-tools">
@@ -1053,7 +1056,8 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         min-height: 0;
         min-width: 0;
         max-width: 100%;
-        padding: 2px 0;
+        padding: 8px 0;
+        margin: -8px 0;
         font-size: 15px;
         line-height: 1.4;
         font-weight: 700;
@@ -1302,8 +1306,33 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       .district-select-cell { flex: none; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
       .control-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); min-width: 0; }
       .control-label { display: block; padding: 0 2px; font-size: 14px; line-height: 1.25; font-weight: 600; color: var(--plum); overflow-wrap: break-word; word-break: normal; min-width: 0; }
-      .swipe-cue { flex: none; font-size: 14px; line-height: 1.25; font-weight: 500; color: var(--plum); opacity: 0.72; white-space: nowrap; }
-      .district-banner-wrap { min-width: 0; border: 1.5px solid var(--plum); background: var(--paper); overflow: hidden; }
+      .swipe-cue {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        z-index: 2;
+        padding: 2px 6px;
+        border: 1.5px solid var(--plum);
+        background: var(--paper);
+        font-size: 14px;
+        line-height: 1.25;
+        font-weight: 600;
+        color: var(--plum);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .district-banner-wrap { position: relative; min-width: 0; border: 1.5px solid var(--plum); background: var(--paper); overflow: hidden; }
+      .district-banner-wrap::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+        width: 34px;
+        background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--paper) 78%);
+        pointer-events: none;
+      }
       .district-banner {
         display: flex;
         gap: var(--space-2);
@@ -1450,7 +1479,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         padding: 0 6px;
         background: #1E8E4E;
         color: #FFFFFF;
-        font-size: 12.5px;
+        font-size: 13px;
         line-height: 1;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
@@ -1570,6 +1599,8 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
         background: var(--paper);
         border: 1.5px solid var(--plum);
         display: flex;
@@ -1708,6 +1739,8 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         width: 100%;
         height: 100%;
         overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
         background: var(--paper);
         display: flex;
         flex-direction: column;
@@ -1876,9 +1909,10 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       }
       .radar-panel[hidden] { display: none !important; }
       .tabs-sentinel { height: 1px; }
+      #tenders-hub, #panel-events, #district-calendar, #closing-soon, #major-notices { scroll-margin-top: 76px; }
       .hero-copy-cell { padding: 14px 16px; gap: 6px; }
       .hero h1 { font-size: clamp(20px, 5.6vw, 30px); line-height: 1.16; margin: 0; }
-      .hero-summary { font-size: 13.5px; line-height: 1.4; margin: 0; }
+      .hero-summary { font-size: 14px; line-height: 1.4; margin: 0; }
       .hero-meta-row {
         display: flex;
         flex-wrap: wrap;
@@ -1888,7 +1922,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         margin-top: 2px;
       }
       .hero-quick-link {
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 700;
         color: var(--plum);
         text-decoration: underline;
@@ -1903,7 +1937,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         box-shadow: inset 4px 0 0 var(--coral);
       }
       .numbers-grid .number { font-size: clamp(22px, 5.5vw, 30px); line-height: 1.05; }
-      .numbers-grid .number-label { font-size: 12px; line-height: 1.2; font-weight: 500; }
+      .numbers-grid .number-label { font-size: 13px; line-height: 1.2; font-weight: 500; }
 
       /* Framed tab bar separated from KPI strip, single-line on 360px EN/TA. */
       .radar-tabs {
@@ -1920,6 +1954,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       }
       .radar-tabs.is-stuck { box-shadow: 0 6px 16px rgba(63, 23, 45, 0.18); }
       .radar-tab {
+        position: relative;
         appearance: none;
         background: var(--paper);
         color: var(--plum);
@@ -1989,20 +2024,20 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           gap: 4px;
           padding: 10px 6px;
           min-height: 60px;
-          font-size: clamp(12px, 3.4vw, 13.5px);
+          font-size: clamp(13px, 3.4vw, 14px);
           white-space: nowrap;
           text-overflow: ellipsis;
           overflow: hidden;
           max-width: 100%;
         }
         .radar-tab-count {
-          padding: 2px 7px;
+          padding: 2px 8px;
           line-height: 1.2;
-          font-size: 10px;
+          font-size: 13px;
         }
       }
-      html[lang='ta'] .radar-tab { font-family: 'Anek Tamil', 'Anek Latin', sans-serif; font-size: 12px; gap: 3px; padding: 0 3px; }
-      html[lang='ta'] .radar-tab-count { font-size: 10px; }
+      :where(html[lang='ta']) .radar-tab { font-family: 'Anek Tamil', 'Anek Latin', sans-serif; }
+      :where(html[lang='ta']) .radar-tab-count { font-size: 13px; }
       @keyframes panelSettle {
         from { opacity: 0.88; transform: translateY(3px); }
         to { opacity: 1; transform: translateY(0); }
@@ -2031,7 +2066,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         box-sizing: border-box;
         margin: 0;
         padding: 8px 14px;
-        font-size: 12px;
+        font-size: 14px;
         line-height: 1.3;
         font-weight: 600;
         color: #3F172D;
@@ -2039,6 +2074,9 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         border-top: 1.5px solid #3F172D;
         border-inline: 0;
         white-space: nowrap;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
         font-variant-numeric: tabular-nums;
         opacity: 1;
       }
@@ -2050,9 +2088,9 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         .tender-pills, .events-pills {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 6px;
+          gap: 5px;
           width: 100%;
-          padding: 10px 12px;
+          padding: 8px 10px;
           box-sizing: border-box;
         }
         .tender-pill, .event-pill {
@@ -2066,10 +2104,11 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           min-height: 48px;
           padding: 6px 4px;
           white-space: nowrap;
-          font-size: clamp(11px, 3vw, 12px);
+          font-size: clamp(13px, 3.2vw, 14px);
           line-height: 1.2;
           box-sizing: border-box;
         }
+        .toolbar-result { padding: 6px 10px; }
       }
       @media (min-width: 641px) {
         .tender-pills, .events-pills {
@@ -2115,8 +2154,8 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       .tender-filter-row, .events-filter-row { display: grid; grid-template-columns: 1fr; gap: 0; min-width: 0; }
       .tender-filter-row .select-cell, .events-filter-row .select-cell,
       .tender-filter-row .search-row, .events-filter-row .search-row { 
-        min-height: 46px; 
-        height: 46px;
+        min-height: 48px; 
+        height: 48px;
         width: 100%;
         margin: 0;
         padding: 0;
@@ -2133,7 +2172,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         padding: 0;
         margin: 0;
         box-sizing: border-box;
-        font-size: 14px;
+        font-size: 16px;
         border: 0;
       }
       .tender-filter-row .select-cell select, .events-filter-row .select-cell select { padding: 0 36px 0 14px; }
@@ -2185,6 +2224,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         overflow: hidden;
         overflow-wrap: anywhere;
         word-break: break-word;
+        text-wrap: wrap;
       }
       .event-summary { -webkit-line-clamp: 2; }
       .event-actions { margin-top: 2px; gap: 6px; }
@@ -2232,6 +2272,21 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         .event-grid { padding: 12px; gap: 12px; }
         .event-body { padding: 16px 18px; }
         .event-title { font-size: 18px; }
+      }
+      @media (max-width: 719px) {
+        .event-actions { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+        .event-actions .btn { flex: 1 1 130px; width: auto; min-width: 130px; min-height: 48px; padding: 8px 10px; font-size: 14px; }
+        .titleblock-inline .tb-cell { min-height: 44px; padding: 8px 10px; gap: 2px; }
+        .titleblock-inline .tb-icon { width: 16px; height: 16px; }
+      }
+      @media (max-width: 360px) {
+        .site-header { gap: 4px; padding: 6px; }
+        .brand { gap: 4px; }
+        .radar-logo { width: 24px; height: 24px; }
+        .brand-name { font-size: 15px; line-height: 1.1; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+        .header-controls { gap: 2px; }
+        .lang-toggle { height: 44px; }
+        .lang-toggle button { min-width: 36px; min-height: 44px; padding: 0 5px; font-size: 13px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .event-cell.card-anim, .event-cell.card-anim.is-in { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -2647,6 +2702,9 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           var hasAudio = !!audioUrlFor(ev.audio_id);
           var dict = T();
           var left = daysUntil(w.cut, DATA.today);
+          var metaDate = w.start && w.cut && w.cut !== w.start
+            ? formatDateLong(w.start) + ' \u2013 ' + formatDateLong(w.cut)
+            : formatDateLong(w.start);
           var closingFlag = '';
           if (w.start && left !== null && left >= 0 && left <= 7) {
             closingFlag = '<span class="flag flag--closing">' + esc(left === 0 ? dict.closesToday : dict.closingInDays(left)) + '</span>';
@@ -2662,7 +2720,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             + '<div class="event-body">'
             + '<div class="event-head">'
             + '<div class="event-head-left">'
-            + '<p class="event-meta"><span data-event-date>' + esc(formatDateLong(w.start)) + '</span></p>'
+            + '<p class="event-meta"><span data-event-date>' + esc(metaDate) + '</span></p>'
             + closingFlag
             + '</div>'
             + '<div class="event-head-right">'
@@ -2798,7 +2856,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           month: Number(DATA.initialCalendarMonth) || todayParts[1] || (new Date().getMonth() + 1),
         };
         var exploreState = { category: 'all', district: '', query: '', selectedDate: '', page: 1 };
-        var PAGE_SIZE = 3;
+        var PAGE_SIZE = 6;
         var currentModalIdx = -1;
         var lastFocus = null;
         var transcriptOpen = false;
@@ -3161,9 +3219,13 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
             if (targetPanel) {
               targetPanel.hidden = false;
             }
-            if (scrollInto && tabsNav.getBoundingClientRect().top < 0) {
+            var sentinelEl = document.getElementById('tabsSentinel');
+            var pastTabs = sentinelEl
+              ? sentinelEl.getBoundingClientRect().top <= 0
+              : tabsNav.getBoundingClientRect().top <= 0;
+            if (pastTabs) {
               var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-              tabsNav.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+              (sentinelEl || tabsNav).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
             }
           }
           radarSetTab = setRadarTab;
