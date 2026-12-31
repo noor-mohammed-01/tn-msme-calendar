@@ -5,6 +5,18 @@ import manifestData from '../../public/audio/manifest.json';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  canonicalDistrict,
+  districts,
+  districtBounds,
+  densityBands,
+  densityFill,
+  densityTier,
+  taluPath,
+  TA_VIEWBOX,
+  SVG_W,
+  SVG_H,
+} from '../lib/map-data.mjs';
 
 function cleanIsoDate(value) {
   const s = String(value || '').trim().slice(0, 10);
@@ -156,7 +168,7 @@ const DISTRICT_TA = {
   'Virudhunagar': 'விருதுநகர்',
   'Kanchipuram': 'காஞ்சிபுரம்',
 };
-const LM_OPEN = '<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true" fill="none" stroke="#F5705A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">';
+const LM_OPEN = '<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">';
 const ALL_TN_LANDMARK = LM_OPEN + '<path d="M24 9 L34 8 L42 10 L45 14 L43 18 L47 22 L51 28 L53 35 L52 41 L49 47 L45 51 L40 54 L36 57 L33 57 L30 54 L27 49 L25 43 L23 37 L20 31 L19 25 L21 20 L20 15 Z"/><path d="M35 21 L40 28 H30 Z" stroke-width="1.1"/><path d="M30 28 H40 M31.5 32 H38.5 M32 28 V32 M38 28 V32 M33 32 V38 Q35 39 37 38 V32" stroke-width="1.1"/><path d="M30 42 H40 M29 45 H41" stroke-width="1.1"/><path d="M35 21 V16" stroke-width="1.1"/><circle cx="35" cy="14.5" r="1" stroke-width="1.1"/></svg>';
 const LANDMARK_FALLBACK = ALL_TN_LANDMARK;
 const DISTRICT_LANDMARKS = {
@@ -349,18 +361,18 @@ const ICON = {
   check: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 34 L27 47 L50 17"/></svg>',
   cross: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 16 L48 48 M48 16 L16 48"/></svg>',
 };
-const PIN_ICON = '<svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M10.2 13.2 Q12 15.2 13.8 13.2 L12 21.6 Z" fill="#3F172D" stroke="#3F172D" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="9" r="5.4" fill="#D92D20" stroke="#3F172D" stroke-width="1.5"/><circle cx="10" cy="7.2" r="1.35" fill="#FFFFFF"/></svg>';
-const IMPORTANT_MARK_SVG = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false" fill="none" stroke-linejoin="round"><path d="M11.5 20.2 L8.1 29.6 L11.4 27.8 L14.4 29.8 L15.6 21.4 Z M20.5 20.2 L23.9 29.6 L20.6 27.8 L17.6 29.8 L16.4 21.4 Z" fill="#F5705A" stroke="#3F172D" stroke-width="1.25"/><path d="M16 4.9 Q19.29 0.73 20.05 5.99 Q24.98 4.02 23.01 8.95 Q28.27 9.71 24.1 13 Q28.27 16.29 23.01 17.05 Q24.98 21.98 20.05 20.01 Q19.29 25.27 16 21.1 Q12.71 25.27 11.95 20.01 Q7.02 21.98 8.99 17.05 Q3.73 16.29 7.9 13 Q3.73 9.71 8.99 8.95 Q7.02 4.02 11.95 5.99 Q12.71 0.73 16 4.9 Z" fill="#F5705A" stroke="#3F172D" stroke-width="1.25"/><circle cx="16" cy="13" r="6.4" stroke="#FFFFFF" stroke-width="1.5"/><polygon points="16 8.2 17.2 11.34 20.57 11.52 17.95 13.63 18.82 16.88 16 15.05 13.18 16.88 14.05 13.63 11.43 11.52 14.8 11.34" fill="#FFFFFF"/></svg>';
+const PIN_ICON = '<svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M10.2 13.2 Q12 15.2 13.8 13.2 L12 21.6 Z" fill="var(--map-pin)" stroke="var(--map-pin)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="9" r="5.4" fill="var(--map-pin-dot)" stroke="var(--map-pin)" stroke-width="1.5"/><circle cx="10" cy="7.2" r="1.35" fill="var(--paper)"/></svg>';
+const IMPORTANT_MARK_SVG = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false" fill="none" stroke-linejoin="round"><path d="M11.5 20.2 L8.1 29.6 L11.4 27.8 L14.4 29.8 L15.6 21.4 Z M20.5 20.2 L23.9 29.6 L20.6 27.8 L17.6 29.8 L16.4 21.4 Z" fill="var(--coral)" stroke="var(--plum)" stroke-width="1.25"/><path d="M16 4.9 Q19.29 0.73 20.05 5.99 Q24.98 4.02 23.01 8.95 Q28.27 9.71 24.1 13 Q28.27 16.29 23.01 17.05 Q24.98 21.98 20.05 20.01 Q19.29 25.27 16 21.1 Q12.71 25.27 11.95 20.01 Q7.02 21.98 8.99 17.05 Q3.73 16.29 7.9 13 Q3.73 9.71 8.99 8.95 Q7.02 4.02 11.95 5.99 Q12.71 0.73 16 4.9 Z" fill="var(--coral)" stroke="var(--plum)" stroke-width="1.25"/><circle cx="16" cy="13" r="6.4" stroke="var(--paper)" stroke-width="1.5"/><polygon points="16 8.2 17.2 11.34 20.57 11.52 17.95 13.63 18.82 16.88 16 15.05 13.18 16.88 14.05 13.63 11.43 11.52 14.8 11.34" fill="var(--paper)"/></svg>';
 const TB_ICONS = {
-  source: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="#8FD3FF"/><path d="M2.5 9H15.5M9 2.5C6.4 5.2 6.4 12.8 9 15.5M9 2.5C11.6 5.2 11.6 12.8 9 15.5"/></svg>',
-  book: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5C7 3.7 4.5 3.5 2.5 4V14C4.5 13.5 7 13.7 9 15C11 13.7 13.5 13.5 15.5 14V4C13.5 3.5 11 3.7 9 5Z" fill="#8FD3FF"/><path d="M9 5V15"/></svg>',
-  shield: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L15 4.2V9C15 12.2 12.4 14.4 9 16C5.6 14.4 3 12.2 3 9V4.2Z" fill="#8FD3FF"/><path d="M6.3 9.2L8.2 11.1L11.8 7.2"/></svg>',
+  source: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="var(--air)"/><path d="M2.5 9H15.5M9 2.5C6.4 5.2 6.4 12.8 9 15.5M9 2.5C11.6 5.2 11.6 12.8 9 15.5"/></svg>',
+  book: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5C7 3.7 4.5 3.5 2.5 4V14C4.5 13.5 7 13.7 9 15C11 13.7 13.5 13.5 15.5 14V4C13.5 3.5 11 3.7 9 5Z" fill="var(--air)"/><path d="M9 5V15"/></svg>',
+  shield: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L15 4.2V9C15 12.2 12.4 14.4 9 16C5.6 14.4 3 12.2 3 9V4.2Z" fill="var(--air)"/><path d="M6.3 9.2L8.2 11.1L11.8 7.2"/></svg>',
 };
 const TB_STATUS_ICONS = {
-  'confirmed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="#8FD3FF"/><path d="M5.8 9.2L8 11.4L12.3 6.8"/></svg>',
-  'time-limit': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="#8FD3FF"/><path d="M9 5.2V9L11.8 10.8"/></svg>',
-  'not-confirmed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5L16 15H2Z" fill="#8FD3FF"/><path d="M9 7V10.5M9 12.8V13"/></svg>',
-  'closed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="#8FD3FF"/><path d="M6.2 6.2L11.8 11.8M11.8 6.2L6.2 11.8"/></svg>',
+  'confirmed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="var(--air)"/><path d="M5.8 9.2L8 11.4L12.3 6.8"/></svg>',
+  'time-limit': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="var(--air)"/><path d="M9 5.2V9L11.8 10.8"/></svg>',
+  'not-confirmed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5L16 15H2Z" fill="var(--air)"/><path d="M9 7V10.5M9 12.8V13"/></svg>',
+  'closed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="var(--air)"/><path d="M6.2 6.2L11.8 11.8M11.8 6.2L6.2 11.8"/></svg>',
 };
 const STATUS_INFO = {
   'confirmed': { cls: 'status--confirmed', en: 'Confirmed', ta: 'உறுதிப்படுத்தப்பட்டது', icon: ICON.check },
@@ -453,7 +465,37 @@ const clientEvents = eventsData.map((ev) => ({
   },
 }));
 const clientCategories = Array.from(new Set(eventsData.map((ev) => ev.category).filter(Boolean))).sort();
-const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" aria-label="Porul Radar"><path d="M53.3 26.3 A22 22 0 1 1 37.7 10.7" fill="none" stroke="#3F172D" stroke-width="8" stroke-linecap="butt"/><circle cx="32" cy="32" r="6" fill="#3F172D"/></svg>`;
+const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" aria-label="Porul Radar"><path d="M53.3 26.3 A22 22 0 1 1 37.7 10.7" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="butt"/><circle cx="32" cy="32" r="6" fill="currentColor"/></svg>`;
+
+const mapDistrictCounts = {};
+for (const ev of eventsData) {
+  const canon = canonicalDistrict(ev.district);
+  if (canon) mapDistrictCounts[canon] = (mapDistrictCounts[canon] || 0) + 1;
+}
+const densityScheme = ['--map-density-0', '--map-density-1', '--map-density-2', '--map-density-3'];
+const densityStroke = 'var(--map-stroke)';
+
+function densityTierIndex(count) {
+  const n = Number(count) || 0;
+  if (n >= 150) return 3;
+  if (n >= 50) return 2;
+  if (n >= 10) return 1;
+  return 0;
+}
+
+const mapDistrictPaths = districts.map((d) => {
+  const idx = densityTierIndex(mapDistrictCounts[d.name] || 0);
+  const fillVar = densityScheme[idx];
+  return `<path class="map-district" data-district="${esc(d.name)}" data-density="${idx}" d="${d.path}" fill="var(${fillVar})" stroke="${densityStroke}" stroke-width="0.6" vector-effect="non-scaling-stroke"/>`;
+}).join('');
+
+const mapSvg = `<svg class="map-svg" viewBox="${TA_VIEWBOX.x} ${TA_VIEWBOX.y} ${TA_VIEWBOX.width} ${TA_VIEWBOX.height}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tamil Nadu district map, 38 districts" xmlns="http://www.w3.org/2000/svg">
+  <g class="map-water" aria-hidden="true"></g>
+  <path class="map-state-outline" d="${taluPath}" fill="none" stroke="var(--map-outline)" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+  <g class="map-districts">${mapDistrictPaths}</g>
+</svg>`;
+const mapDistrictCount = districts.length;
+const mapDensityMax = Math.max(0, ...Object.values(mapDistrictCounts));
 ---
 <!doctype html>
 <html lang="en">
@@ -480,6 +522,10 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
               <div class="lang-toggle" role="group" aria-label="Language">
                 <button type="button" data-lang-pick="en" aria-pressed="true">EN</button>
                 <button type="button" data-lang-pick="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+              </div>
+              <div class="theme-toggle" role="group" aria-label="Theme">
+                <button type="button" data-theme-pick="paper" aria-pressed="true" aria-label="Paper theme" title="Paper theme"></button>
+                <button type="button" data-theme-pick="ink" aria-pressed="false" aria-label="Ink theme" title="Ink theme"></button>
               </div>
               <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuDrawer" aria-label="Menu" data-i18n-aria="menuLabel">
                 <Fragment set:html={ICON.menu} />
@@ -521,6 +567,28 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
               <div class="number-cell">
                 <strong class="number" data-count-target={voiceBriefCount}>{voiceBriefCount}</strong>
                 <span class="number-label" data-i18n="tamilBriefs">Tamil briefs</span>
+              </div>
+            </div>
+            <div class="hero-map-slot" id="heroMapSlot" aria-hidden="true">
+              <div class="map-float" id="mapFloat">
+                <div class="map-frame">
+                  <div class="map-backdrop"></div>
+                  <div class="map-canvas" id="mapCanvas">
+                    <Fragment set:html={mapSvg} />
+                  </div>
+                  <div class="map-legend" aria-hidden="true">
+                    <span class="map-legend-label">Events</span>
+                    <span class="map-legend-swatch map-density-0" aria-hidden="true"></span>
+                    <span class="map-legend-swatch map-density-1" aria-hidden="true"></span>
+                    <span class="map-legend-swatch map-density-2" aria-hidden="true"></span>
+                    <span class="map-legend-swatch map-density-3" aria-hidden="true"></span>
+                  </div>
+                  <div class="map-controls" aria-hidden="true">
+                    <button type="button" class="map-btn" data-map-action="zoom-in" title="Zoom in">+</button>
+                    <button type="button" class="map-btn" data-map-action="zoom-out" title="Zoom out">−</button>
+                    <button type="button" class="map-btn" data-map-action="reset" title="Reset map">⤾</button>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -721,6 +789,26 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
                 <button type="button" class="btn btn-solid" id="exploreResetBtn" data-i18n="showAllEvents">Show all events</button>
               </div>
               <button type="button" class="btn btn-outline load-more-btn" id="exploreMore" data-i18n="showMore">Load more</button>
+              <div class="page3-map-slot" id="page3MapSlot">
+                <div class="map-frame map-frame--target" id="page3MapFrame">
+                  <div class="map-backdrop"></div>
+                  <div class="map-canvas" id="page3MapCanvas">
+                    <Fragment set:html={mapSvg} />
+                  </div>
+                  <div class="map-legend" aria-hidden="true">
+                    <span class="map-legend-label">Events</span>
+                    <span class="map-legend-swatch map-density-0" aria-hidden="true"></span>
+                    <span class="map-legend-swatch map-density-1" aria-hidden="true"></span>
+                    <span class="map-legend-swatch map-density-2" aria-hidden="true"></span>
+                    <span class="map-legend-swatch map-density-3" aria-hidden="true"></span>
+                  </div>
+                  <div class="map-controls" aria-hidden="true">
+                    <button type="button" class="map-btn" data-map-action="zoom-in" title="Zoom in">+</button>
+                    <button type="button" class="map-btn" data-map-action="zoom-out" title="Zoom out">−</button>
+                    <button type="button" class="map-btn" data-map-action="reset" title="Reset map">⤾</button>
+                  </div>
+                </div>
+              </div>
             </section>
           </div>
         </main>
@@ -818,6 +906,28 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         --space-4: 16px;
         --space-5: 20px;
         --space-6: 24px;
+        --canvas: #FAF8F4;
+        --muted: rgba(63, 23, 45, 0.78);
+        --hairline: var(--plum);
+        --shadow-sm: 0 2px 0 rgba(63, 23, 45, 0.08);
+        --shadow-md: 0 6px 16px rgba(63, 23, 45, 0.18);
+        --shadow-card-hover: 0 4px 0 rgba(63, 23, 45, 0.10);
+        --backdrop: rgba(63, 23, 45, 0.55);
+        --result-bg: #FAF7F8;
+        --map-bg: #EAF2F8;
+        --map-land: var(--paper);
+        --map-land-hover: var(--air);
+        --map-land-active: var(--air);
+        --map-stroke: var(--plum);
+        --map-outline: var(--plum);
+        --map-water: var(--canvas);
+        --map-legend-bg: var(--paper);
+        --map-pin: var(--plum);
+        --map-pin-dot: #D92D20;
+        --map-density-0: #FFFFFF;
+        --map-density-1: #CFE6F7;
+        --map-density-2: #9CCBEA;
+        --map-density-3: #4C94C4;
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         --z-header: 70;
         --z-drawer: 80;
@@ -825,12 +935,46 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         --z-modal: 120;
       }
 
+      [data-theme='ink'] {
+        --paper: #141018;
+        --air: #8FD3FF;
+        --plum: #F4E9E2;
+        --coral: #FF8A72;
+        --confirmed: #7FD3A8;
+        --time-limit: #8FC7E8;
+        --not-confirmed: #F0C48A;
+        --closed: #FF9B90;
+        --canvas: #0E0B12;
+        --muted: rgba(244, 233, 226, 0.78);
+        --hairline: var(--plum);
+        --shadow-sm: 0 2px 0 rgba(0, 0, 0, 0.45);
+        --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.55);
+        --shadow-card-hover: 0 4px 0 rgba(255, 138, 114, 0.35);
+        --backdrop: rgba(0, 0, 0, 0.7);
+        --result-bg: #1B1620;
+        --map-bg: #1B2430;
+        --map-land: #1F2A38;
+        --map-land-hover: #2E4157;
+        --map-land-active: #3A5A78;
+        --map-stroke: #B9C7D6;
+        --map-outline: #D7E2EC;
+        --map-water: #101822;
+        --map-legend-bg: var(--paper);
+        --map-pin: var(--plum);
+        --map-pin-dot: #FF6B5E;
+        --map-density-0: #26333F;
+        --map-density-1: #32465A;
+        --map-density-2: #3F5A72;
+        --map-density-3: #54789A;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
       *, *::before, *::after { box-sizing: border-box; }
-      html { background: #FAF8F4; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+      html { background: var(--canvas); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
       body {
         margin: 0;
         padding: 0;
-        background-color: #FAF8F4;
+        background-color: var(--canvas);
         color: var(--plum);
         font-family: 'Anek Latin', 'Anek Tamil', sans-serif;
         font-size: 17px;
@@ -1235,7 +1379,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       }
       .important-badge svg { width: 30px; height: 30px; flex: none; display: block; }
       .flag { display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border: 1.5px solid var(--plum); font-size: 14px; line-height: 1.35; font-weight: 700; min-width: 0; max-width: 100%; overflow-wrap: break-word; word-break: normal; }
-      .flag--closing { background: #A3231C; color: #FFFFFF; }
+      .flag--closing { background: var(--closed); color: var(--paper); }
       .event-title {
         font-family: 'Anek Latin', 'Anek Tamil', sans-serif;
         font-size: clamp(19px, 4.8vw, 24px);
@@ -1330,7 +1474,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         bottom: 0;
         z-index: 1;
         width: 34px;
-        background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--paper) 78%);
+        background: linear-gradient(to right, color-mix(in srgb, var(--paper) 0%, transparent), var(--paper) 78%);
         pointer-events: none;
       }
       .district-banner {
@@ -1374,12 +1518,13 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
       }
       html[lang='ta'] .strip-tile { font-family: 'Anek Tamil', 'Anek Latin', sans-serif; line-height: 1.35; }
-      .strip-landmark { display: block; width: 52px; height: 52px; flex: none; }
+      .strip-landmark { display: block; width: 52px; height: 52px; flex: none; color: var(--coral); }
       .strip-landmark svg { display: block; width: 52px; height: 52px; }
-      .strip-landmark svg, .strip-landmark svg * { fill: none; stroke: var(--coral); transition: stroke 180ms var(--ease-out); }
+      .strip-landmark svg, .strip-landmark svg * { fill: none; stroke: currentColor; transition: stroke 180ms var(--ease-out); }
       .strip-name { display: block; max-width: 100%; color: inherit; white-space: normal; overflow-wrap: break-word; word-break: normal; }
       .strip-tile[aria-pressed='true'] { background: var(--plum); color: var(--paper); border-color: var(--plum); }
       .strip-tile[aria-pressed='true'] .strip-landmark svg, .strip-tile[aria-pressed='true'] .strip-landmark svg * { stroke: var(--coral); }
+      .strip-tile[aria-pressed='true'] .strip-landmark { color: var(--coral); }
       .strip-tile[aria-pressed='true']::after {
         content: "";
         position: absolute;
@@ -1477,8 +1622,8 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         height: 22px;
         max-width: 100%;
         padding: 0 6px;
-        background: #1E8E4E;
-        color: #FFFFFF;
+        background: var(--confirmed);
+        color: var(--paper);
         font-size: 13px;
         line-height: 1;
         font-weight: 700;
@@ -1586,7 +1731,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         position: fixed;
         inset: 0;
         z-index: var(--z-modal);
-        background: rgba(63, 23, 45, 0.55);
+        background: var(--backdrop);
         display: flex;
         align-items: stretch;
         justify-content: center;
@@ -1730,7 +1875,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         position: fixed;
         inset: 0;
         z-index: var(--z-section-view);
-        background: rgba(63, 23, 45, 0.55);
+        background: var(--backdrop);
         display: flex;
         align-items: stretch;
         justify-content: center;
@@ -1902,7 +2047,75 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           animation: none;
         }
       }
-    /* v2.2 Tender/Events/Calendar radar: compact mobile-first, smooth scroll, staggered cards. */
+    /* Theme toggle (paper/ink) */
+      .theme-toggle { display: inline-flex; align-items: stretch; height: 48px; border: 1.5px solid var(--plum); background: var(--paper); flex: none; }
+      .theme-toggle button {
+        width: 30px;
+        min-width: 30px;
+        min-height: 48px;
+        padding: 0;
+        border: 0;
+        border-left: 1.5px solid var(--plum);
+        background: var(--paper);
+        cursor: pointer;
+      }
+      .theme-toggle button:first-child { border-left: 0; }
+      .theme-toggle button::before { content: ''; display: block; width: 14px; height: 14px; margin: 17px auto 0; border-radius: 50%; }
+      .theme-toggle button[data-theme-pick='paper']::before { background: #FFFFFF; border: 1.5px solid var(--plum); }
+      .theme-toggle button[data-theme-pick='ink']::before { background: #141018; border: 1.5px solid var(--plum); }
+      .theme-toggle button[aria-pressed='true'][data-theme-pick='paper'] { box-shadow: inset 0 0 0 1.5px var(--air); }
+      .theme-toggle button[aria-pressed='true'][data-theme-pick='ink'] { box-shadow: inset 0 0 0 1.5px var(--air); }
+
+      /* Scroll-linked map (Hero -> Page 2 -> Page 3) */
+      .hero-map-slot { position: relative; min-width: 0; margin-top: 12px; z-index: 1; height: clamp(220px, 40vw, 340px); }
+      .map-float { position: absolute; inset: 0; z-index: 2; pointer-events: none; will-change: transform; transform-origin: 50% 50%; }
+      .map-float.is-docked { pointer-events: auto; }
+      @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+        .map-float { top: 50%; left: 50%; width: min(86vw, 720px); aspect-ratio: 600 / 760; transform: translate(-50%, -50%); }
+      }
+      .map-frame { position: relative; width: 100%; height: 100%; min-height: 220px; border: 1.5px solid var(--plum); background: var(--map-bg); overflow: hidden; }
+      .map-frame--target { min-height: 320px; }
+      .map-backdrop { position: absolute; inset: 0; background: var(--map-bg); pointer-events: none; }
+      .map-canvas { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+      .map-svg { width: 100%; height: 100%; max-height: 100%; }
+      .map-water { fill: var(--map-water); }
+      .map-state-outline { fill: none; }
+      .map-district { transition: fill 180ms var(--ease-out), stroke 180ms var(--ease-out), filter 180ms var(--ease-out); cursor: pointer; pointer-events: auto; }
+      .map-district:hover, .map-district.is-hover { fill: var(--map-land-hover); }
+      .map-district.is-selected { fill: var(--map-land-active); stroke: var(--plum); stroke-width: 1.4; }
+      .map-district:focus-visible { outline: none; stroke: var(--plum); stroke-width: 1.8; }
+      .map-legend { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; max-width: 60%; padding: 6px 8px; border: 1.5px solid var(--plum); background: var(--map-legend-bg); font-size: 12px; line-height: 1.2; font-weight: 600; color: var(--plum); pointer-events: none; }
+      .map-legend-label { margin-right: 2px; }
+      .map-legend-swatch { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--plum); flex: none; }
+      .map-density-0 { background: var(--map-density-0); }
+      .map-density-1 { background: var(--map-density-1); }
+      .map-density-2 { background: var(--map-density-2); }
+      .map-density-3 { background: var(--map-density-3); }
+      .map-controls { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 4px; pointer-events: auto; }
+      .map-btn { width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; border: 1.5px solid var(--plum); background: var(--map-legend-bg); color: var(--plum); font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+      .map-btn:hover { background: var(--air); }
+      .page3-map-slot { position: relative; min-width: 0; margin-top: 16px; min-height: 260px; }
+      .map-frame--target { min-height: 320px; }
+
+      /* Desktop-only scroll choreography. Mobile keeps both slots static and visible. */
+      @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+        .hero-map-slot { height: clamp(320px, 42vh, 460px); }
+        .map-float { position: absolute; top: 50%; left: 50%; width: min(86vw, 720px); aspect-ratio: 600 / 760; transform: translate(-50%, -50%); }
+        .map-float .map-frame { position: absolute; inset: 0; }
+        .page3-map-slot { height: clamp(360px, 52vh, 620px); }
+        .map-float.is-docked { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: none; pointer-events: auto; }
+        .map-float.is-docked .map-frame { position: absolute; inset: 0; }
+        .map-float.is-floating { pointer-events: none; }
+        .map-float.is-floating .map-canvas { pointer-events: none; }
+        .map-float.is-floating .map-district { pointer-events: none; }
+        .map-float.is-floating .map-controls { pointer-events: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .map-float { will-change: auto; }
+        .map-district { transition: none; }
+      }
+
+      /* v2.2 Tender/Events/Calendar radar: compact mobile-first, smooth scroll, staggered cards. */
       /* Editorial easing curve */
       :root {
         --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1949,10 +2162,10 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         position: sticky;
         top: 0;
         z-index: 60;
-        box-shadow: 0 2px 0 rgba(63, 23, 45, 0.08);
+        box-shadow: var(--shadow-sm);
         transition: box-shadow 180ms var(--ease-out);
       }
-      .radar-tabs.is-stuck { box-shadow: 0 6px 16px rgba(63, 23, 45, 0.18); }
+      .radar-tabs.is-stuck { box-shadow: var(--shadow-md); }
       .radar-tab {
         position: relative;
         appearance: none;
@@ -2069,9 +2282,9 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         font-size: 14px;
         line-height: 1.3;
         font-weight: 600;
-        color: #3F172D;
-        background: #FAF7F8;
-        border-top: 1.5px solid #3F172D;
+        color: var(--plum);
+        background: var(--result-bg);
+        border-top: 1.5px solid var(--plum);
         border-inline: 0;
         white-space: nowrap;
         min-width: 0;
@@ -2254,7 +2467,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       }
       @media (hover: hover) {
         .btn:hover, .radar-tab:hover, .tender-pill:hover, .event-pill:hover, .strip-tile:hover { transform: translateY(-1px); }
-        .event-cell:hover { box-shadow: 0 4px 0 rgba(63, 23, 45, 0.10); }
+        .event-cell:hover { box-shadow: var(--shadow-card-hover); }
       }
       .event-cell { transition: box-shadow 180ms var(--ease-out); }
 
@@ -2653,18 +2866,18 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
           check: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 34 L27 47 L50 17"/></svg>',
           cross: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 16 L48 48 M48 16 L16 48"/></svg>',
         };
-        var PIN_ICON = '<svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M10.2 13.2 Q12 15.2 13.8 13.2 L12 21.6 Z" fill="#3F172D" stroke="#3F172D" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="9" r="5.4" fill="#D92D20" stroke="#3F172D" stroke-width="1.5"/><circle cx="10" cy="7.2" r="1.35" fill="#FFFFFF"/></svg>';
-        var IMPORTANT_MARK_SVG = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false" fill="none" stroke-linejoin="round"><path d="M11.5 20.2 L8.1 29.6 L11.4 27.8 L14.4 29.8 L15.6 21.4 Z M20.5 20.2 L23.9 29.6 L20.6 27.8 L17.6 29.8 L16.4 21.4 Z" fill="#F5705A" stroke="#3F172D" stroke-width="1.25"/><path d="M16 4.9 Q19.29 0.73 20.05 5.99 Q24.98 4.02 23.01 8.95 Q28.27 9.71 24.1 13 Q28.27 16.29 23.01 17.05 Q24.98 21.98 20.05 20.01 Q19.29 25.27 16 21.1 Q12.71 25.27 11.95 20.01 Q7.02 21.98 8.99 17.05 Q3.73 16.29 7.9 13 Q3.73 9.71 8.99 8.95 Q7.02 4.02 11.95 5.99 Q12.71 0.73 16 4.9 Z" fill="#F5705A" stroke="#3F172D" stroke-width="1.25"/><circle cx="16" cy="13" r="6.4" stroke="#FFFFFF" stroke-width="1.5"/><polygon points="16 8.2 17.2 11.34 20.57 11.52 17.95 13.63 18.82 16.88 16 15.05 13.18 16.88 14.05 13.63 11.43 11.52 14.8 11.34" fill="#FFFFFF"/></svg>';
+        var PIN_ICON = '<svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M10.2 13.2 Q12 15.2 13.8 13.2 L12 21.6 Z" fill="var(--map-pin)" stroke="var(--map-pin)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="9" r="5.4" fill="var(--map-pin-dot)" stroke="var(--map-pin)" stroke-width="1.5"/><circle cx="10" cy="7.2" r="1.35" fill="var(--paper)"/></svg>';
+        var IMPORTANT_MARK_SVG = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false" fill="none" stroke-linejoin="round"><path d="M11.5 20.2 L8.1 29.6 L11.4 27.8 L14.4 29.8 L15.6 21.4 Z M20.5 20.2 L23.9 29.6 L20.6 27.8 L17.6 29.8 L16.4 21.4 Z" fill="var(--coral)" stroke="var(--plum)" stroke-width="1.25"/><path d="M16 4.9 Q19.29 0.73 20.05 5.99 Q24.98 4.02 23.01 8.95 Q28.27 9.71 24.1 13 Q28.27 16.29 23.01 17.05 Q24.98 21.98 20.05 20.01 Q19.29 25.27 16 21.1 Q12.71 25.27 11.95 20.01 Q7.02 21.98 8.99 17.05 Q3.73 16.29 7.9 13 Q3.73 9.71 8.99 8.95 Q7.02 4.02 11.95 5.99 Q12.71 0.73 16 4.9 Z" fill="var(--coral)" stroke="var(--plum)" stroke-width="1.25"/><circle cx="16" cy="13" r="6.4" stroke="var(--paper)" stroke-width="1.5"/><polygon points="16 8.2 17.2 11.34 20.57 11.52 17.95 13.63 18.82 16.88 16 15.05 13.18 16.88 14.05 13.63 11.43 11.52 14.8 11.34" fill="var(--paper)"/></svg>';
         var TB_ICONS = {
-          source: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="#8FD3FF"/><path d="M2.5 9H15.5M9 2.5C6.4 5.2 6.4 12.8 9 15.5M9 2.5C11.6 5.2 11.6 12.8 9 15.5"/></svg>',
-          book: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5C7 3.7 4.5 3.5 2.5 4V14C4.5 13.5 7 13.7 9 15C11 13.7 13.5 13.5 15.5 14V4C13.5 3.5 11 3.7 9 5Z" fill="#8FD3FF"/><path d="M9 5V15"/></svg>',
-          shield: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L15 4.2V9C15 12.2 12.4 14.4 9 16C5.6 14.4 3 12.2 3 9V4.2Z" fill="#8FD3FF"/><path d="M6.3 9.2L8.2 11.1L11.8 7.2"/></svg>',
+          source: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="var(--air)"/><path d="M2.5 9H15.5M9 2.5C6.4 5.2 6.4 12.8 9 15.5M9 2.5C11.6 5.2 11.6 12.8 9 15.5"/></svg>',
+          book: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5C7 3.7 4.5 3.5 2.5 4V14C4.5 13.5 7 13.7 9 15C11 13.7 13.5 13.5 15.5 14V4C13.5 3.5 11 3.7 9 5Z" fill="var(--air)"/><path d="M9 5V15"/></svg>',
+          shield: '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L15 4.2V9C15 12.2 12.4 14.4 9 16C5.6 14.4 3 12.2 3 9V4.2Z" fill="var(--air)"/><path d="M6.3 9.2L8.2 11.1L11.8 7.2"/></svg>',
         };
         var TB_STATUS_ICONS = {
-          'confirmed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="#8FD3FF"/><path d="M5.8 9.2L8 11.4L12.3 6.8"/></svg>',
-          'time-limit': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="#8FD3FF"/><path d="M9 5.2V9L11.8 10.8"/></svg>',
-          'not-confirmed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5L16 15H2Z" fill="#8FD3FF"/><path d="M9 7V10.5M9 12.8V13"/></svg>',
-          'closed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#3F172D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="#8FD3FF"/><path d="M6.2 6.2L11.8 11.8M11.8 6.2L6.2 11.8"/></svg>',
+          'confirmed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="var(--air)"/><path d="M5.8 9.2L8 11.4L12.3 6.8"/></svg>',
+          'time-limit': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="var(--air)"/><path d="M9 5.2V9L11.8 10.8"/></svg>',
+          'not-confirmed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5L16 15H2Z" fill="var(--air)"/><path d="M9 7V10.5M9 12.8V13"/></svg>',
+          'closed': '<svg class="tb-icon" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="var(--plum)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5" fill="var(--air)"/><path d="M6.2 6.2L11.8 11.8M11.8 6.2L6.2 11.8"/></svg>',
         };
         var STATUS_INFO = {
           'confirmed': { cls: 'status--confirmed', word: 'confirmed', icon: ICON.check },
@@ -3992,9 +4205,176 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
 
         applyLang(currentLang);
         animateCounters();
+        // Expose the district filter to the map transition script so map clicks drive the list.
+        window.__setDistrict = function (name, scroll) { setDistrict(name, { scroll: !!scroll }); };
       })();
     </script>
 
+    <script is:inline>
+      (function () {
+        var STORAGE_KEY = 'porul-theme';
+        var root = document.documentElement;
+        var btns = document.querySelectorAll('[data-theme-pick]');
+        var current = 'paper';
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'ink' || saved === 'paper') current = saved;
+        } catch (e) {}
+        function applyTheme(theme) {
+          current = theme;
+          root.setAttribute('data-theme', theme);
+          btns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-theme-pick') === theme ? 'true' : 'false');
+          });
+          try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
+        }
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            applyTheme(b.getAttribute('data-theme-pick') || 'paper');
+          });
+        });
+        applyTheme(current);
+      })();
+    </script>
+
+    <script is:inline>
+      (function () {
+        var DESKTOP_QUERY = '(min-width: 901px) and (hover: hover) and (pointer: fine)';
+        var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var desktopMQ = window.matchMedia(DESKTOP_QUERY);
+        var floatEl = document.getElementById('mapFloat');
+        var heroSlot = document.getElementById('heroMapSlot');
+        var page3Slot = document.getElementById('page3MapSlot');
+        var canvas = document.getElementById('mapCanvas');
+        if (!floatEl || !heroSlot || !page3Slot || !canvas) return;
+
+        var state = {
+          phase: 'hero', // hero | transit | docked
+          heroRect: null,
+          targetRect: null,
+          progress: 0,
+          ticking: false,
+        };
+
+        function isDesktop() { return desktopMQ.matches; }
+
+        function measure() {
+          if (!isDesktop()) return;
+          state.heroRect = heroSlot.getBoundingClientRect();
+          state.targetRect = page3Slot.getBoundingClientRect();
+        }
+
+        function setPhase(phase) {
+          if (state.phase === phase) return;
+          state.phase = phase;
+          floatEl.classList.toggle('is-docked', phase === 'docked');
+          floatEl.classList.toggle('is-floating', phase === 'transit');
+        }
+
+        function renderHero() {
+          setPhase('hero');
+          floatEl.style.transform = isDesktop() ? 'translate(-50%, -50%)' : '';
+        }
+
+        function apply() {
+          if (!isDesktop() || reduceMQ.matches) { renderHero(); return; }
+          if (!state.heroRect || !state.targetRect) measure();
+          var heroRect = state.heroRect;
+          var targetRect = state.targetRect;
+          if (!heroRect || !targetRect) { renderHero(); return; }
+          var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+
+          // Phase 1 (Hero -> Page 2): start when the hero bottom leaves the viewport.
+          var heroBottom = heroRect.bottom;
+          // Phase 3 (Page 2 -> Page 3 dock): end when the page-3 slot top hits the viewport top.
+          var dockTop = targetRect.top;
+          var range = Math.max(dockTop - heroBottom, 1);
+          var p = Math.min(Math.max((scrollTop - heroBottom) / range, 0), 1);
+          state.progress = p;
+
+          if (p >= 1) {
+            setPhase('docked');
+            floatEl.style.transform = 'translate(0px, 0px)';
+            return;
+          }
+          setPhase('transit');
+          var scale = 1 - p * 0.3;
+          var y = -p * heroRect.height * 0.5;
+          floatEl.style.transform = 'translate(-50%, ' + y.toFixed(2) + 'px) scale(' + scale.toFixed(4) + ')';
+        }
+
+        function onScroll() {
+          if (state.ticking) return;
+          state.ticking = true;
+          window.requestAnimationFrame(function () {
+            state.ticking = false;
+            if (!isDesktop()) return;
+            apply();
+          });
+        }
+
+        function onResize() {
+          if (!isDesktop()) { renderHero(); return; }
+          measure();
+          apply();
+        }
+
+        function handleChange() {
+          if (isDesktop()) { measure(); renderHero(); apply(); }
+          else renderHero();
+        }
+
+        if ('ResizeObserver' in window) {
+          var ro = new ResizeObserver(function () {
+            if (!isDesktop()) return;
+            measure();
+            apply();
+          });
+          ro.observe(heroSlot);
+          ro.observe(page3Slot);
+        }
+        window.addEventListener('load', function () { measure(); apply(); });
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onResize, { passive: true });
+        window.addEventListener('orientationchange', onResize, { passive: true });
+        window.addEventListener('hashchange', onResize);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { measure(); apply(); });
+        }
+        if (desktopMQ.addEventListener) desktopMQ.addEventListener('change', handleChange);
+        else if (desktopMQ.addListener) desktopMQ.addListener(handleChange);
+        if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', handleChange);
+
+        // District click: filter the explore list and jump to the docked map slot.
+        floatEl.addEventListener('click', function (e) {
+          var district = e.target.closest('[data-district]');
+          if (!district) return;
+          var name = district.getAttribute('data-district') || '';
+          if (!name) return;
+          if (typeof window.__setDistrict === 'function') window.__setDistrict(name, false);
+        });
+
+        // Map controls: simple canvas zoom.
+        document.querySelectorAll('[data-map-action]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var action = btn.getAttribute('data-map-action');
+            if (!canvas) return;
+            var current = parseFloat(canvas.dataset.scale || '1') || 1;
+            var next = action === 'zoom-in' ? current * 1.15 : action === 'zoom-out' ? current / 1.15 : 1;
+            next = Math.min(Math.max(next, 1), 3);
+            canvas.dataset.scale = String(next);
+            canvas.style.transform = 'scale(' + next + ')';
+          });
+        });
+
+        window.__mapTransition = {
+          reset: renderHero,
+          measure: measure,
+          getState: function () { return { phase: state.phase, progress: state.progress }; },
+        };
+      })();
+    </script>
 
   </body>
 </html>
