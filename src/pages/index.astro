@@ -1,4 +1,5 @@
 ---
+import { TN_DISTRICT_PATHS } from '../data/southIndiaPaths';
 import { createHash } from 'node:crypto';
 import rawEvents from '../../data/events_archive.json';
 import manifestData from '../../public/audio/manifest.json';
@@ -497,31 +498,47 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
 
         <main>
           <section class="hero" aria-labelledby="heroTitle">
+            <svg class="hero-map-bg" viewBox="195 180 330 435" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <g class="hero-tn-stroke">
+                {TN_DISTRICT_PATHS.map((d) => (
+                  <path d={d.d} vector-effect="non-scaling-stroke" />
+                ))}
+              </g>
+              <g class="hero-tn-fill">
+                {TN_DISTRICT_PATHS.map((d) => (
+                  <path d={d.d} />
+                ))}
+              </g>
+            </svg>
             <div class="hero-copy-cell">
-              <h1 id="heroTitle" data-i18n="heroTitle">Tamil Nadu tenders &amp; MSME radar.</h1>
-              <p class="hero-summary" data-i18n="heroSummary">Open government &amp; MSME tenders first — plus schemes, expos, notices and Tamil audio briefs across all 38 districts.</p>
-              <div class="hero-meta-row">
-                <p class="notice hero-notice"><span class="coral-dot" aria-hidden="true"></span><span data-i18n="notGov">Porul is not a government site.</span></p>
-                <a class="hero-quick-link" id="heroTodayLink" href="#district-calendar" data-i18n="heroCtaToday">Today’s calendar →</a>
+              <h1 id="heroTitle" data-i18n="heroTitle">Know what tenders &amp; events are happening around you.</h1>
+              <p class="hero-summary" data-i18n="heroSummary">Different tenders and other events collected, organized and presented at one place.</p>
+              <div class="hero-cta-row">
+                <a class="hero-cal-btn" id="heroTodayLink" href="#district-calendar">
+                  <span>Explore events calendar</span>
+                </a>
               </div>
             </div>
             <div class="numbers-grid cols-4">
               <div class="number-cell number-cell--primary">
-                <strong class="number" data-count-target={tenderUpcomingCount}>{tenderUpcomingCount.toLocaleString('en-IN')}</strong>
+                <strong class="number" data-count-target={tenderUpcomingCount} data-count-suffix="+">{tenderUpcomingCount.toLocaleString('en-IN')}+</strong>
                 <span class="number-label" data-i18n="openTenders">Open tenders</span>
               </div>
               <div class="number-cell">
-                <strong class="number" data-count-target={totalEvents}>{totalEvents.toLocaleString('en-IN')}</strong>
+                <strong class="number" data-count-target={totalEvents} data-count-suffix="+">{totalEvents.toLocaleString('en-IN')}+</strong>
                 <span class="number-label" data-i18n="totalTracked">Total tracked</span>
               </div>
               <div class="number-cell">
-                <strong class="number" data-count-target={districtsCount}>{districtsCount}</strong>
+                <strong class="number" data-count-target={districtsCount} data-count-suffix="+">{districtsCount}+</strong>
                 <span class="number-label" data-i18n="districtsCovered">Districts</span>
               </div>
               <div class="number-cell">
-                <strong class="number" data-count-target={voiceBriefCount}>{voiceBriefCount}</strong>
+                <strong class="number" data-count-target={voiceBriefCount} data-count-suffix="+">{voiceBriefCount}+</strong>
                 <span class="number-label" data-i18n="tamilBriefs">Tamil briefs</span>
               </div>
+            </div>
+            <div class="hero-bottom-notice">
+              <p class="notice hero-notice"><span class="coral-dot" aria-hidden="true"></span><span data-i18n="notGov">Porul is not a government site.</span></p>
             </div>
           </section>
 
@@ -802,7 +819,7 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
       </div>
     </div>
 
-        <style is:global>
+<style is:global>
       :root {
         --paper: #FFFFFF;
         --air: #8FD3FF;
@@ -2294,6 +2311,257 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
         .btn:active, .radar-tab:active, .tender-pill:active, .event-pill:active,
         .strip-tile:active, .cal-day:active { transform: none !important; }
         .btn:hover, .radar-tab:hover, .tender-pill:hover, .event-pill:hover, .strip-tile:hover, .event-cell:hover { transform: none !important; box-shadow: none !important; }
+      }
+    /* Mobile Hero: full-screen (100dvh), centered copy, 4-box stats pinned to bottom */
+      @media (max-width: 719px) {
+        .hero {
+          min-height: calc(100dvh - 88px);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .hero-copy-cell {
+          flex: 1 1 auto;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          gap: 14px;
+          padding: 28px 18px;
+        }
+        .hero-copy-cell h1 {
+          font-size: clamp(26px, 7.4vw, 34px);
+          line-height: 1.2;
+          max-width: 18ch;
+        }
+        .hero-summary {
+          font-size: 15.5px;
+          line-height: 1.55;
+          max-width: 34ch;
+        }
+        .hero-meta-row {
+          width: 100%;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 8px 14px;
+          margin-top: 6px;
+        }
+        .numbers-grid {
+          margin-top: auto;
+        }
+        .numbers-grid .number-cell {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          padding: 16px 10px;
+          min-height: 88px;
+        }
+        .numbers-grid .number,
+        .numbers-grid .number-label {
+          text-align: center;
+        }
+        /* Clean, closed 1.5px box around EN | தமிழ் (no white gap, no double bottom line) */
+        .site-header .lang-switch,
+        .site-header .lang-toggle,
+        .site-header [role="group"] {
+          border: 1.5px solid var(--plum) !important;
+          display: inline-flex !important;
+          align-items: stretch !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+        }
+        .site-header .lang-switch button,
+        .site-header .lang-toggle button,
+        .site-header [role="group"] button {
+          border: 0 !important;
+          margin: 0 !important;
+          box-shadow: none !important;
+          height: auto !important;
+          align-self: stretch !important;
+        }
+        .site-header .lang-switch button + button,
+        .site-header .lang-toggle button + button,
+        .site-header [role="group"] button + button {
+          border-left: 1.5px solid var(--plum) !important;
+        }
+
+        /* Responsive hero for all mobile screen heights */
+        .hero {
+          position: relative;
+          overflow: hidden;
+          min-height: calc(100dvh - 82px);
+        }
+        .hero-copy-cell {
+          padding: clamp(18px, 4vh, 32px) clamp(14px, 4.5vw, 22px);
+          gap: clamp(10px, 2vh, 16px);
+        }
+        .hero-copy-cell h1 {
+          font-size: clamp(24px, 6.8vw, 33px);
+        }
+        .hero-summary {
+          font-size: clamp(14px, 3.8vw, 15.5px);
+        }
+        .numbers-grid .number-cell {
+          padding: clamp(12px, 2.2vh, 18px) 10px;
+          min-height: clamp(74px, 11vh, 94px);
+        }
+        /* Guaranteed '+' next to live numbers even when scripts update text */
+        .numbers-grid .number::after {
+          content: '+';
+          margin-left: 1px;
+        }
+
+        /* Real-life Tamil Nadu outline: broader and longer behind hero copy */
+        .hero-map-bg {
+          position: absolute;
+          top: 6px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: min(94%, 370px);
+          height: calc(100% - 190px);
+          pointer-events: none;
+          z-index: 0;
+        }
+        .hero-map-bg .hero-tn-stroke path {
+          fill: none;
+          stroke: rgba(63, 23, 45, 0.24);
+          stroke-width: 3.6;
+          stroke-linejoin: round;
+          stroke-linecap: round;
+        }
+        .hero-map-bg .hero-tn-fill path {
+          fill: var(--paper);
+          stroke: var(--paper);
+          stroke-width: 1.2;
+          stroke-linejoin: round;
+        }
+
+        /* Remove the orange/coral left marker on the first stat box */
+        .numbers-grid .number-cell--primary {
+          border-left: 0 !important;
+          box-shadow: none !important;
+        }
+        .numbers-grid .number-cell--primary::before,
+        .numbers-grid .number-cell--primary::after {
+          display: none !important;
+        }
+        .hero-copy-cell,
+        .numbers-grid,
+        .hero-bottom-notice {
+          position: relative;
+          z-index: 1;
+        }
+
+        /* Subtle, slow living float on calendar button (no arrow) */
+        @keyframes heroBtnFloat {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-3px); }
+        }
+        .hero-cta-row {
+          margin-top: clamp(6px, 1.4vh, 12px);
+          display: flex;
+          justify-content: center;
+        }
+        .hero-cal-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 11px 22px;
+          background: var(--plum);
+          color: var(--paper);
+          border: 1.5px solid var(--plum);
+          font-size: 14px;
+          font-weight: 700;
+          text-decoration: none;
+          letter-spacing: 0.01em;
+          animation: heroBtnFloat 3.8s ease-in-out infinite;
+          will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-cal-btn { animation: none; }
+        }
+        .hero-cal-btn:active {
+          opacity: 0.88;
+        }
+        .hero-bottom-notice {
+          padding: 8px 12px 10px;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          border-top: 1px solid rgba(63, 23, 45, 0.14);
+          background: var(--paper);
+        }
+        .hero-bottom-notice .hero-notice {
+          margin: 0;
+          font-size: 12px;
+        }
+
+        /* Tenders & Events search, dropdown & result bar: closed 4-sided boxes matching Calendar */
+        .tender-toolbar .tender-pills,
+        .events-toolbar .events-pills {
+          order: 1;
+        }
+        .tender-toolbar .tender-filter-row,
+        .events-toolbar .events-filter-row,
+        .events-toolbar .tender-filter-row {
+          order: 2;
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 10px !important;
+          padding: 12px !important;
+          border-top: 1.5px solid var(--plum) !important;
+          background: var(--paper) !important;
+          box-sizing: border-box !important;
+        }
+        .tender-toolbar .select-cell,
+        .tender-toolbar .search-row,
+        .events-toolbar .select-cell,
+        .events-toolbar .search-row {
+          width: 100% !important;
+          min-height: 48px !important;
+          border-top: 1.5px solid var(--plum) !important;
+          border-right: 1.5px solid var(--plum) !important;
+          border-bottom: 1.5px solid var(--plum) !important;
+          border-left: 1.5px solid var(--plum) !important;
+          background: var(--paper) !important;
+          box-sizing: border-box !important;
+          overflow: hidden !important;
+        }
+        .tender-toolbar .select-cell select,
+        .tender-toolbar .search-row input,
+        .events-toolbar .select-cell select,
+        .events-toolbar .search-row input {
+          background: transparent !important;
+          border: 0 !important;
+          box-shadow: none !important;
+        }
+        .tender-toolbar .toolbar-result,
+        .events-toolbar .toolbar-result {
+          order: 3;
+          padding: 10px 12px !important;
+          background: var(--paper) !important;
+          border-top: 1.5px solid var(--plum) !important;
+          border-bottom: 1.5px solid var(--plum) !important;
+          border-inline: 0 !important;
+          font-size: 13.5px !important;
+          font-weight: 600 !important;
+          color: var(--plum) !important;
+        }
+      }
+
+      /* Book-paper grain & noise texture across the whole mobile page */
+      body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.14;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
       }
     </style>
 
@@ -3992,6 +4260,46 @@ const radarLogoSvg = `<svg class="radar-logo" viewBox="0 0 64 64" role="img" ari
 
         applyLang(currentLang);
         animateCounters();
+      })();
+    // Live 0 -> target count-up for hero stat boxes
+      (() => {
+        const els = document.querySelectorAll('.numbers-grid .number[data-count-target]');
+        if (!els.length) return;
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+        const duration = 900;
+        const start = performance.now();
+        const items = Array.from(els).map((el) => ({
+          el,
+          target: Math.max(0, Number(el.getAttribute('data-count-target')) || 0),
+          suffix: el.getAttribute('data-count-suffix') || '',
+        }));
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          for (const item of items) {
+            const val = Math.round(item.target * ease);
+            item.el.textContent = val.toLocaleString('en-IN');
+          }
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      })();
+
+      // Smooth-scroll "Explore events calendar" directly to Calendar tab & section
+      (() => {
+        const calBtn = document.getElementById('heroTodayLink');
+        if (!calBtn) return;
+        calBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const calTab = document.querySelector('[data-radar-tab="calendar"]');
+          if (calTab instanceof HTMLElement) calTab.click();
+          const target =
+            document.getElementById('district-calendar') ||
+            document.querySelector('[data-tab-panel="calendar"]') ||
+            document.querySelector('.radar-tabs');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       })();
     </script>
 
